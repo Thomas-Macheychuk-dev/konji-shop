@@ -16,6 +16,7 @@ use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Services\Images\RemoteImageImporter;
 use App\Services\Products\ProductBrandAttribute;
+use App\Support\Products\DescriptionCode;
 use App\Support\Seo\ProductIdentifiers;
 use App\Support\Seo\SupplierTitleSuffix;
 use Illuminate\Support\Facades\DB;
@@ -47,11 +48,25 @@ final class PerukaProductImporter
     ): array {
         $this->warnings = [];
 
-        $product = DB::transaction(function () use ($productData, $productStatus, $importImages): Product {
-            $externalId = $this->externalProductId($productData);
+        $externalId = $this->externalProductId($productData);
+        $deleted = Product::onlyTrashed()->where('external_source', 'peruka')->where('external_id', $externalId)->first();
+
+        // A product deleted in the shop stays deleted; a re-import used to bring it back.
+        if ($deleted !== null) {
+            $this->warnings[] = 'Skipped: deleted in the shop (product ID '.$deleted->id.').';
+
+            return ['product' => $deleted->load(['categories.parent', 'images', 'variants']), 'warnings' => $this->warnings];
+        }
+
+        $product = DB::transaction(function () use ($productData, $productStatus, $importImages, $externalId): Product {
+            $isNew = ! Product::query()->where('external_source', 'peruka')->where('external_id', $externalId)->exists();
             $product = $this->resolveProduct($productData, $externalId, $productStatus);
 
-            $this->syncCategories($product, $productData);
+            // Categories come from peruka.pl's breadcrumbs for a new product only; later the shop's own
+            // categorisation stays.
+            if ($isNew || ! $product->categories()->exists()) {
+                $this->syncCategories($product, $productData);
+            }
             $this->syncDefaultVariant($product, $productData);
 
             if (($brand = $this->stringOrNull($productData['brand'] ?? null)) !== null) {
@@ -80,7 +95,7 @@ final class PerukaProductImporter
      */
     private function resolveProduct(array $productData, string $externalId, ProductStatus $productStatus): Product
     {
-        $product = Product::withTrashed()
+        $product = Product::query()
             ->where('external_source', 'peruka')
             ->where('external_id', $externalId)
             ->first();
@@ -96,31 +111,41 @@ final class PerukaProductImporter
         $shortDescriptionHtml = PerukaProductHtmlCleaner::clean($this->stringOrNull($productData['short_description_html'] ?? null));
         $shortDescription = PerukaProductHtmlCleaner::clean($this->stringOrNull($productData['short_description'] ?? null));
 
-        $attributes = [
+        $texts = [
             'name' => $this->stringOrNull($productData['name'] ?? null) ?: 'Peruka product '.$externalId,
-            'slug' => $this->uniqueProductSlug($baseSlug, $product?->id, $externalId),
             'short_description' => $shortDescriptionHtml ?: $shortDescription,
             'description' => $descriptionHtml,
             'seo_title' => SupplierTitleSuffix::normalize($this->stringOrNull($productData['seo_title'] ?? null)),
-            'seo_description' => $this->stringOrNull($productData['seo_description'] ?? null),
-            'status' => $productStatus,
+            // peruka.pl's own meta description can carry its page stylesheet as text.
+            'seo_description' => DescriptionCode::remove($this->stringOrNull($productData['seo_description'] ?? null)),
+        ];
+        $source = [
             'external_source' => 'peruka',
             'external_id' => $externalId,
             'external_parent_sku' => $this->stringOrNull($productData['canonical_url'] ?? null)
                 ?: $this->stringOrNull($productData['source_url'] ?? null),
         ];
 
-        if ($product !== null) {
-            if ($product->trashed()) {
-                $product->restore();
-            }
-
-            $product->update($attributes);
-
-            return $product;
+        if ($product === null) {
+            return Product::query()->create($texts + $source + [
+                'slug' => $this->uniqueProductSlug($baseSlug, null, $externalId),
+                'status' => $productStatus,
+            ]);
         }
 
-        return Product::query()->create($attributes);
+        // A re-import keeps what the shop decided or repaired since: the status, the address and the texts
+        // (cleaned descriptions, rebuilt meta descriptions, admin edits). It only fills texts left empty.
+        $product->fill($source);
+
+        foreach ($texts as $field => $value) {
+            if ($value !== null && blank($product->{$field})) {
+                $product->{$field} = $value;
+            }
+        }
+
+        $product->save();
+
+        return $product;
     }
 
     /**
@@ -263,6 +288,9 @@ final class PerukaProductImporter
     {
         $imageRows = [];
         $seen = [];
+        // A photo already stored is reused, not downloaded again. The key keeps the query, so a photo peruka.pl
+        // replaced ("?lm=…" changes) is fetched anew.
+        $stored = $product->images()->get()->keyBy(fn (ProductImage $image): string => rawurldecode((string) $image->source_url));
 
         foreach (($productData['images'] ?? []) as $imageData) {
             $url = is_array($imageData)
@@ -274,18 +302,23 @@ final class PerukaProductImporter
             }
 
             $seen[$url] = true;
+            $existing = $stored->get(rawurldecode($url));
 
-            try {
-                $imported = $this->remoteImageImporter->import(
-                    $url,
-                    'products/peruka/'.$product->external_id.'/gallery',
-                    'public',
-                    ['peruka.pl', 'www.peruka.pl']
-                );
-            } catch (Throwable $exception) {
-                $this->warnings[] = 'Image skipped for Peruka product '.$product->external_id.': '.$url.' — '.$exception->getMessage();
+            if ($existing !== null) {
+                $imported = $existing->only(['disk', 'path', 'source_url', 'mime_type', 'file_size', 'sha256']);
+            } else {
+                try {
+                    $imported = $this->remoteImageImporter->import(
+                        $url,
+                        'products/peruka/'.$product->external_id.'/gallery',
+                        'public',
+                        ['peruka.pl', 'www.peruka.pl']
+                    );
+                } catch (Throwable $exception) {
+                    $this->warnings[] = 'Image skipped for Peruka product '.$product->external_id.': '.$url.' — '.$exception->getMessage();
 
-                continue;
+                    continue;
+                }
             }
 
             $altText = is_array($imageData)
@@ -304,6 +337,11 @@ final class PerukaProductImporter
             ];
         }
 
+        // Nothing came through (peruka.pl down, or no photos listed): the stored photos stay as they are.
+        if ($imageRows === []) {
+            return;
+        }
+
         $imageRows = array_map(fn (int $index): array => $imageRows[$index], PerukaPhotoOrder::order(array_column($imageRows, 'source_url'), $product->slug));
 
         foreach ($imageRows as $position => $row) {
@@ -313,13 +351,10 @@ final class PerukaProductImporter
 
         $paths = array_column($imageRows, 'path');
 
+        // Photos peruka.pl no longer lists go.
         ProductImage::query()
             ->where('product_id', $product->id)
-            ->when(
-                $paths !== [],
-                fn ($query) => $query->whereNotIn('path', $paths),
-                fn ($query) => $query
-            )
+            ->whereNotIn('path', $paths)
             ->delete();
 
         foreach ($imageRows as $row) {

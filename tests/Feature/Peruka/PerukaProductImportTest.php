@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CategoryStatus;
 use App\Enums\Currency;
 use App\Enums\ProductStatus;
 use App\Enums\ProductVariantStatus;
@@ -8,6 +9,8 @@ use App\Enums\VatRate;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Services\Images\RemoteImageImporter;
+use App\Services\Peruka\PerukaProductImporter;
 use App\Services\Products\ProductBrandAttribute;
 use App\Support\Seo\ProductIdentifiers;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -127,10 +130,99 @@ it('updates existing Peruka products by external ID instead of duplicating them'
 
     expect(Product::query()->where('external_source', 'peruka')->count())->toBe(1)
         ->and(ProductVariant::query()->where('product_id', $product->id)->count())->toBe(1)
-        ->and($product->name)->toBe('Updated Peruka product name')
+        // The name stays the shop's; price and stock follow peruka.pl.
+        ->and($product->name)->toBe('Turban z oryginalnym węzłem różowy VERBENA ME12+B61')
         ->and($variant->price_gross_amount)->toBe(8977)
         ->and($variant->stock_status)->toBe(StockStatus::OUT_OF_STOCK)
         ->and($variant->status)->toBe(ProductVariantStatus::ACTIVE);
+});
+
+it('keeps the status, address, texts and categories the shop set when re-importing', function (): void {
+    writePerukaImportFixture('scrapers/peruka/test-product-data.json', [perukaImportProductPayload(['seo_description' => ''])]);
+
+    $this->artisan('peruka:import', ['--from' => 'scrapers/peruka/test-product-data.json', '--status' => 'active', '--no-images' => true])
+        ->assertSuccessful();
+
+    $product = Product::query()->where('external_source', 'peruka')->where('external_id', '38772')->firstOrFail();
+    $ownCategory = Category::query()->create(['slug' => 'turbany-premium', 'name' => 'Turbany premium', 'status' => CategoryStatus::ACTIVE]);
+    $product->update(['description' => '<p>Opis poprawiony w sklepie.</p>', 'seo_title' => 'Tytuł ze sklepu']);
+    $product->categories()->sync([$ownCategory->id => ['is_primary' => true]]);
+
+    // The default --status is draft; peruka.pl renamed the product, rewrote its texts and adds a stylesheet meta.
+    writePerukaImportFixture('scrapers/peruka/test-product-data.json', [perukaImportProductPayload([
+        'name' => 'Nowa nazwa z peruka.pl',
+        'slug' => 'nowy-adres-z-peruka',
+        'description_html' => '<p>Nowy opis z peruka.pl.</p>',
+        'seo_title' => 'Nowy tytuł',
+        'seo_description' => '.produkty { font-family: system-ui; color: #333; } Turban z węzłem.',
+        'canonical_url' => 'https://www.peruka.pl/turban-verbena-me12-flower-nowy.html',
+    ])]);
+
+    $this->artisan('peruka:import', ['--from' => 'scrapers/peruka/test-product-data.json', '--no-images' => true])
+        ->assertSuccessful();
+
+    $product->refresh();
+
+    expect($product->status)->toBe(ProductStatus::ACTIVE)
+        ->and($product->name)->toBe('Turban z oryginalnym węzłem różowy VERBENA ME12+B61')
+        ->and($product->slug)->toBe('turban-verbena-me12-flower')
+        ->and($product->description)->toBe('<p>Opis poprawiony w sklepie.</p>')
+        ->and($product->seo_title)->toBe('Tytuł ze sklepu')
+        // An empty field is filled, without peruka.pl's stylesheet.
+        ->and($product->seo_description)->toBe('Turban z węzłem.')
+        // The link to peruka.pl follows, so the filters keep matching.
+        ->and($product->external_parent_sku)->toBe('https://www.peruka.pl/turban-verbena-me12-flower-nowy.html')
+        ->and($product->categories()->pluck('categories.id')->all())->toBe([$ownCategory->id]);
+});
+
+it('leaves a product deleted in the shop deleted when re-importing', function (): void {
+    writePerukaImportFixture('scrapers/peruka/test-product-data.json', [perukaImportProductPayload()]);
+    $this->artisan('peruka:import', ['--from' => 'scrapers/peruka/test-product-data.json', '--no-images' => true])->assertSuccessful();
+
+    $product = Product::query()->where('external_id', '38772')->firstOrFail();
+    $product->delete();
+
+    $this->artisan('peruka:import', ['--from' => 'scrapers/peruka/test-product-data.json', '--no-images' => true])
+        ->expectsOutputToContain('Skipped: deleted in the shop')
+        ->assertSuccessful();
+
+    expect(Product::withTrashed()->find($product->id)->trashed())->toBeTrue()
+        ->and(Product::withTrashed()->where('external_id', '38772')->count())->toBe(1);
+});
+
+it('reuses stored photos and keeps them when peruka.pl cannot be reached', function (): void {
+    $downloads = [];
+    $failing = false;
+    $remote = Mockery::mock(RemoteImageImporter::class);
+    $remote->shouldReceive('import')->andReturnUsing(function (string $url, string $directory) use (&$downloads, &$failing): array {
+        if ($failing) {
+            throw new RuntimeException('Failed to download image ['.$url.']');
+        }
+
+        $downloads[] = basename($url);
+
+        return ['disk' => 'public', 'path' => $directory.'/'.basename($url), 'source_url' => $url, 'mime_type' => 'image/jpeg', 'file_size' => 128, 'sha256' => hash('sha256', $url)];
+    });
+    app()->instance(RemoteImageImporter::class, $remote);
+
+    $media = 'https://www.peruka.pl/media/products/abc/images/';
+    $importer = app(PerukaProductImporter::class);
+    $payload = fn (array $files): array => perukaImportProductPayload(['images' => array_map(fn (string $file): array => ['url' => $media.$file, 'alt' => null], $files)]);
+
+    $product = $importer->import($payload(['verbena-1.jpg', 'verbena-2.jpg']))['product'];
+
+    // A second import downloads only the new photo and drops the one peruka.pl no longer lists.
+    $importer->import($payload(['verbena-1.jpg', 'verbena-3.jpg']));
+
+    expect($downloads)->toBe(['verbena-1.jpg', 'verbena-2.jpg', 'verbena-3.jpg'])
+        ->and($product->images()->orderBy('sort_order')->pluck('path')->map(fn (string $path): string => basename($path))->all())->toBe(['verbena-1.jpg', 'verbena-3.jpg']);
+
+    // peruka.pl down: a new photo fails, nothing stored is lost.
+    $failing = true;
+    $result = $importer->import($payload(['verbena-4.jpg']));
+
+    expect($result['warnings'])->toHaveCount(1)
+        ->and($product->images()->count())->toBe(2);
 });
 
 it('strips anchor tags from Peruka descriptions during import', function (): void {
