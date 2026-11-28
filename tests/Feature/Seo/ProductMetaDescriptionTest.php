@@ -24,6 +24,7 @@ it('recognises weak meta descriptions', function (?string $meta, bool $weak): vo
     'size prompt in marketing copy' => ['Wybierz ortezę kciuka AT53065! Komfortowa tkanina welurowa, aluminiowa szyna i doskonałe wsparcie w leczeniu urazów. Sprawdź dostępne rozmiary.', false],
     'supplier shop sales line' => ['Kup Seni Super pieluchomajtki dla dorosłych zapinane na rzepy za 19,25 zł | Darmowa dostawa od 119 zł - już w 24h', true],
     'broken list punctuation' => ['Przeciążenia mięśnia brzuchatego łydki,. Niewydolność krążenia kończyn dolnych,. Zapalenie rozcięgna.', true],
+    'supplier stylesheet' => ['.produkty { font-family: system-ui, -apple-system, Arial, sans-serif; color: #333333; max-width: 1150px; margin: 0 auto; line-height: 1.6; background-color: #fcfcfc; } .', true],
 ]);
 
 it('repairs broken list punctuation in stored descriptions and keeps valid long ones whole', function (): void {
