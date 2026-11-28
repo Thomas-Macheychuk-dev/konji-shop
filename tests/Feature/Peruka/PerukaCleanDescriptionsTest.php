@@ -64,3 +64,24 @@ it('removes anchor tags from already imported Peruka product descriptions while 
         ->and($product->description)->not->toContain('</a>')
         ->and($otherProduct->description)->toContain('<a href=');
 });
+
+it('removes stylesheets and scripts from imported Peruka product descriptions', function (): void {
+    $product = Product::query()->create([
+        'name' => 'Turban z jedwabiem LENA SS02',
+        'slug' => 'turban-z-jedwabiem-lena-ss02',
+        'short_description' => '<style>.produkty { font-family: system-ui, -apple-system, Arial, sans-serif; color: #333333; }</style><div class="produkty"><p>Turban do spania.</p></div>',
+        'description' => '<p>Jedwab.</p><script>console.log(1)</script>',
+        'status' => ProductStatus::DRAFT,
+        'external_source' => 'peruka',
+        'external_id' => 'clean-style-001',
+    ]);
+
+    $this->artisan('peruka:clean-descriptions')
+        ->expectsOutputToContain('Updated Peruka product descriptions: 1')
+        ->assertSuccessful();
+
+    $product->refresh();
+
+    expect($product->short_description)->toBe('<div class="produkty"><p>Turban do spania.</p></div>')
+        ->and($product->description)->toBe('<p>Jedwab.</p>');
+});
