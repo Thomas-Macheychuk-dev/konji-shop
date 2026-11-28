@@ -14,6 +14,8 @@ use Illuminate\Support\Str;
  * plus the topper and hair-piece filters of peruka.pl's other categories. Each is a product attribute with a
  * filter_position, so listings offer it wherever the listed products have values.
  *
+ * Turbans get peruka.pl's turban filters (style, shade, pattern, material, lining, peak) the same way.
+ *
  * Both wig suppliers map onto the same attributes: peruka.pl through its filter ids, twojaperuka.pl through its
  * subcategories. Colour belongs to each colour product; the other filters describe the model, so they are copied
  * to every colour of a peruka.pl model (colour_group).
@@ -38,6 +40,22 @@ final class WigFilterAttributes
 
     public const HAIRSTYLE = 'rodzaj-fryzury';
 
+    /*
+     * Turban filters. The slugs name the turban, since a plain "odcien" or "podszewka" attribute may come from
+     * another supplier's products (stocking shades…) and would turn into a shop-wide filter.
+     */
+    public const TURBAN_STYLE = 'styl-turbanu';
+
+    public const TURBAN_MATERIAL = 'material-turbanu';
+
+    public const TURBAN_PATTERN = 'desen-turbanu';
+
+    public const TURBAN_SHADE = 'odcien-turbanu';
+
+    public const TURBAN_PEAK = 'daszek-turbanu';
+
+    public const TURBAN_LINING = 'podszewka-turbanu';
+
     /** Attribute slug => name and filter position. */
     public const ATTRIBUTES = [
         self::LENGTH => ['name' => 'Długość fryzury', 'position' => 10],
@@ -49,6 +67,17 @@ final class WigFilterAttributes
         self::TOPPER_SIZE => ['name' => 'Wielkość toppera', 'position' => 60],
         self::ATTACHMENT => ['name' => 'Rodzaj mocowania', 'position' => 70],
         self::HAIRSTYLE => ['name' => 'Rodzaj fryzury', 'position' => 80],
+        self::TURBAN_STYLE => ['name' => 'Styl nakrycia głowy', 'position' => 110],
+        self::TURBAN_SHADE => ['name' => 'Odcień', 'position' => 120],
+        self::TURBAN_PATTERN => ['name' => 'Deseń', 'position' => 130],
+        self::TURBAN_MATERIAL => ['name' => 'Materiał dominujący', 'position' => 140],
+        self::TURBAN_LINING => ['name' => 'Podszewka', 'position' => 150],
+        self::TURBAN_PEAK => ['name' => 'Daszek', 'position' => 160],
+    ];
+
+    /** The turban filters; the others describe hair, and only they let a product's name tell its hair colour. */
+    public const TURBAN_ATTRIBUTES = [
+        self::TURBAN_STYLE, self::TURBAN_SHADE, self::TURBAN_PATTERN, self::TURBAN_MATERIAL, self::TURBAN_LINING, self::TURBAN_PEAK,
     ];
 
     /**
@@ -65,10 +94,16 @@ final class WigFilterAttributes
         8 => self::TOPPER_SIZE,
         25 => self::ATTACHMENT,
         26 => self::HAIRSTYLE,
+        19 => self::TURBAN_STYLE,
+        14 => self::TURBAN_SHADE,
+        13 => self::TURBAN_PATTERN,
+        20 => self::TURBAN_MATERIAL,
+        24 => self::TURBAN_LINING,
+        23 => self::TURBAN_PEAK,
     ];
 
     /** Filters that describe one colour product, not the whole model. */
-    public const PER_COLOUR = [self::COLOUR, self::ROOT_COLOUR];
+    public const PER_COLOUR = [self::COLOUR, self::ROOT_COLOUR, self::TURBAN_SHADE, self::TURBAN_PATTERN];
 
     /**
      * peruka.pl shows these values as pictures without names: the length silhouettes and the hair samples. The
@@ -150,6 +185,23 @@ final class WigFilterAttributes
         return null;
     }
 
+    /**
+     * The hair type a product name describes, for wigs peruka.pl's filter does not list it for (toupees have no
+     * hair type filter there). "Remy" is natural hair.
+     */
+    public static function hairTypeFromName(string $name): ?string
+    {
+        $name = mb_strtolower($name);
+
+        return match (true) {
+            preg_match('/mieszan/u', $name) === 1 => 'Włosy mieszane',
+            preg_match('/termoodporn/u', $name) === 1 => 'Włosy syntetyczne termoodporne',
+            preg_match('/syntety/u', $name) === 1 => 'Włosy syntetyczne',
+            preg_match('/naturaln|remy/u', $name) === 1 => 'Włosy naturalne',
+            default => null,
+        };
+    }
+
     /** The attribute for a filter slug, created or brought up to date. */
     public function attribute(string $slug): Attribute
     {
@@ -181,7 +233,7 @@ final class WigFilterAttributes
             [
                 'value' => $label,
                 'external_option_id' => null,
-                'swatch_value' => self::COLOUR_SWATCHES[$label] ?? null,
+                'swatch_value' => $attribute->slug === self::COLOUR ? (self::COLOUR_SWATCHES[$label] ?? null) : null,
                 'sort_order' => $known === false ? 100 + $sortOrder : $known,
             ],
         );

@@ -24,8 +24,8 @@ final class PerukaFilterCrawler
 {
     public const BASE_URL = 'https://www.peruka.pl';
 
-    /** "Peruki" carries every wig filter; the other categories add their own (topper size, attachment…). */
-    public const DEFAULT_CATEGORIES = ['peruki', 'toppery', 'treski', 'tupety'];
+    /** "Peruki" carries every wig filter; the other categories add their own (topper size, attachment, turban style…). */
+    public const DEFAULT_CATEGORIES = ['peruki', 'toppery', 'treski', 'tupety', 'turbany'];
 
     /** "Peruki" lists about 750 models at 15 a page. */
     private const MAX_PAGES = 200;
