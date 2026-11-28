@@ -16,7 +16,7 @@ final class CleanPerukaProductDescriptionsCommand extends Command
         {--offset=0 : Number of Peruka products to skip before inspecting.}
         {--show-products : Print product IDs and fields that would be/were changed.}';
 
-    protected $description = 'Remove HTML anchor tags from descriptions of already-imported Peruka products while keeping the link text/content.';
+    protected $description = 'Remove HTML anchor tags and page code (stylesheets, scripts) from descriptions of already-imported Peruka products while keeping the link text/content.';
 
     public function handle(): int
     {
@@ -73,7 +73,9 @@ final class CleanPerukaProductDescriptionsCommand extends Command
 
                 $cleaned = PerukaProductHtmlCleaner::clean($current);
 
-                if ($cleaned !== null && $cleaned !== $current) {
+                // A short description that was nothing but page code (peruka.pl's meta description of a page with
+                // its own stylesheet) is cleared; the card then shows none.
+                if (($cleaned !== null || $field === 'short_description') && $cleaned !== $current) {
                     $updates[$field] = $cleaned;
                     $changedFieldNames[] = $field;
                 }
