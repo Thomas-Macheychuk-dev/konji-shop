@@ -14,11 +14,11 @@ uses(RefreshDatabase::class);
 const WIG_MEDIA = 'https://www.peruka.pl/media/products/028c0b0c56b48b548584ed6b3066b843/images/';
 
 it('tells peruka.pl colour samples from model photos and charts', function (): void {
-    foreach (['15-23-6R.jpg', '61.jpg', '2.jpg', '6-8-4R-hh.jpg', '10-14-80-A.jpg', '830-6-4.jpg', 'PER001757-52732.jpg', 'Hai001468-69110.jpg', 'large_26-27-19-8R.jpg', 'EuroBeauty-14-900x900.jpg', 'EuroBeauty-H16-613-900x900.jpg', 'sahara-beige.jpg', 'darkchocolate-mix.jpg', 'sandyblonde-rooted.jpg', 'salt-pepper-mix.jpg'] as $file) {
+    foreach (['15-23-6R.jpg', '61.jpg', '2.jpg', '6-8-4R-hh.jpg', '10-14-80-A.jpg', '830-6-4.jpg', 'PER001757-52732.jpg', 'Hai001468-69110.jpg', 'large_26-27-19-8R.jpg', 'EuroBeauty-14-900x900.jpg', 'EuroBeauty-H16-613-900x900.jpg', 'sahara-beige.jpg', 'darkchocolate-mix.jpg', 'sandyblonde-rooted.jpg', 'salt-pepper-mix.jpg', 'ELL000421-17677.jpg', 'dop002161-65009.jpg'] as $file) {
         expect(PerukaPhotoOrder::isColourSample(WIG_MEDIA.$file))->toBeTrue($file);
     }
 
-    foreach (['Pudding-01.jpeg', 'JELLY-8-14-6R-front-900x900.jpg', 'Hair-Up-Calata-15-23-6R-900x900.jpg', 'ELL000421-17677.jpg', 'turn-mono-part-hotmocca-rooted-bs.jpg', 'baza-tresy.JPG', '-dlugosci.webp', 'cayenne-bernstein-mix-02.jpg', 'cayenne-bernstein-mix-cap.jpeg', '68e3ae384482b-cayenne-bernstein-mix-01.jpg'] as $file) {
+    foreach (['Pudding-01.jpeg', 'JELLY-8-14-6R-front-900x900.jpg', 'Hair-Up-Calata-15-23-6R-900x900.jpg', 'turn-mono-part-hotmocca-rooted-bs.jpg', 'baza-tresy.JPG', '-dlugosci.webp', 'cayenne-bernstein-mix-02.jpg', 'cayenne-bernstein-mix-cap.jpeg', '68e3ae384482b-cayenne-bernstein-mix-01.jpg'] as $file) {
         expect(PerukaPhotoOrder::isColourSample(WIG_MEDIA.$file))->toBeFalse($file);
     }
 
@@ -31,6 +31,14 @@ it('tells peruka.pl colour samples from model photos and charts', function (): v
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['EuroBeauty-14-900x900.jpg', 'baza-tresy.JPG', '001723-19958.jpeg', 'EuroBeauty-12TT26-900x900.jpg'])))->toBe([2, 0, 1, 3])
         // MODEL 2423V: the wig on a mannequin head is numbered like a colour code.
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['EuroBeauty-14-900x900.jpg', '1.jpg', '3.jpg', 'baza-tresy.JPG'])))->toBe([1, 0, 2, 3])
+        // LIA MONO PART II: Ellen Wille stock numbers throughout; the main one is the sample.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['ELL000733-68960.jpg', 'ELL000733-68956.jpg', 'baza-ew-przedzialek-linia-1.jpg'])))->toBe([1, 0, 2])
+        // HUGO: a "dop" stock number in front of photos named after the model.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['dop002161-65009.jpg', 'hugo-nougat-mix-02.jpg']), 'hugo-ginger-blonde-dopinka'))->toBe([1, 0])
+        // RISK SENSITIVE: the sample and its beauty shot share a name.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['risk-sensitive-sandyblonde-rooted.jpg', 'risk-sensitive-sandyblonde-rooted-bs.jpg', 'ELL003649-54430.jpg'])))->toBe([1, 0, 2])
+        ->and(PerukaPhotoOrder::startsWithSample([WIG_MEDIA.'ginger-mono-pearl-mix.jpg', WIG_MEDIA.'ginger-mono-pearl-mix-bs.jpg']))->toBeTrue()
+        ->and(PerukaPhotoOrder::startsWithSample([WIG_MEDIA.'ginger-mono-pearl-mix-bs.jpg', WIG_MEDIA.'ginger-mono-pearl-mix.jpg']))->toBeFalse()
         // Ellen Wille STEVIA: a German colour name, and the model's name only on the wig photos.
         ->and(PerukaPhotoOrder::isColourSample(WIG_MEDIA.'lightchampagner.jpg'))->toBeTrue()
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['zitrone.jpg', 'stevia-sahara-beige-mix-01.jpg', 'stevia-sahara-beige-mix-cap.jpg']), 'stevia-champagne-mix'))->toBe([1, 0, 2])

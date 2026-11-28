@@ -12,7 +12,8 @@ namespace App\Services\Peruka;
  * Peruka.pl names its files: a colour sample is a colour code ("15-23-6R.jpg", "61.jpg", "6-8-4R-hh.jpg"), or
  * a stock number ("PER001757-52732.jpg", "Hai001468-69110.jpg") when it is the main photo. Gallery photos
  * with stock numbers ("Hai001421-68241.jpg") show the wig, as do photos named after the model
- * ("Pudding-01.jpg", "JELLY-8-14-6R-front-900x900.jpg") and Ellen Wille photos ("ELL000421-17677.jpg"). The
+ * ("Pudding-01.jpg", "JELLY-8-14-6R-front-900x900.jpg"). Ellen Wille stock numbers ("ELL000733-68960.jpg") and
+ * "dop…" ones work like the others: the main photo is the sample (LIA MONO PART II, HUGO, 28 November 2026). The
  * cap ("baza-tresy-…") and length ("-dlugosci.webp") charts are shared by every product.
  */
 final class PerukaPhotoOrder
@@ -49,7 +50,7 @@ final class PerukaPhotoOrder
      */
     public static function startsWithSample(array $urls, ?string $productSlug = null): bool
     {
-        return $urls !== [] && (self::isColourCode($urls[0]) || self::isUnnamedSample($urls, $productSlug));
+        return $urls !== [] && (self::isColourCode($urls[0]) || self::hasBeautyShot($urls) || self::isUnnamedSample($urls, $productSlug));
     }
 
     /**
@@ -70,6 +71,29 @@ final class PerukaPhotoOrder
 
         foreach (array_slice($urls, 1) as $url) {
             if (str_contains(mb_strtolower(self::stem($url)), $model) && ! self::isChart($url)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Ellen Wille pairs the colour sample "ginger-mono-pearl-mix.jpg" with the beauty shot
+     * "ginger-mono-pearl-mix-bs.jpg" of the same name.
+     *
+     * @param  list<string|null>  $urls
+     */
+    private static function hasBeautyShot(array $urls): bool
+    {
+        $first = mb_strtolower(self::stem($urls[0] ?? null));
+
+        if ($first === '') {
+            return false;
+        }
+
+        foreach (array_slice($urls, 1) as $url) {
+            if (mb_strtolower(self::stem($url)) === $first.'-bs') {
                 return true;
             }
         }
@@ -109,7 +133,7 @@ final class PerukaPhotoOrder
      */
     public static function isStockNumber(?string $url): bool
     {
-        return preg_match('/^(?:(?:per|hai)\d{4,}-\d+|(?:0\d*|\d{4,})-\d{3,})$/i', self::stem($url)) === 1;
+        return preg_match('/^(?:(?:per|hai|ell|dop)\d{4,}-\d+|(?:0\d*|\d{4,})-\d{3,})$/i', self::stem($url)) === 1;
     }
 
     /**
@@ -146,7 +170,7 @@ final class PerukaPhotoOrder
     {
         $indexes = array_keys($urls);
 
-        if ($urls === [] || (! self::isColourSample($urls[0]) && ! self::isUnnamedSample($urls, $productSlug))) {
+        if ($urls === [] || (! self::isColourSample($urls[0]) && ! self::hasBeautyShot($urls) && ! self::isUnnamedSample($urls, $productSlug))) {
             return $indexes;
         }
 
