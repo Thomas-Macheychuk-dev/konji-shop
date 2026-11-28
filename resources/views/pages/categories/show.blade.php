@@ -3,6 +3,16 @@
 @section('content')
     @php($descriptionParagraphs = preg_split('/\R\s*\R/u', strip_tags($categoryDescription ?? ''), -1, PREG_SPLIT_NO_EMPTY))
     <x-storefront.category-page-shell>
+    @if ($products->count() > 0 || $isFiltered)
+        <x-slot:filters>
+            <x-storefront.listing-filters
+                :action="route('categories.show', $category->slug)"
+                :filters="$filters"
+                :brands="$brands"
+                :attribute-filters="$attributeFilters"
+            />
+        </x-slot:filters>
+    @endif
     <section class="border-b border-slate-200 bg-white">
         <div class="mx-auto max-w-[1480px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
             <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500" aria-label="Okruszki">
@@ -61,10 +71,12 @@
     <section>
         <div class="mx-auto max-w-[1480px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
             @if ($products->count() > 0 || $isFiltered)
-                <x-storefront.listing-toolbar
+                <h2 class="sr-only">Dostępne produkty</h2>
+                <x-storefront.listing-sortbar
                     :action="route('categories.show', $category->slug)"
                     :filters="$filters"
                     :sorts="\App\Services\Storefront\ProductListing::SORTS"
+                    :total="$products->total()"
                     :brands="$brands"
                     :attribute-filters="$attributeFilters"
                 />
@@ -73,22 +85,10 @@
             @if ($products->count() === 0 && $isFiltered)
                 <div class="rounded-[28px] border border-blue-100 bg-blue-50/70 px-6 py-10 text-center">
                     <h2 class="text-xl font-bold text-slate-900">Brak produktów dla wybranych filtrów</h2>
-                    <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">Zmień zakres ceny lub producenta albo wyczyść filtry.</p>
+                    <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">Usuń część filtrów albo wyczyść wszystkie.</p>
                     <a href="{{ route('categories.show', $category->slug) }}" class="mt-5 inline-flex rounded-xl bg-[#155fa8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0b3b70]">Wyczyść filtry</a>
                 </div>
             @elseif ($products->count() > 0)
-                <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 class="text-2xl font-extrabold tracking-tight text-slate-950">Dostępne produkty</h2>
-                        <p class="mt-1 text-sm text-slate-500">Wybierz produkt, aby sprawdzić warianty, rozmiary i dostępność.</p>
-                    </div>
-
-                    <a href="{{ route('legal.contact') }}" class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:text-[#155fa8]">
-                        Potrzebujesz pomocy?
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     @foreach ($products as $product)
                         <x-storefront.product-card :product="$product" :show-code="in_array(mb_strtolower($product->name), $duplicateNames, true)" />
