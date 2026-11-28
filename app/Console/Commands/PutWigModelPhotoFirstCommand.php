@@ -65,14 +65,14 @@ final class PutWigModelPhotoFirstCommand extends Command
 
                     // A colour code in front is always a sample, and a model photo never is one, so those
                     // products can be reordered on any run (Steven's "M14S.jpg", recognised since 27 November).
-                    if (! PerukaPhotoOrder::isColourCode($urls[0])
+                    if (! PerukaPhotoOrder::startsWithSample($urls, $product->slug)
                         && (isset($done[$product->id]) || $images[0]->created_at?->gte($fixedAt))) {
                         $alreadyDone++;
 
                         continue;
                     }
 
-                    $order = PerukaPhotoOrder::order($urls);
+                    $order = PerukaPhotoOrder::order($urls, $product->slug);
 
                     if ($order[0] !== 0) {
                         $changes[] = $this->change($product, $images, $order);
