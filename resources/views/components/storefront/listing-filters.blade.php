@@ -7,8 +7,9 @@
 ])
 
 {{--
-    The filter sidebar of a product listing, shown under the category list. Ticking a box reloads the list; the
-    price waits for its button. The sort select in the listing's sort bar belongs to this form (form="listing-filters").
+    The filter sidebar of a product listing, shown under the category list. On a wide screen ticking a box reloads
+    the list; the price waits for its button. On a phone the panel folds away on every reload, so there the boxes
+    wait for "Pokaż wyniki", which stays at the bottom of the screen while the panel is open. The sort select in the listing's sort bar belongs to this form (form="listing-filters").
 --}}
 @php
     $activeCount = ($filters['price_min'] !== null || $filters['price_max'] !== null ? 1 : 0)
@@ -56,7 +57,7 @@
         aria-label="Filtry"
         class="rounded-[24px] border border-slate-200 bg-white px-5 pb-5 pt-3 shadow-[0_14px_45px_rgba(15,23,42,0.06)] max-lg:mt-3 max-lg:hidden max-lg:data-open:block"
         x-bind:data-open="open"
-        x-on:change="if ($event.target.type === 'checkbox') $el.requestSubmit()"
+        x-on:change="if ($event.target.type === 'checkbox' && window.matchMedia('(min-width: 1024px)').matches) $el.requestSubmit()"
     >
         @if ($searchQuery !== null)
             <input type="hidden" name="q" value="{{ $searchQuery }}">
@@ -154,8 +155,10 @@
             </details>
         @endif
 
-        <button type="submit" class="mt-2 w-full rounded-xl bg-[#155fa8] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0b3b70] lg:hidden">
-            Pokaż wyniki
-        </button>
+        <div class="sticky bottom-0 -mx-5 mt-2 bg-white px-5 pb-1 pt-3 lg:hidden">
+            <button type="submit" class="w-full rounded-xl bg-[#155fa8] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#0b3b70]">
+                Pokaż wyniki
+            </button>
+        </div>
     </form>
 </div>

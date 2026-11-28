@@ -262,6 +262,8 @@ it('filters a wig category by the wig attributes', function (): void {
         ->assertSee('background-color: #bdbdbd', false)
         // The filters sit in the sidebar form, which the sort select above the list belongs to.
         ->assertSeeInOrder(['id="listing-filters"', 'Długość fryzury', 'Kolor włosów', 'Jasny blond', 'form="listing-filters"'], false)
+        // Ticking a box reloads the list only on a wide screen; on a phone it waits for "Pokaż wyniki".
+        ->assertSee("window.matchMedia('(min-width: 1024px)').matches) \$el.requestSubmit()", false)
         // The chosen colour is listed above the products with a link that removes it.
         ->assertSee('aria-label="Usuń filtr: Siwy"', false)
         ->assertSee('<meta name="robots" content="noindex, follow">', false);
