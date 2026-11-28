@@ -17,7 +17,7 @@ final class ImportPerukaProductsCommand extends Command
         {--limit= : Maximum number of products to import.}
         {--offset=0 : Number of products to skip before importing.}
         {--no-images : Do not download or sync product images.}
-        {--status=draft : Product status for imported products: draft, active, or archived.}
+        {--status=draft : Status of newly created products: draft, active, or archived. Products already in the shop keep theirs.}
         {--show-failures : Print failed product imports at the end.}';
 
     protected $description = 'Import scraped Peruka product-data JSON into Konji Shop products. Colour links are imported as independent products.';
