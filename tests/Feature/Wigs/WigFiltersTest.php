@@ -205,8 +205,10 @@ it('filters a wig category by the wig attributes', function (): void {
         ->assertSeeInOrder(['Długość fryzury', 'Krótkie', 'Długie', 'Kolor włosów', 'Jasny blond', 'Siwy'])
         ->assertSee('name="kolor-wlosow[]" value="siwy" checked', false)
         ->assertSee('background-color: #bdbdbd', false)
-        // Length stays a dropdown; hair colour, whose values all have swatches, is a row of chips below.
-        ->assertSeeInOrder(['<summary', 'Długość fryzury', 'Pokaż wyniki', '<fieldset', 'Kolor włosów', 'Jasny blond'], false)
+        // The filters sit in the sidebar form, which the sort select above the list belongs to.
+        ->assertSeeInOrder(['id="listing-filters"', 'Długość fryzury', 'Kolor włosów', 'Jasny blond', 'form="listing-filters"'], false)
+        // The chosen colour is listed above the products with a link that removes it.
+        ->assertSee('aria-label="Usuń filtr: Siwy"', false)
         ->assertSee('<meta name="robots" content="noindex, follow">', false);
 
     // Listings without wigs show no wig filters.

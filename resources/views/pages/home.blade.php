@@ -2,6 +2,17 @@
 
 @section('content')
     <x-storefront.category-page-shell wide>
+    @if ($searchQuery !== '' && ($searchResults->isNotEmpty() || $searchIsFiltered))
+        <x-slot:filters>
+            <x-storefront.listing-filters
+                :action="route('home')"
+                :filters="$searchFilters"
+                :brands="$searchBrands"
+                :attribute-filters="$searchAttributeFilters"
+                :search-query="$searchQuery"
+            />
+        </x-slot:filters>
+    @endif
     @if ($searchQuery !== '')
         <section class="border-b border-slate-200 bg-white">
             <div class="mx-auto max-w-[1480px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -24,13 +35,13 @@
 
                 @if ($searchResults->isNotEmpty() || $searchIsFiltered)
                     <div class="mt-8">
-                        <x-storefront.listing-toolbar
+                        <x-storefront.listing-sortbar
                             :action="route('home')"
                             :filters="$searchFilters"
                             :sorts="\App\Services\Storefront\ProductListing::SEARCH_SORTS"
+                            :total="$searchResults->total()"
                             :brands="$searchBrands"
                             :attribute-filters="$searchAttributeFilters"
-                            :search-query="$searchQuery"
                         />
                     </div>
                 @endif
