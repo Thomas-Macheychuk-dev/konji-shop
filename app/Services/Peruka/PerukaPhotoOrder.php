@@ -125,6 +125,7 @@ final class PerukaPhotoOrder
             // Polish ones on hair clips and accessories ("zimny-bez.jpg", "jasny-braz.jpg", "czarny.jpg").
             .'|jasny|ciemny|sredni|średni|zimny|cieply|ciepły|braz|brąz|bez|beż|czarny|bialy|biały|szary|siwy|rudy|popielaty|zloty|złoty'
             .'|miedziany|kasztanowy|rozowy|różowy|grafitowy|platynowy|miodowy|karmelowy|czekoladowy'
+            .'|srebrny|bezowy|beżowy|kremowy|ecru|perlowy|perłowy|bordowy|czerwony|zielony|niebieski|granatowy|fioletowy|zolty|żółty'
             .'|mix|rooted|shaded|shad|lighted|tipped|toned|frosted|tone';
 
         return preg_match('/^(?:(?:'.$words.')+)(?:[-_](?:(?:'.$words.')+))*$/i', $stem) === 1;
