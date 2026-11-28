@@ -1,7 +1,14 @@
 <?php
 
+use App\Enums\AttributeDisplayType;
+use App\Enums\CategoryStatus;
 use App\Enums\ProductStatus;
+use App\Enums\ProductVariantStatus;
+use App\Models\Attribute;
+use App\Models\AttributeValue;
+use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Support\Seo\ProductMetaDescription;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
@@ -210,3 +217,116 @@ it('does not end a sentence at a Polish abbreviation', function (): void {
 
     expect($meta)->toStartWith('Problem nietrzymania moczu dotyka aż ok. 10% populacji. Ponad 2 miliony osób');
 });
+
+it('reads old-shop copy written as headings and lists split mid-sentence when nothing else qualifies', function (): void {
+    // Old shop (product 15307): the whole description sits in <h3> headings.
+    $headings = '<h3>Thuasne Ortel® P Pas krzyżowo biodrowy</h3><div><h3><strong>nr ID: 2730 01</strong></h3>'
+        .'<h3>Poduszeczki silikonowe 10,5 x 7 cm (zwiększają komfort i skuteczność podtrzymywania).</h3>'
+        .'<h3><br />Podkładki biodrowe można wymieniać i regulować.<br /><br /><strong>Wersje :</strong></h3>'
+        .'<ul><li><h3>jednostronna (2730 01)</h3></li></ul><h3><strong>Wskazania do zastosowania:</strong></h3></div>';
+
+    expect(ProductMetaDescription::build($headings, null, 'Thuasne Ortel 2730 pas przepuklinowy jednostronny'))
+        ->toBe('Thuasne Ortel® P Pas krzyżowo biodrowy. Poduszeczki silikonowe 10,5 x 7 cm (zwiększają komfort i skuteczność podtrzymywania).');
+
+    // Vermeiren (product 268): one sentence split over three list items.
+    $list = '<ul dir="ltr"> <li><span>Tapicerowany stolik z półokrągłym wycięciem,</span></li> <li><span>na czterech kółkach,</span></li> <li><span>konstrukcja składana.</span></li></ul>'
+        .'<section class="vermeiren-colors"><h2>Dostępne kolory</h2><h3>Kolor ramy</h3><ul><li>C16 dotted niebieski</li></ul></section>'
+        .'<section class="vermeiren-medical-notice"><p><strong>To jest wyrób medyczny. Używaj go zgodnie z instrukcją używania lub etykietą.</strong></p></section>';
+
+    expect(ProductMetaDescription::build($list, null, '268'))
+        ->toBe('Tapicerowany stolik z półokrągłym wycięciem, na czterech kółkach, konstrukcja składana.');
+
+    // Sentences glued without a space.
+    expect(ProductMetaDescription::build('<h3>Podkładki biodrowe można wymieniać.Pas zapinany na rzep, z poduszeczką silikonową.</h3>', null, 'Pas'))
+        ->toBe('Podkładki biodrowe można wymieniać. Pas zapinany na rzep, z poduszeczką silikonową.');
+});
+
+it('builds a factual meta description from the product data when the description has no usable text', function (): void {
+    $sandal = metaProduct('Obuwie medyczne damskie BW 172 Wojdak', '<h2>Opis</h2><p>Sandały w kolorze białym.</p>', 'Wojdak', 'Obuwie medyczne', ['36', '37', '38', '39', '40', '41']);
+
+    expect(ProductMetaDescription::fromProductData($sandal))
+        ->toBe('Obuwie medyczne damskie BW 172 Wojdak. Sandały w kolorze białym. Rozmiary: 36–41.');
+
+    // Only contact details and a parameter list; the company suffix is dropped from the brand.
+    $footrest = metaProduct(
+        'Podnóżek do wózka inwalidzkiego RF-3, para',
+        '<p>Opis towaru Producent: Reha Fund sp. z o. o., ul. Staniewicka 14, 03-310 Warszawa, www.rehafund.pl</p><p>Parametry produktu Podatek VAT 23,00% Kod EAN 5903940701448</p>',
+        'Reha Fund sp. z o.o.',
+        'Akcesoria do wózków inwalidzkich',
+        [],
+        'Podnóżek do wózka inwalidzkiego RF-3, para. Symbol: CZZ/R/POD/07/P.',
+    );
+
+    expect(ProductMetaDescription::fromProductData($footrest))
+        ->toBe('Podnóżek do wózka inwalidzkiego RF-3, para marki Reha Fund – akcesoria do wózków inwalidzkich.');
+
+    // A scraped shop footer: the old meta description's sentence is used instead.
+    $forceps = metaProduct(
+        'Kleszczyki naczyniowe Kocher',
+        '<ul><li>O sklepie</li><li>O firmie</li><li>Zamówienia</li><li>Warunki dostawy</li><li>Gwarancja i reklamacje</li><li>Kontakt</li></ul>'
+        .'<p>Parametry produktu</p><p>Jednostka miary szt.</p><p>Numer katalogowy KN-158-120-ZMS</p>',
+        null,
+        'Narzędzia chirurgiczne',
+        [],
+        'Kleszczyki naczyniowe typu Kocher - zagięte o długości 12 cm.',
+    );
+
+    expect(ProductMetaDescription::fromProductData($forceps))
+        ->toBe('Kleszczyki naczyniowe Kocher – narzędzia chirurgiczne. Kleszczyki naczyniowe typu Kocher - zagięte o długości 12 cm.');
+
+    // A description that starts with the name opens the text in its place; sizes are listed when few.
+    $sheet = metaProduct('Prześcieradło jersey z gumą', '<p>Prześcieradło jersey z gumą na materac roz. 60x120 cm</p>', 'BabyMatex', 'Dla dzieci', ['S', 'M', 'L'], null, 'Pościel');
+
+    expect(ProductMetaDescription::fromProductData($sheet))
+        ->toBe('Prześcieradło jersey z gumą na materac roz. 60x120 cm marki BabyMatex – pościel. Rozmiary: S, M, L.');
+
+    // Too little to say: nothing rather than a padded line.
+    expect(ProductMetaDescription::fromProductData(metaProduct('Testowy Produkt', '<p>Test123.</p>', null, null, [])))->toBeNull();
+});
+
+it('rebuilds weak meta descriptions from the product data in the command', function (): void {
+    $sandal = metaProduct('Obuwie medyczne damskie BW 172 Wojdak', '<h2>Opis</h2><p>Sandały w kolorze białym.</p>', 'Wojdak', 'Obuwie medyczne', ['36', '41'], 'Obuwie medyczne damskie BW 172 Wojdak. Sandały w kolorze białym.');
+
+    expect(Artisan::call('seo:product-meta-descriptions', ['--write' => true]))->toBe(0)
+        ->and(Artisan::output())->toContain('REBUILT_META=1 FROM_DESCRIPTION=0 FROM_PRODUCT_DATA=1')->toContain('FROM_PRODUCT_DATA')
+        ->and($sandal->fresh()->seo_description)->toBe('Obuwie medyczne damskie BW 172 Wojdak. Sandały w kolorze białym. Rozmiary: 36, 41.');
+
+    // The new text is not weak, so a second run leaves it alone.
+    expect(Artisan::call('seo:product-meta-descriptions'))->toBe(0)
+        ->and(Artisan::output())->toContain('WEAK_META=0');
+});
+
+/**
+ * @param  list<string>  $sizes
+ */
+function metaProduct(string $name, string $description, ?string $brand, ?string $category, array $sizes, ?string $oldMeta = null, ?string $parentCategory = null): Product
+{
+    static $sequence = 0;
+    $sequence++;
+
+    $product = Product::query()->forceCreate([
+        'name' => $name, 'slug' => 'meta-product-'.$sequence, 'status' => ProductStatus::ACTIVE,
+        'description' => $description, 'seo_description' => $oldMeta, 'external_source' => 'test',
+    ]);
+
+    if ($brand !== null) {
+        $producer = Attribute::query()->firstOrCreate(['slug' => 'producent'], ['name' => 'Producent', 'display_type' => AttributeDisplayType::SELECT]);
+        $product->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $producer->id, 'value' => $brand, 'slug' => 'brand-'.$sequence])->id);
+    }
+
+    if ($category !== null) {
+        $parent = $parentCategory === null ? null
+            : Category::query()->create(['slug' => 'meta-parent-'.$sequence, 'name' => $parentCategory, 'status' => CategoryStatus::ACTIVE]);
+        $leaf = Category::query()->create(['slug' => 'meta-category-'.$sequence, 'name' => $category, 'status' => CategoryStatus::ACTIVE, 'parent_id' => $parent?->id]);
+        $product->categories()->attach($leaf->id, ['is_primary' => true]);
+    }
+
+    $size = Attribute::query()->firstOrCreate(['slug' => 'meta-size'], ['name' => 'Rozmiar', 'display_type' => AttributeDisplayType::SELECT]);
+
+    foreach ($sizes as $index => $label) {
+        $variant = ProductVariant::query()->create(['product_id' => $product->id, 'sku' => 'META-'.$sequence.'-'.$index, 'is_default' => $index === 0, 'status' => ProductVariantStatus::ACTIVE]);
+        $variant->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $size->id, 'value' => $label, 'slug' => 'size-'.$sequence.'-'.$index, 'sort_order' => $index])->id);
+    }
+
+    return $product->load(['categories.parent.parent.parent', 'attributeValues.attribute', 'variants.attributeValues.attribute']);
+}

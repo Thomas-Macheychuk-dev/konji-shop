@@ -21,7 +21,7 @@ final class RebuildProductMetaDescriptionsCommand extends Command
         {--samples=20 : Number of sample changes to print.}
         {--show-unusable=0 : Print up to this many products per source whose description gives no usable meta description.}';
 
-    protected $description = 'Preview, apply or roll back rebuilding weak product meta descriptions from the product description.';
+    protected $description = 'Preview, apply or roll back rebuilding weak product meta descriptions from the product description, or from the product data when the description has no usable text.';
 
     private const BACKUP_DIRECTORY = 'seo-repairs';
 
@@ -35,22 +35,34 @@ final class RebuildProductMetaDescriptionsCommand extends Command
         $weak = 0;
         $noSource = [];
         $unusable = [];
+        $fromData = 0;
         $perSource = max(0, (int) $this->option('show-unusable'));
 
         Product::query()
             ->where('status', ProductStatus::ACTIVE->value)
             ->orderBy('id')
             ->select(['id', 'name', 'short_description', 'description', 'seo_description', 'external_source'])
-            ->chunkById(200, function ($products) use (&$changes, &$weak, &$noSource, &$unusable, $perSource): void {
-                foreach ($products as $product) {
+            ->chunkById(200, function ($products) use (&$changes, &$weak, &$noSource, &$unusable, &$fromData, $perSource): void {
+                $weakProducts = $products->filter(fn (Product $product): bool => ProductMetaDescription::isWeak($product->getRawOriginal('seo_description')));
+
+                // Only the weak products need the data the fallback reads.
+                $weakProducts->load([
+                    'categories' => fn ($query) => $query->orderByDesc('category_product.is_primary')->orderBy('categories.id'),
+                    'categories.parent.parent.parent',
+                    'attributeValues.attribute',
+                    'variants.attributeValues.attribute',
+                ]);
+
+                foreach ($weakProducts as $product) {
                     $old = $product->getRawOriginal('seo_description');
-
-                    if (! ProductMetaDescription::isWeak($old)) {
-                        continue;
-                    }
-
                     $weak++;
                     $new = ProductMetaDescription::build($product->description, $product->short_description, (string) $product->name);
+                    $isFromData = false;
+
+                    if ($new === null) {
+                        $new = ProductMetaDescription::fromProductData($product);
+                        $isFromData = $new !== null;
+                    }
 
                     if ($new === null || $new === $old) {
                         $source = (string) ($product->external_source ?: 'unknown');
@@ -63,8 +75,10 @@ final class RebuildProductMetaDescriptionsCommand extends Command
                         continue;
                     }
 
+                    $fromData += $isFromData ? 1 : 0;
                     $changes[] = [
                         'id' => $product->id,
+                        'from_data' => $isFromData,
                         'source' => $product->external_source,
                         'old_meta' => $old,
                         'new_meta' => $new,
@@ -76,7 +90,7 @@ final class RebuildProductMetaDescriptionsCommand extends Command
 
         $this->line('=== PRODUCT META DESCRIPTIONS ===');
         $this->line('WEAK_META='.$weak);
-        $this->line('REBUILT_META='.count($changes));
+        $this->line('REBUILT_META='.count($changes).' FROM_DESCRIPTION='.(count($changes) - $fromData).' FROM_PRODUCT_DATA='.$fromData);
         $this->line('NO_USABLE_DESCRIPTION='.array_sum($noSource));
 
         foreach (array_slice($noSource, 0, 10, true) as $source => $count) {
@@ -95,7 +109,7 @@ final class RebuildProductMetaDescriptionsCommand extends Command
 
         for ($i = 0; $i < count($changes) && $i / $step < $samples; $i += $step) {
             $change = $changes[$i];
-            $this->line($change['id'].' ['.$change['source'].']');
+            $this->line($change['id'].' ['.$change['source'].']'.($change['from_data'] ? ' FROM_PRODUCT_DATA' : ''));
             $this->line('  OLD: '.($change['old_meta'] ?? '(empty)'));
             $this->line('  NEW: '.$change['new_meta']);
         }
