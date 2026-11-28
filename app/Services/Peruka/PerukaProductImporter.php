@@ -304,7 +304,7 @@ final class PerukaProductImporter
             ];
         }
 
-        $imageRows = array_map(fn (int $index): array => $imageRows[$index], PerukaPhotoOrder::order(array_column($imageRows, 'source_url')));
+        $imageRows = array_map(fn (int $index): array => $imageRows[$index], PerukaPhotoOrder::order(array_column($imageRows, 'source_url'), $product->slug));
 
         foreach ($imageRows as $position => $row) {
             $imageRows[$position]['sort_order'] = $position;

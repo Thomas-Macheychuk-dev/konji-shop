@@ -40,6 +40,43 @@ final class PerukaPhotoOrder
             || (preg_match('/^m?\d+[a-z]{0,2}(?:[-_]\d*[a-z]{0,2})*$/i', $stem) === 1 && ! self::isStockNumber($url));
     }
 
+    /**
+     * The first photo is surely a colour sample, so the photos can be reordered on any run: a colour code or
+     * colour name, or a photo the model's name is missing from (see isUnnamedSample()). A stock number is left
+     * out: after a reorder a model photo with one can be first.
+     *
+     * @param  list<string|null>  $urls
+     */
+    public static function startsWithSample(array $urls, ?string $productSlug = null): bool
+    {
+        return $urls !== [] && (self::isColourCode($urls[0]) || self::isUnnamedSample($urls, $productSlug));
+    }
+
+    /**
+     * Ellen Wille names wig photos after the model ("stevia-sahara-beige-mix-01.jpg") and the colour sample after
+     * the colour, in spellings no list keeps up with ("champagner.jpg"). So a first photo without digits that
+     * lacks the model's name, the first word of the product slug, while a later photo has it, is the sample.
+     *
+     * @param  list<string|null>  $urls
+     */
+    private static function isUnnamedSample(array $urls, ?string $productSlug): bool
+    {
+        $model = mb_strtolower(explode('-', (string) $productSlug)[0]);
+        $first = mb_strtolower(self::stem($urls[0] ?? null));
+
+        if (mb_strlen($model) < 3 || $first === '' || preg_match('/\d/', $first) === 1 || str_contains($first, $model) || self::isChart($urls[0])) {
+            return false;
+        }
+
+        foreach (array_slice($urls, 1) as $url) {
+            if (str_contains(mb_strtolower(self::stem($url)), $model) && ! self::isChart($url)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** A EuroBeauty party wig colour sample: "EuroBeauty-14-900x900.jpg", "EuroBeauty-H16-613-900x900.jpg". */
     private static function isEuroBeauty(?string $url): bool
     {
@@ -58,6 +95,9 @@ final class PerukaPhotoOrder
             .'|brown|braun|rot|red|black|white|grey|gray|beige|sahara|bahama|caramel|nougat|hazelnut|hazel|nut|auburn|cinnamon|tobacco'
             .'|tabac|salt|pepper|rosewood|rose|mahogany|mahagoni|chestnut|cherry|plum|lavender|safran|saffron|flame|fire|storm|cognac'
             .'|wine|vino|teak|copper|chilli|chili|mango|tizian|mint|powder|honey|cream|berry|granat|blue|multi|metallic|silk'
+            // German spellings in Ellen Wille's file names ("champagner.jpg", "lightchampagner.jpg").
+            .'|champagner|schokolade|schoko|karamell|kupfer|kastanie|dunkel|schwarz|weiss|grau|silber|perl|natur|haselnuss'
+            .'|nuss|honig|zimt|mandel|aubergine|kirsch|blau|rosa|lila|asch|ash'
             .'|mix|rooted|shaded|shad|lighted|tipped|toned|frosted|tone';
 
         return preg_match('/^(?:(?:'.$words.')+)(?:[-_](?:(?:'.$words.')+))*$/i', $stem) === 1;
@@ -102,11 +142,11 @@ final class PerukaPhotoOrder
      * @param  list<string|null>  $urls
      * @return list<int>
      */
-    public static function order(array $urls): array
+    public static function order(array $urls, ?string $productSlug = null): array
     {
         $indexes = array_keys($urls);
 
-        if ($urls === [] || ! self::isColourSample($urls[0])) {
+        if ($urls === [] || (! self::isColourSample($urls[0]) && ! self::isUnnamedSample($urls, $productSlug))) {
             return $indexes;
         }
 
