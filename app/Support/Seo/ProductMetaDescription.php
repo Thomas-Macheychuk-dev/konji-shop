@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Seo;
 
+use App\Support\Products\DescriptionCode;
 use Illuminate\Support\Str;
 
 /**
@@ -61,6 +62,8 @@ final class ProductMetaDescription
         $plain = self::squish((string) $meta);
 
         if (mb_strlen($plain) < self::MIN_LENGTH
+            // peruka.pl's own meta description of a page with a stylesheet starts ".produkty { font-family: … }".
+            || DescriptionCode::contains($plain)
             || preg_match(self::PAGE_CHROME, $plain) === 1
             || preg_match(self::BROKEN_PUNCTUATION, $plain) === 1
             || ShopPromoText::matches($plain)) {

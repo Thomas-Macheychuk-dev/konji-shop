@@ -21,6 +21,11 @@ final class DescriptionCode
 
     private const RULES = '/'.self::SELECTOR.'(?:\s*[,>+~]?\s*'.self::SELECTOR.')*\s*\{(?:\s*[a-z-]+\s*:[^{};<>]+;?)+\s*\}/iu';
 
+    public static function contains(?string $text): bool
+    {
+        return $text !== null && (preg_match(self::BLOCKS, $text) === 1 || preg_match(self::RULES, $text) === 1);
+    }
+
     /** The text without page code; null when nothing but code and punctuation was left. */
     public static function remove(?string $text): ?string
     {
