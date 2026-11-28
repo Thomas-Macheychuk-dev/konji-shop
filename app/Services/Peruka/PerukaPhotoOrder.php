@@ -23,10 +23,38 @@ final class PerukaPhotoOrder
         return self::isColourCode($url) || self::isStockNumber($url);
     }
 
-    /** Also Ellen Wille's men's colours with an "M" and a letter suffix ("M14S.jpg", "M3S.jpg" for Steven). */
+    /**
+     * A file that is always a colour sample, wherever it is: a colour code, also Ellen Wille's men's colours with
+     * an "M" and a letter suffix ("M14S.jpg", "M3S.jpg" for Steven), a EuroBeauty code ("EuroBeauty-24H613-900x900.jpg")
+     * or an Ellen Wille colour name ("sahara-beige.jpg", "darkchocolate-mix.jpg").
+     */
     public static function isColourCode(?string $url): bool
     {
-        return preg_match('/^m?\d+[a-z]{0,2}(?:[-_]\d*[a-z]{0,2})*$/i', self::stem($url)) === 1 && ! self::isStockNumber($url);
+        $stem = self::stem($url);
+
+        if (preg_match('/^eurobeauty[-_][a-z0-9]+(?:[-_][a-z0-9]+)*$/i', $stem) === 1) {
+            return true;
+        }
+
+        return self::isColourName($stem)
+            || (preg_match('/^m?\d+[a-z]{0,2}(?:[-_]\d*[a-z]{0,2})*$/i', $stem) === 1 && ! self::isStockNumber($url));
+    }
+
+    /**
+     * Every part of the name is a colour word, alone or run together ("sandyblonde", "lightbernstein"), as in
+     * Ellen Wille's colour names (28 November 2026). A model photo has the model's name or a number in it
+     * ("cayenne-bernstein-mix-02.jpg", "turn-mono-part-hotmocca-rooted-bs.jpg").
+     */
+    private static function isColourName(string $stem): bool
+    {
+        $words = 'dark|light|middle|mittel|hell|hot|pastel|silver|platinum|platin|ivory|candy|toffee|ginger|golden|gold|ice|cosmo|nature'
+            .'|smoke|smoky|snow|stone|pearl|champagne|bernstein|sandy|sand|blonde|blond|chocolate|espresso|mocca|mokka|coffee|cappuccino'
+            .'|brown|braun|rot|red|black|white|grey|gray|beige|sahara|bahama|caramel|nougat|hazelnut|hazel|nut|auburn|cinnamon|tobacco'
+            .'|tabac|salt|pepper|rosewood|rose|mahogany|mahagoni|chestnut|cherry|plum|lavender|safran|saffron|flame|fire|storm|cognac'
+            .'|wine|vino|teak|copper|chilli|chili|mango|tizian|mint|powder|honey|cream|berry|granat|blue|multi|metallic|silk'
+            .'|mix|rooted|shaded|shad|lighted|tipped|toned|frosted|tone';
+
+        return preg_match('/^(?:(?:'.$words.')+)(?:[-_](?:(?:'.$words.')+))*$/i', $stem) === 1;
     }
 
     /**
