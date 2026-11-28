@@ -10,8 +10,8 @@ use App\Models\AttributeValue;
 use Illuminate\Support\Str;
 
 /**
- * The wig filters, as on peruka.pl (owner, 27 November 2026): hair length, structure, colour, base and hair type,
- * plus the topper and hair-piece filters of peruka.pl's other categories. Each is a product attribute with a
+ * The wig filters, as on peruka.pl (owner, 27 November 2026): hair length, structure, colour, base, soft lace
+ * hairline ("Linia rozmyta") and hair type, plus the topper and hair-piece filters of peruka.pl's other categories. Each is a product attribute with a
  * filter_position, so listings offer it wherever the listed products have values.
  *
  * Turbans get peruka.pl's turban filters (style, shade, pattern, material, lining, peak) the same way.
@@ -29,6 +29,8 @@ final class WigFilterAttributes
     public const COLOUR = 'kolor-wlosow';
 
     public const BASE = 'baza-peruki';
+
+    public const LACE_LINE = 'linia-rozmyta';
 
     public const HAIR_TYPE = 'rodzaj-wlosa';
 
@@ -63,6 +65,7 @@ final class WigFilterAttributes
         self::COLOUR => ['name' => 'Kolor włosów', 'position' => 30],
         self::ROOT_COLOUR => ['name' => 'Kolor z odrostem', 'position' => 35],
         self::BASE => ['name' => 'Baza', 'position' => 40],
+        self::LACE_LINE => ['name' => 'Linia rozmyta', 'position' => 45],
         self::HAIR_TYPE => ['name' => 'Rodzaj włosa', 'position' => 50],
         self::TOPPER_SIZE => ['name' => 'Wielkość toppera', 'position' => 60],
         self::ATTACHMENT => ['name' => 'Rodzaj mocowania', 'position' => 70],
@@ -81,8 +84,8 @@ final class WigFilterAttributes
     ];
 
     /**
-     * peruka.pl filter id ("app_product_filter[12][…]") => our attribute. Filter 15, "Linia rozmyta", has the
-     * single value "Tak" and is left out.
+     * peruka.pl filter id ("app_product_filter[12][…]") => our attribute. Filter 15, "Linia rozmyta" (a soft lace
+     * hairline), has the single value "Tak" on wigs and toppers, so it shows as one checkbox.
      */
     public const PERUKA_FILTERS = [
         1 => self::LENGTH,
@@ -90,6 +93,7 @@ final class WigFilterAttributes
         12 => self::COLOUR,
         16 => self::ROOT_COLOUR,
         6 => self::BASE,
+        15 => self::LACE_LINE,
         7 => self::HAIR_TYPE,
         8 => self::TOPPER_SIZE,
         25 => self::ATTACHMENT,
@@ -187,7 +191,8 @@ final class WigFilterAttributes
 
     /**
      * The hair type a product name describes, for wigs peruka.pl's filter does not list it for (toupees have no
-     * hair type filter there). "Remy" is natural hair.
+     * hair type filter there). Natural hair gets its origin where the name says it, as peruka.pl's filter does
+     * (słowiańskie, europejskie, azjatyckie); "remy" and other natural hair without one is plain natural hair.
      */
     public static function hairTypeFromName(string $name): ?string
     {
@@ -197,7 +202,10 @@ final class WigFilterAttributes
             preg_match('/mieszan/u', $name) === 1 => 'Włosy mieszane',
             preg_match('/termoodporn/u', $name) === 1 => 'Włosy syntetyczne termoodporne',
             preg_match('/syntety/u', $name) === 1 => 'Włosy syntetyczne',
-            preg_match('/naturaln|remy/u', $name) === 1 => 'Włosy naturalne',
+            preg_match('/słowiańsk|slowiansk/u', $name) === 1 => 'Włosy naturalne słowiańskie',
+            preg_match('/europejsk/u', $name) === 1 => 'Włosy naturalne europejskie',
+            preg_match('/azjatyck/u', $name) === 1 => 'Włosy naturalne azjatyckie',
+            preg_match('/naturaln|\bremy\b/u', $name) === 1 => 'Włosy naturalne',
             default => null,
         };
     }

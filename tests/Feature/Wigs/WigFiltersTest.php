@@ -71,6 +71,7 @@ it('reads which products each peruka.pl filter value lists', function (): void {
         $numbers = ! $filtered ? range(1, 31) : match ($chosen) {
             '1/103' => [1, 2],
             '17/88' => [3],
+            '15/84' => [4, 5],
             default => range(1, 31), // The long-hair filter "does not take".
         };
         $pageNumber = str_contains($request->url(), '/peruki/2/') ? 2 : 1;
@@ -78,7 +79,7 @@ it('reads which products each peruka.pl filter value lists', function (): void {
         return Http::response($page(array_slice($numbers, ($pageNumber - 1) * 16, 16), $pageNumber, $filtered));
     });
 
-    $result = app(PerukaFilterCrawler::class)->withDelay(0)->crawlCategory('peruki', [1, 17]);
+    $result = app(PerukaFilterCrawler::class)->withDelay(0)->crawlCategory('peruki', [1, 17, 15]);
 
     expect($result['category_id'])->toBe(5)
         ->and($result['all'])->toHaveCount(31)
@@ -87,8 +88,8 @@ it('reads which products each peruka.pl filter value lists', function (): void {
         ->and($result['filters'][1]['values'][106]['urls'])->toBeNull()
         ->and($result['failed'])->toHaveKey('peruki 1/106')
         ->and($result['filters'][17]['values'][88])->toMatchArray(['label' => 'Kręcone', 'urls' => ['https://www.peruka.pl/wig-3.html']])
-        // "Linia rozmyta" is read from the form but not fetched.
-        ->and($result['filters'][15]['values'][84]['urls'])->toBeNull()
+        // "Linia rozmyta" has a single value.
+        ->and($result['filters'][15]['values'][84])->toMatchArray(['label' => 'Tak', 'urls' => ['https://www.peruka.pl/wig-4.html', 'https://www.peruka.pl/wig-5.html']])
         // The filter is cleared at the end.
         ->and($chosen)->toBeNull()
         // peruka.pl answers 500 to a filter POST without the category page as Referer.
@@ -132,7 +133,8 @@ it('previews, writes and rolls back the wig filter attributes', function (): voi
         ->expectsOutputToContain('PRODUCTS=5 CHANGES=5 COLOUR_FROM_NAME=2 HAIR_TYPE_FROM_NAME=0 UNMATCHED_URLS=1')
         ->expectsOutputToContain('Długość fryzury: Krótkie=4, Długie=1')
         ->expectsOutputToContain('UNMATCHED https://www.peruka.pl/gone.html')
-        ->expectsOutputToContain('UNKNOWN_FILTER peruki 15')
+        ->expectsOutputToContain('Linia rozmyta: Tak=1')
+        ->doesntExpectOutputToContain('UNKNOWN_FILTER')
         ->expectsOutputToContain('MODE=READ_ONLY')
         ->assertSuccessful();
 
@@ -148,7 +150,7 @@ it('previews, writes and rolls back the wig filter attributes', function (): voi
     // The model's length and hair type reach both Steven colours; the colour stays each product's own.
     expect($labels($steven14))->toBe(['dlugosc-fryzury' => 'Krótkie', 'kolor-wlosow' => 'Brąz', 'rodzaj-wlosa' => 'Włosy syntetyczne'])
         ->and($labels($steven56))->toBe(['dlugosc-fryzury' => 'Krótkie', 'kolor-wlosow' => 'Siwy', 'rodzaj-wlosa' => 'Włosy syntetyczne'])
-        ->and($labels($cherry))->toBe(['dlugosc-fryzury' => 'Krótkie', 'kolor-wlosow' => 'Ciemny blond'])
+        ->and($labels($cherry))->toBe(['dlugosc-fryzury' => 'Krótkie', 'kolor-wlosow' => 'Ciemny blond', 'linia-rozmyta' => 'Tak'])
         ->and($labels($accessory))->toBe([])
         ->and($labels($claudia))->toBe(['dlugosc-fryzury' => 'Krótkie', 'kolor-wlosow' => 'Jasny blond'])
         // No colour in the name: the colour subcategory decides.
@@ -218,10 +220,18 @@ it('tells the hair type from a wig name', function (string $name, ?string $hairT
     expect(WigFilterAttributes::hairTypeFromName($name))->toBe($hairType);
 })->with([
     ['Tupet męski z włosów naturalnych remy ciemny brąz BRUN 1B', 'Włosy naturalne'],
+    ['Peruka z włosów naturalnych słowiańskich jasny blond EWA', 'Włosy naturalne słowiańskie'],
+    ['dop-200-55-wlos-slowianski-30-8-12', 'Włosy naturalne słowiańskie'],
+    ['Topper z naturalnych włosów europejskich remy brąz MILA', 'Włosy naturalne europejskie'],
+    ['Peruka z włosów naturalnych azjatyckich czarna KIM', 'Włosy naturalne azjatyckie'],
+    ['Peruka z włosów mieszanych naturalnych i syntetycznych LISA', 'Włosy mieszane'],
+    ['Peruka syntetyczna termoodporna RITA', 'Włosy syntetyczne termoodporne'],
     ['Tupet męski z włosa syntetycznego brąz JET M14s', 'Włosy syntetyczne'],
     ['Peruka syntetyczna termoodporna ruda ALDER', 'Włosy syntetyczne termoodporne'],
     ['Peruka z włosów mieszanych LISA', 'Włosy mieszane'],
     ['Peruka damska ciemny blond CHERRY', null],
+    ['Topper REMY brąz', 'Włosy naturalne'],
+    ['Peruka EXTREMY', null],
 ]);
 
 it('filters a wig category by the wig attributes', function (): void {
