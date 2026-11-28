@@ -70,7 +70,8 @@
 
         @if (filled($product->short_description))
             <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">
-                {{ strip_tags($product->short_description) }}
+                {{-- A <style> or <script> block in the text would otherwise show as raw code. --}}
+                {{ strip_tags(preg_replace('#<(style|script)\b[^>]*>.*?</\1>#isu', ' ', $product->short_description) ?? '') }}
             </p>
         @endif
 

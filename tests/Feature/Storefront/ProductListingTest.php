@@ -184,6 +184,16 @@ it('keeps filters in pagination links and out of the search index', function ():
     $this->get('/categories/ortezy-kolana')->assertDontSee('noindex', false);
 });
 
+it('leaves a stylesheet in the short description off the card', function (): void {
+    listingProduct('Turban z jedwabiem LENA SS02')->forceFill([
+        'short_description' => '<style>.produkty { font-family: system-ui; color: #333333; }</style><p>Turban do spania z jedwabiem.</p>',
+    ])->save();
+
+    $this->get('/categories/ortezy-kolana')
+        ->assertSee('Turban do spania z jedwabiem.')
+        ->assertDontSee('font-family: system-ui');
+});
+
 it('shows codes on cards that share a name', function (): void {
     listingProduct('2x Stabilizator Orteza', 5120, ['parent_sku' => '1-02-G']);
     listingProduct('2x Stabilizator Orteza', 4500, ['parent_sku' => '1-03-G']);
