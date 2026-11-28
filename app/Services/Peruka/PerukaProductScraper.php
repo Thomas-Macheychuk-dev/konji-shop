@@ -98,9 +98,54 @@ final class PerukaProductScraper
             'sku' => $this->firstAttr($crawler, 'meta[itemprop="sku"][content]', 'content'),
             'images' => $this->extractImages($crawler, $sourceUrl),
             'variant_product_urls' => $this->extractVariantProductUrls($crawler, $sourceUrl),
+            // The colours of the model, so an import links them without fetching the pages again.
+            ...$this->colourLinks($crawler, $sourceUrl),
             'is_medical_device' => $this->isMedicalDevice($crawler),
             'warnings' => $this->warnings($name, $priceGrossAmount, $descriptionHtml),
         ];
+    }
+
+    /**
+     * Peruka.pl sells each colour of a wig as its own page. The "Wybierz kolor" strip (#product-colors) links the
+     * other colours of the model, labelled with their colour codes; the page's own colour follows "#" in its
+     * title ("… CALATA # 15/23/6R").
+     *
+     * @return array{colour_label: string|null, colour_siblings: array<string, string|null>}
+     */
+    public function colourLinks(Crawler $crawler, string $url): array
+    {
+        $self = $this->normalizeProductUrl($url) ?? $url;
+        $siblings = [];
+
+        $crawler->filter('#product-colors a[href]')->each(function (Crawler $node) use (&$siblings, $url): void {
+            $href = $this->normalizeProductUrl((string) $node->attr('href'), $url);
+
+            if ($href !== null) {
+                $siblings[$href] = $this->cleanColourText($node->text('')) ?? $siblings[$href] ?? null;
+            }
+        });
+
+        unset($siblings[$self]);
+        $label = null;
+
+        foreach (['h1', 'title'] as $selector) {
+            $node = $crawler->filter($selector)->first();
+            $text = $node->count() > 0 ? $node->text('') : '';
+
+            if (str_contains($text, '#')) {
+                $label = $this->cleanColourText(preg_replace('/\|.*$/u', '', substr($text, strrpos($text, '#') + 1)) ?? '');
+                break;
+            }
+        }
+
+        return ['colour_label' => $label, 'colour_siblings' => $siblings];
+    }
+
+    private function cleanColourText(string $text): ?string
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+
+        return $text !== '' ? $text : null;
     }
 
     /**

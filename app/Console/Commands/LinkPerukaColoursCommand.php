@@ -25,6 +25,7 @@ final class LinkPerukaColoursCommand extends Command
 {
     protected $signature = 'peruka:link-colours
         {--from= : A crawl saved by an earlier run (CRAWL=). Otherwise peruka.pl is fetched.}
+        {--product-data= : A peruka:crawl-product-data file (under storage/app); its pages carry the colours, so nothing is fetched.}
         {--crawl=catalogue-repairs/peruka-colours-crawl.json : Where the crawl is saved every 50 pages; a new run continues from it.}
         {--fresh : Ignore the saved crawl and fetch every page again.}
         {--delay-ms=500 : Pause between peruka.pl requests.}
@@ -63,7 +64,11 @@ final class LinkPerukaColoursCommand extends Command
             }
         }
 
-        $crawl = filled($this->option('from')) ? $this->load((string) $this->option('from')) : $this->crawl(array_keys($idsByUrl));
+        $crawl = match (true) {
+            filled($this->option('product-data')) => $this->fromProductData((string) $this->option('product-data')),
+            filled($this->option('from')) => $this->load((string) $this->option('from')),
+            default => $this->crawl(array_keys($idsByUrl)),
+        };
 
         if ($crawl === null) {
             return self::FAILURE;
@@ -205,6 +210,36 @@ final class LinkPerukaColoursCommand extends Command
     /**
      * @return array{pages: array<string, array{label: string|null, siblings: array<string, string|null>}>, failed: array<string, string>}|null
      */
+    /**
+     * The pages of a product-data crawl (storage/app, like peruka:import reads it), in the shape crawl() saves.
+     *
+     * @return array{pages: array<string, array{label: string|null, siblings: array<string, string|null>}>, failed: array<string, string>}|null
+     */
+    private function fromProductData(string $path): ?array
+    {
+        $file = str_starts_with($path, '/') ? $path : storage_path('app/'.ltrim($path, '/'));
+
+        if (! is_file($file)) {
+            $this->error('PRODUCT_DATA_NOT_FOUND='.$path);
+
+            return null;
+        }
+
+        $data = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+        $pages = [];
+
+        foreach ($data['products'] ?? [] as $product) {
+            $url = $this->scraper->normalizeProductUrl((string) ($product['canonical_url'] ?? $product['source_url'] ?? ''));
+
+            // A crawl from before the colours were saved has no colour_siblings; its pages would link nothing.
+            if ($url !== null && array_key_exists('colour_siblings', $product)) {
+                $pages[$url] = ['label' => $product['colour_label'] ?? null, 'siblings' => (array) $product['colour_siblings']];
+            }
+        }
+
+        return ['pages' => $pages, 'failed' => (array) ($data['failed_urls'] ?? [])];
+    }
+
     private function load(string $path): ?array
     {
         if (! Storage::disk('local')->exists($path)) {
