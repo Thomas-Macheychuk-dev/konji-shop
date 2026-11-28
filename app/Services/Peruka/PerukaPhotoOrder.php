@@ -65,7 +65,8 @@ final class PerukaPhotoOrder
         $model = mb_strtolower(explode('-', (string) $productSlug)[0]);
         $first = mb_strtolower(self::stem($urls[0] ?? null));
 
-        if (mb_strlen($model) < 3 || $first === '' || preg_match('/\d/', $first) === 1 || str_contains($first, $model) || self::isChart($urls[0])) {
+        // A beauty shot is a model photo, also when peruka.pl misspells the model ("bem-metallic-…-bs.jpg" for BEAM).
+        if (mb_strlen($model) < 3 || $first === '' || str_ends_with($first, '-bs') || preg_match('/\d/', $first) === 1 || str_contains($first, $model) || self::isChart($urls[0])) {
             return false;
         }
 
@@ -181,8 +182,12 @@ final class PerukaPhotoOrder
         // EuroBeauty names all its colour samples so; its wig photos are numbered "1.jpg", "3.jpg" (MODEL 2423V).
         $euroBeauty = self::isEuroBeauty($urls[0]);
 
+        $stems = array_map(fn (?string $url): string => mb_strtolower(self::stem($url)), $urls);
+
         foreach (array_slice($urls, 1, preserve_keys: true) as $index => $url) {
-            $sample = $euroBeauty ? self::isEuroBeauty($url) : self::isColourCode($url);
+            // A photo with a beauty shot of the same name is that colour's sample.
+            $sample = ($euroBeauty ? self::isEuroBeauty($url) : self::isColourCode($url))
+                || in_array($stems[$index].'-bs', $stems, true);
 
             if (! $sample && ! self::isChart($url)) {
                 return [$index, ...array_values(array_diff($indexes, [$index]))];
