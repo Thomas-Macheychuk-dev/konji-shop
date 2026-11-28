@@ -32,12 +32,18 @@ final class PerukaPhotoOrder
     {
         $stem = self::stem($url);
 
-        if (preg_match('/^eurobeauty[-_][a-z0-9]+(?:[-_][a-z0-9]+)*$/i', $stem) === 1) {
+        if (self::isEuroBeauty($url)) {
             return true;
         }
 
         return self::isColourName($stem)
             || (preg_match('/^m?\d+[a-z]{0,2}(?:[-_]\d*[a-z]{0,2})*$/i', $stem) === 1 && ! self::isStockNumber($url));
+    }
+
+    /** A EuroBeauty party wig colour sample: "EuroBeauty-14-900x900.jpg", "EuroBeauty-H16-613-900x900.jpg". */
+    private static function isEuroBeauty(?string $url): bool
+    {
+        return preg_match('/^eurobeauty[-_][a-z0-9]+(?:[-_][a-z0-9]+)*$/i', self::stem($url)) === 1;
     }
 
     /**
@@ -104,8 +110,13 @@ final class PerukaPhotoOrder
             return $indexes;
         }
 
+        // EuroBeauty names all its colour samples so; its wig photos are numbered "1.jpg", "3.jpg" (MODEL 2423V).
+        $euroBeauty = self::isEuroBeauty($urls[0]);
+
         foreach (array_slice($urls, 1, preserve_keys: true) as $index => $url) {
-            if (! self::isColourCode($url) && ! self::isChart($url)) {
+            $sample = $euroBeauty ? self::isEuroBeauty($url) : self::isColourCode($url);
+
+            if (! $sample && ! self::isChart($url)) {
                 return [$index, ...array_values(array_diff($indexes, [$index]))];
             }
         }

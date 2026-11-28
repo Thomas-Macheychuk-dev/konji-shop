@@ -29,6 +29,8 @@ it('tells peruka.pl colour samples from model photos and charts', function (): v
         ->and(PerukaPhotoOrder::order([WIG_MEDIA.'PER001442-37205.jpg', WIG_MEDIA.'-dlugosci.webp']))->toBe([0, 1])
         // Party wig MODEL 8133 14: the EuroBeauty sample, the cap chart, the model, then the other colours.
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['EuroBeauty-14-900x900.jpg', 'baza-tresy.JPG', '001723-19958.jpeg', 'EuroBeauty-12TT26-900x900.jpg'])))->toBe([2, 0, 1, 3])
+        // MODEL 2423V: the wig on a mannequin head is numbered like a colour code.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['EuroBeauty-14-900x900.jpg', '1.jpg', '3.jpg', 'baza-tresy.JPG'])))->toBe([1, 0, 2, 3])
         // Ellen Wille CAYENNE sahara beige/mix: the colour name, then photos named after the model.
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['sahara-beige.jpg', 'cayenne-bernstein-mix-02.jpg', 'cayenne-bernstein-mix-03.jpg'])))->toBe([1, 0, 2]);
 });
