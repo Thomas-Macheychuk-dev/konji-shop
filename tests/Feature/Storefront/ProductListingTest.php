@@ -241,3 +241,13 @@ it('shows an "od" price when a cheaper variant than the default exists', functio
         ->assertSeeInOrder(['Orteza w rozmiarach', 'od', '250,00 PLN'])
         ->assertDontSee('300,00 PLN');
 });
+
+it('leaves stylesheet text in the short description off the card', function (): void {
+    listingProduct('Turban LENA SS02')->forceFill([
+        'short_description' => 'Lekki turban. .produkty { font-family: system-ui, Arial; color: #333333; margin: 0 auto; } .',
+    ])->save();
+
+    $this->get('/categories/ortezy-kolana')
+        ->assertSee('Lekki turban.')
+        ->assertDontSee('font-family');
+});

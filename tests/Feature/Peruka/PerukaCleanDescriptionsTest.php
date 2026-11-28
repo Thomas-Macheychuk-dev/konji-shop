@@ -85,3 +85,25 @@ it('removes stylesheets and scripts from imported Peruka product descriptions', 
     expect($product->short_description)->toBe('<div class="produkty"><p>Turban do spania.</p></div>')
         ->and($product->description)->toBe('<p>Jedwab.</p>');
 });
+
+it('clears a short description that is only stylesheet text from peruka.pl meta description', function (): void {
+    $product = Product::query()->create([
+        'name' => 'Turban z jedwabiem do spania granatowy LENA SS02',
+        'slug' => 'turban-lena-ss02',
+        'short_description' => '.produkty { font-family: system-ui, -apple-system, Arial, sans-serif; color: #333333; max-width: 1150px; margin: 0 auto; line-height: 1.6; background-color: #fcfcfc; } .',
+        'description' => '<p>Turban kolor ofer .produkty p { margin: 0 } granatowy.</p>',
+        'status' => ProductStatus::DRAFT,
+        'external_source' => 'peruka',
+        'external_id' => 'clean-style-002',
+    ]);
+
+    $this->artisan('peruka:clean-descriptions')
+        ->expectsOutputToContain('Changed fields: 2')
+        ->assertSuccessful();
+
+    $product->refresh();
+
+    expect($product->short_description)->toBeNull()
+        // The words before a rule stay.
+        ->and($product->description)->toBe('<p>Turban kolor ofer granatowy.</p>');
+});

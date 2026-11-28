@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services\Peruka;
 
+use App\Support\Products\DescriptionCode;
+
 final class PerukaProductHtmlCleaner
 {
     public static function clean(?string $html): ?string
@@ -20,7 +22,7 @@ final class PerukaProductHtmlCleaner
 
         $html = str_replace(['<!--[mode:html]-->', '<!--[mode:tiny]-->'], '', $html);
         // Some descriptions carry their own stylesheet (".produkty { font-family: … }"); as text it shows up raw.
-        $html = preg_replace('#<(style|script)\b[^>]*>.*?</\1>#isu', '', $html) ?? $html;
+        $html = DescriptionCode::remove($html) ?? '';
         $html = preg_replace('/<a\b[^>]*>/iu', '', $html) ?: $html;
         $html = preg_replace('/<\/a>/iu', '', $html) ?: $html;
         $html = preg_replace("/\\sdata-(?:start|end)=(['\"'])[^'\"']*\\1/iu", '', $html) ?: $html;

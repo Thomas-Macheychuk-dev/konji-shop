@@ -68,10 +68,11 @@
             <p class="mt-1 text-xs font-semibold text-slate-500">Kod: {{ $productCode }}</p>
         @endif
 
-        @if (filled($product->short_description))
+        {{-- Supplier page code (a <style> block, stylesheet rules as text) would otherwise show as raw code. --}}
+        @php($cardSummary = \App\Support\Products\DescriptionCode::remove($product->short_description))
+        @if ($cardSummary !== null)
             <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">
-                {{-- A <style> or <script> block in the text would otherwise show as raw code. --}}
-                {{ strip_tags(preg_replace('#<(style|script)\b[^>]*>.*?</\1>#isu', ' ', $product->short_description) ?? '') }}
+                {{ strip_tags($cardSummary) }}
             </p>
         @endif
 
