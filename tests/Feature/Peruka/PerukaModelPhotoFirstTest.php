@@ -42,6 +42,12 @@ it('tells peruka.pl colour samples from model photos and charts', function (): v
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['risk-sensitive-sandyblonde-rooted.jpg', 'risk-sensitive-sandyblonde-rooted-bs.jpg', 'ELL003649-54430.jpg'])))->toBe([1, 0, 2])
         ->and(PerukaPhotoOrder::startsWithSample([WIG_MEDIA.'ginger-mono-pearl-mix.jpg', WIG_MEDIA.'ginger-mono-pearl-mix-bs.jpg']))->toBeTrue()
         ->and(PerukaPhotoOrder::startsWithSample([WIG_MEDIA.'ginger-mono-pearl-mix-bs.jpg', WIG_MEDIA.'ginger-mono-pearl-mix.jpg']))->toBeFalse()
+        // BEAM: the misspelt beauty shot in front stays there, on every run.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['bem-metallic-purple-rooted.jpg', 'bem-metallic-purple-rooted-bs.jpg', 'beam-3.jpg']), 'beam-metallic-purple-rooted'))->toBe([1, 0, 2])
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['bem-metallic-purple-rooted-bs.jpg', 'bem-metallic-purple-rooted.jpg', 'beam-3.jpg']), 'beam-metallic-purple-rooted'))->toBe([0, 1, 2])
+        ->and(PerukaPhotoOrder::startsWithSample(array_map(fn (string $file): string => WIG_MEDIA.$file, ['bem-metallic-purple-rooted-bs.jpg', 'bem-metallic-purple-rooted.jpg', 'beam-3.jpg']), 'beam-metallic-purple-rooted'))->toBeFalse()
+        // A sample with a beauty shot is never picked as the model photo.
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['zitrone.jpg', 'stevia-mix.jpg', 'stevia-mix-bs.jpg']), 'stevia-mix'))->toBe([2, 0, 1])
         // Ellen Wille STEVIA: a German colour name, and the model's name only on the wig photos.
         ->and(PerukaPhotoOrder::isColourSample(WIG_MEDIA.'lightchampagner.jpg'))->toBeTrue()
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['zitrone.jpg', 'stevia-sahara-beige-mix-01.jpg', 'stevia-sahara-beige-mix-cap.jpg']), 'stevia-champagne-mix'))->toBe([1, 0, 2])
