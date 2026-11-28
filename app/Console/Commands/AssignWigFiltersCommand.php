@@ -73,7 +73,7 @@ final class AssignWigFiltersCommand extends Command
             return self::FAILURE;
         }
 
-        $report = ['unmatched' => [], 'unlabelled' => [], 'unknown_filters' => [], 'from_name' => 0];
+        $report = ['unmatched' => [], 'unlabelled' => [], 'unknown_filters' => [], 'from_name' => 0, 'hair_type_from_name' => 0];
         $wanted = [];
 
         if (in_array('peruka', $sources, true) && isset($crawl['peruka'])) {
@@ -102,10 +102,11 @@ final class AssignWigFiltersCommand extends Command
 
         $this->line('=== WIG FILTERS ===');
         $this->line(sprintf(
-            'PRODUCTS=%d CHANGES=%d COLOUR_FROM_NAME=%d UNMATCHED_URLS=%d UNLABELLED_VALUES=%d FAILED=%d',
+            'PRODUCTS=%d CHANGES=%d COLOUR_FROM_NAME=%d HAIR_TYPE_FROM_NAME=%d UNMATCHED_URLS=%d UNLABELLED_VALUES=%d FAILED=%d',
             count($wanted),
             count($changes),
             $report['from_name'],
+            $report['hair_type_from_name'],
             count($report['unmatched']),
             count($report['unlabelled']),
             count($crawl['failed'] ?? []),
@@ -302,16 +303,40 @@ final class AssignWigFiltersCommand extends Command
             }
         }
 
-        // peruka.pl's colour filter lists one colour per model; the names tell the colour of the others.
+        // peruka.pl's colour filter lists one colour per model, and toupees have no other filter, so their other
+        // colours would get nothing. The names tell the colour (and hair type) of every colour of a hair model the
+        // filters list. Turbans are left out: "czarny turban" is not black hair.
         $names = $products->pluck('name', 'id');
+        $hairProducts = [];
 
-        foreach (array_keys($wanted) as $id) {
+        foreach ($wanted as $id => $labels) {
+            if (array_diff(array_keys($labels), WigFilterAttributes::TURBAN_ATTRIBUTES) === []) {
+                continue;
+            }
+
+            $group = $groupOf[$id] ?? null;
+
+            foreach (filled($group) ? $groups[$group] : [$id] as $member) {
+                $hairProducts[$member] = true;
+            }
+        }
+
+        foreach (array_keys($hairProducts) as $id) {
             if (! isset($wanted[$id][WigFilterAttributes::COLOUR])) {
                 $colour = WigFilterAttributes::colourFromName((string) $names[$id]);
 
                 if ($colour !== null) {
                     $wanted[$id][WigFilterAttributes::COLOUR] = [$colour => 0];
                     $report['from_name']++;
+                }
+            }
+
+            if (! isset($wanted[$id][WigFilterAttributes::HAIR_TYPE])) {
+                $hairType = WigFilterAttributes::hairTypeFromName((string) $names[$id]);
+
+                if ($hairType !== null) {
+                    $wanted[$id][WigFilterAttributes::HAIR_TYPE] = [$hairType => 0];
+                    $report['hair_type_from_name']++;
                 }
             }
         }

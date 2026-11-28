@@ -129,7 +129,7 @@ it('previews, writes and rolls back the wig filter attributes', function (): voi
     ]));
 
     $this->artisan('wigs:filters', ['--from' => 'crawl.json'])
-        ->expectsOutputToContain('PRODUCTS=5 CHANGES=5 COLOUR_FROM_NAME=2 UNMATCHED_URLS=1')
+        ->expectsOutputToContain('PRODUCTS=5 CHANGES=5 COLOUR_FROM_NAME=2 HAIR_TYPE_FROM_NAME=0 UNMATCHED_URLS=1')
         ->expectsOutputToContain('Długość fryzury: Krótkie=4, Długie=1')
         ->expectsOutputToContain('UNMATCHED https://www.peruka.pl/gone.html')
         ->expectsOutputToContain('UNKNOWN_FILTER peruki 15')
@@ -168,6 +168,61 @@ it('previews, writes and rolls back the wig filter attributes', function (): voi
     expect($labels($steven14))->toBe([])
         ->and(Storage::disk('local')->exists($backup.'.rolled-back'))->toBeTrue();
 });
+
+it('names the colour and hair type of every toupee colour and gives turbans their own filters', function (): void {
+    Storage::fake('local');
+
+    // peruka.pl's toupee list shows one colour of BRUN; colour is its only toupee filter.
+    $brunListed = wigProduct('peruka', 'Tupet męski z włosów naturalnych remy ciemny brąz BRUN 1B', 'https://www.peruka.pl/brun-1b.html', 'brun');
+    $brunGrey = wigProduct('peruka', 'Tupet męski z włosów naturalnych remy ciemny siwy BRUN 265', 'https://www.peruka.pl/brun-265.html', 'brun');
+    $jet = wigProduct('peruka', 'Tupet męski z włosa syntetycznego brąz JET M14s', 'https://www.peruka.pl/jet-m14s.html', 'jet');
+    $elsaBlack = wigProduct('peruka', 'Ciepły beżowo czarny turban ELSA Q22814', 'https://www.peruka.pl/elsa-q22814.html', 'elsa');
+    $elsaGrey = wigProduct('peruka', 'Ciepły grafitowy turban ELSA Q22806', 'https://www.peruka.pl/elsa-q22806.html', 'elsa');
+
+    $value = fn (?string $label, int $position, array $urls): array => ['label' => $label, 'position' => $position, 'urls' => $urls];
+    Storage::disk('local')->put('crawl.json', json_encode([
+        'peruka' => [
+            'tupety' => ['category_id' => 6, 'all' => [], 'failed' => [], 'filters' => [
+                12 => ['values' => [50 => $value(null, 4, ['https://www.peruka.pl/brun-1b.html'])]],
+            ]],
+            'turbany' => ['category_id' => 9, 'all' => [], 'failed' => [], 'filters' => [
+                19 => ['values' => [90 => $value('Przylegający turban', 0, ['https://www.peruka.pl/elsa-q22814.html'])]],
+                14 => ['values' => [91 => $value('Dwukolorowy', 2, ['https://www.peruka.pl/elsa-q22814.html'])]],
+                24 => ['values' => [92 => $value('Tak', 9, ['https://www.peruka.pl/elsa-q22814.html'])]],
+            ]],
+        ],
+        'failed' => [],
+    ]));
+
+    $this->artisan('wigs:filters', ['--from' => 'crawl.json', '--only' => 'peruka', '--write' => true])
+        ->expectsOutputToContain('PRODUCTS=4 CHANGES=4 COLOUR_FROM_NAME=1 HAIR_TYPE_FROM_NAME=2')
+        ->expectsOutputToContain('Styl nakrycia głowy: Przylegający turban=2')
+        ->assertSuccessful();
+
+    $labels = fn (Product $product): array => $product->attributeValues()->with('attribute')->get()
+        ->mapWithKeys(fn ($value): array => [$value->attribute->slug => $value->value])->sortKeys()->all();
+
+    expect($labels($brunListed))->toBe(['kolor-wlosow' => 'Ciemny brąz', 'rodzaj-wlosa' => 'Włosy naturalne'])
+        // The other colour of a listed model: colour and hair type from its name.
+        ->and($labels($brunGrey))->toBe(['kolor-wlosow' => 'Siwy', 'rodzaj-wlosa' => 'Włosy naturalne'])
+        // A model none of the filters list keeps nothing.
+        ->and($labels($jet))->toBe([])
+        // The turban style and lining reach both colours of the model; the shade stays the listed colour's.
+        ->and($labels($elsaBlack))->toBe(['odcien-turbanu' => 'Dwukolorowy', 'podszewka-turbanu' => 'Tak', 'styl-turbanu' => 'Przylegający turban'])
+        // "czarny turban" is no hair colour.
+        ->and($labels($elsaGrey))->toBe(['podszewka-turbanu' => 'Tak', 'styl-turbanu' => 'Przylegający turban'])
+        ->and(Attribute::query()->where('slug', WigFilterAttributes::TURBAN_SHADE)->value('filter_position'))->toBe(120);
+});
+
+it('tells the hair type from a wig name', function (string $name, ?string $hairType): void {
+    expect(WigFilterAttributes::hairTypeFromName($name))->toBe($hairType);
+})->with([
+    ['Tupet męski z włosów naturalnych remy ciemny brąz BRUN 1B', 'Włosy naturalne'],
+    ['Tupet męski z włosa syntetycznego brąz JET M14s', 'Włosy syntetyczne'],
+    ['Peruka syntetyczna termoodporna ruda ALDER', 'Włosy syntetyczne termoodporne'],
+    ['Peruka z włosów mieszanych LISA', 'Włosy mieszane'],
+    ['Peruka damska ciemny blond CHERRY', null],
+]);
 
 it('filters a wig category by the wig attributes', function (): void {
     $category = Category::query()->create(['slug' => 'peruki', 'name' => 'Peruki', 'status' => CategoryStatus::ACTIVE]);
