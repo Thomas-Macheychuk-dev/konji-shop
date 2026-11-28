@@ -122,6 +122,9 @@ final class PerukaPhotoOrder
             // German spellings in Ellen Wille's file names ("champagner.jpg", "lightchampagner.jpg").
             .'|champagner|schokolade|schoko|karamell|kupfer|kastanie|dunkel|schwarz|weiss|grau|silber|perl|natur|haselnuss'
             .'|nuss|honig|zimt|mandel|aubergine|kirsch|blau|rosa|lila|asch|ash'
+            // Polish ones on hair clips and accessories ("zimny-bez.jpg", "jasny-braz.jpg", "czarny.jpg").
+            .'|jasny|ciemny|sredni|średni|zimny|cieply|ciepły|braz|brąz|bez|beż|czarny|bialy|biały|szary|siwy|rudy|popielaty|zloty|złoty'
+            .'|miedziany|kasztanowy|rozowy|różowy|grafitowy|platynowy|miodowy|karmelowy|czekoladowy'
             .'|mix|rooted|shaded|shad|lighted|tipped|toned|frosted|tone';
 
         return preg_match('/^(?:(?:'.$words.')+)(?:[-_](?:(?:'.$words.')+))*$/i', $stem) === 1;
