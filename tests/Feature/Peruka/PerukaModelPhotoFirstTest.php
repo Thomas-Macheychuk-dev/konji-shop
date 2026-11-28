@@ -33,6 +33,7 @@ it('tells peruka.pl colour samples from model photos and charts', function (): v
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['EuroBeauty-14-900x900.jpg', '1.jpg', '3.jpg', 'baza-tresy.JPG'])))->toBe([1, 0, 2, 3])
         // Hair clips: Polish colour names, then the clip itself.
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['zimny-bez.jpg', 'srL-bez-z-900x900-1.JPG', 'czarny.jpg', 'jasny-braz.jpg'])))->toBe([1, 0, 2, 3])
+        ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['srebrny.jpg', 'medium-silver-K-900x900-1.JPG', 'czarny.jpg'])))->toBe([1, 0, 2])
         // LIA MONO PART II: Ellen Wille stock numbers throughout; the main one is the sample.
         ->and(PerukaPhotoOrder::order(array_map(fn (string $file): string => WIG_MEDIA.$file, ['ELL000733-68960.jpg', 'ELL000733-68956.jpg', 'baza-ew-przedzialek-linia-1.jpg'])))->toBe([1, 0, 2])
         // HUGO: a "dop" stock number in front of photos named after the model.
