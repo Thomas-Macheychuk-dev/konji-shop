@@ -122,17 +122,8 @@ final class RepairRehaFundDescriptionsCommand extends Command
         $generated = $split === false ? '' : mb_substr($html, $split);
 
         $withoutHeading = RehaFundSupplierText::withoutTabLabelHeading(trim($main));
-        $cleaned = trim(RehaFundSupplierText::withoutSupplierContactParagraphs($withoutHeading));
-
-        preg_match_all('#<p\b[^>]*>((?:(?!</p>).)*)</p>#isu', $withoutHeading, $paragraphs);
-
-        foreach ($paragraphs[1] as $paragraph) {
-            $text = RehaFundSupplierText::plainText($paragraph);
-
-            if (RehaFundSupplierText::isSupplierContactText($text)) {
-                $result['removed'][] = $text;
-            }
-        }
+        $cleaned = trim(RehaFundSupplierText::withoutSupplierContactParagraphs($withoutHeading, $removed));
+        $result['removed'] = $removed;
 
         if ($cleaned === trim($main)) {
             return $result;

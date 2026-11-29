@@ -71,6 +71,18 @@ it('leaves a product without the supplier block or heading alone, and keeps anot
         ->toBe('<p>Materac zmiennociśnieniowy z pompą.</p>');
 });
 
+it('keeps the real manufacturer when RehaFund is named later in the same paragraph', function (): void {
+    // Shape of "Maska donosowa Yuwell YP-06" (sklep.rehafund.pl/…/3-279-2361, product 10494).
+    $repair = RepairRehaFundDescriptionsCommand::repairDescription(
+        '<h2>Opis towaru</h2> <p>YP-06 to lekka maska donosowa.</p><p><strong>Producent:</strong> Yuwell (Suzhou Yuyue Medical Technology Co. Ltd.), Suzhou Jiangsu, Peoples Republic of China, yuyue.com.cn<strong>Upoważniony przedstawiciel (EC REP:</strong> Metrax GmbH, Rottweil, Germany<strong>Importer: </strong>Reha Fund sp. z o. o., ul. Staniewicka 14, 03-310 Warszawa<strong>Podmiot prowadzący reklamę: </strong>Reha Fund sp. z o. o., ul. Staniewicka 14</p>'
+    );
+
+    expect($repair['description'])
+        ->toBe('<p>YP-06 to lekka maska donosowa.</p><p><strong>Producent:</strong> Yuwell (Suzhou Yuyue Medical Technology Co. Ltd.), Suzhou Jiangsu, Peoples Republic of China, yuyue.com.cn<strong>Upoważniony przedstawiciel (EC REP:</strong> Metrax GmbH, Rottweil, Germany</p>')
+        ->and($repair['removed'])->toHaveCount(1)
+        ->and($repair['removed'][0])->toStartWith('Importer: Reha Fund');
+});
+
 it('keeps only the generated sections when the address block was the whole text', function (): void {
     $repair = RepairRehaFundDescriptionsCommand::repairDescription(
         '<h2>Opis towaru</h2> <p><strong>Producent:</strong> Reha Fund sp. z o. o., ul. Staniewicka 14</p> <section class="rehafund-parameters"><h2>Parametry produktu</h2><table><tbody><tr><th>Symbol</th><td>RF-200/2</td></tr></tbody></table></section>'

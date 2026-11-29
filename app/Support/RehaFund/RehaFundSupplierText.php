@@ -20,25 +20,54 @@ final class RehaFundSupplierText
         return preg_replace('#^\s*<h[1-6]\b[^>]*>\s*Opis\s+towaru\s*</h[1-6]>\s*#isu', '', $html) ?? $html;
     }
 
-    public static function withoutSupplierContactParagraphs(string $html): string
+    /**
+     * Supplier label naming RehaFund ("Importer: Reha Fund…", "<strong>Dystrybutor:</strong> Reha Fund…")
+     * or the advertiser line, as it appears inside a paragraph's HTML.
+     */
+    private const SUPPLIER_LABEL_HTML = '(?:<strong>\s*)?(?:(?:Producent|Wytw\p{L}rca|Dystrybutor|Importer)\s*:?\s*(?:</strong>)?\s*:?\s*Reha\s*Fund|Podmiot\s+prowadz\p{L}*\s+reklam)';
+
+    /**
+     * @param  list<string>|null  $removed  plain text of every removed part, for previews
+     */
+    public static function withoutSupplierContactParagraphs(string $html, ?array &$removed = null): string
     {
+        $removed = [];
+
         $html = preg_replace_callback(
             '#<p\b[^>]*>((?:(?!</p>).)*)</p>#isu',
-            fn (array $match): string => self::isSupplierContactText(self::plainText($match[1])) ? '' : $match[0],
+            function (array $match) use (&$removed): string {
+                $text = self::plainText($match[1]);
+
+                if (self::isSupplierContactText($text)) {
+                    $removed[] = $text;
+
+                    return '';
+                }
+
+                // A paragraph can start with the real manufacturer and only then name
+                // RehaFund ("Producent: Yuwell … Importer: Reha Fund …"): keep the start.
+                if (preg_match('#(?:\s|<br\s*/?>|&nbsp;)*'.self::SUPPLIER_LABEL_HTML.'#isu', $match[1], $label, PREG_OFFSET_CAPTURE) !== 1) {
+                    return $match[0];
+                }
+
+                $removed[] = self::plainText(substr($match[1], $label[0][1]));
+
+                return str_replace($match[1], rtrim(substr($match[1], 0, $label[0][1])), $match[0]);
+            },
             $html
         ) ?? $html;
 
         return preg_replace('#<p>\s*(?:&nbsp;|\x{00a0})?\s*</p>#iu', '', $html) ?? $html;
     }
 
+    /** Text that is only the RehaFund supplier / advertiser block. */
     public static function isSupplierContactText(string $text): bool
     {
         if (preg_match('/^Podmiot\s+prowadz\p{L}*\s+reklam\p{L}*\b/iu', $text) === 1) {
             return true;
         }
 
-        return preg_match('/^(?:Producent|Wytw\p{L}rca|Dystrybutor|Importer)\s*:/iu', $text) === 1
-            && preg_match('/Reha\s*Fund|Staniewicka/iu', $text) === 1;
+        return preg_match('/^(?:Producent|Wytw\p{L}rca|Dystrybutor|Importer)\s*:?\s*Reha\s*Fund/iu', $text) === 1;
     }
 
     /**
