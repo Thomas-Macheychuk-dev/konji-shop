@@ -51,7 +51,10 @@ final class RepairWojdakDescriptionsCommand extends Command
                 foreach ($products as $product) {
                     $scanned++;
                     $description = self::repairDescription($product->description);
-                    $shortDescription = self::repairShortDescription($product->short_description);
+                    $shortDescription = self::repairShortDescription(
+                        $product->short_description,
+                        self::leadingTabLabel($product->description),
+                    );
 
                     if (str_contains((string) $description, 'sklep.wojdak.pl')) {
                         $deadLinksLeft[] = $product->id;
@@ -76,6 +79,10 @@ final class RepairWojdakDescriptionsCommand extends Command
         $this->line('CHANGES='.count($changes));
         $this->line('CLOTHING_SIZE_TABLE='.self::CLOTHING_SIZE_TABLE_URL);
         $this->line('FOOTWEAR_SIZE_TABLE='.self::FOOTWEAR_SIZE_TABLE_URL);
+
+        foreach (self::summary($changes) as $key => $count) {
+            $this->line($key.'='.$count);
+        }
 
         foreach ($changes as $change) {
             $this->line(sprintf('CHANGE product=%d status=%s "%s"', $change['id'], $change['status'] ?? '-', $change['name']));
@@ -150,7 +157,13 @@ final class RepairWojdakDescriptionsCommand extends Command
         return trim(strip_tags($repaired)) === '' ? null : $repaired;
     }
 
-    public static function repairShortDescription(?string $value): ?string
+    /**
+     * The old importer built the short description from the description text,
+     * heading included, so "<h2>Opis</h2><p>bluza chirurgiczna…" gave the short
+     * description "Opis bluza chirurgiczna…". Pass the description's leading tab
+     * label to drop it from the start of the short description too.
+     */
+    public static function repairShortDescription(?string $value, ?string $descriptionTabLabel = null): ?string
     {
         if ($value === null) {
             return null;
@@ -158,7 +171,66 @@ final class RepairWojdakDescriptionsCommand extends Command
 
         $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
 
-        return preg_match('/^(?:'.self::TAB_LABEL.'\s*)*$/iu', $text) === 1 ? null : $value;
+        if (preg_match('/^(?:'.self::TAB_LABEL.'\s*)*$/iu', $text) === 1) {
+            return null;
+        }
+
+        if ($descriptionTabLabel === null) {
+            return $value;
+        }
+
+        $label = preg_replace('/\s+/u', '\s+', preg_quote($descriptionTabLabel, '/')) ?? preg_quote($descriptionTabLabel, '/');
+
+        return preg_replace('/^(\s*(?:<p\b[^>]*>)?\s*)'.$label.'\s+(?=\S)/u', '$1', $value, 1) ?? $value;
+    }
+
+    /** "Opis" when the description starts with the "<h2>Opis</h2>" tab label. */
+    public static function leadingTabLabel(?string $html): ?string
+    {
+        if ($html === null || preg_match('#^\s*<h[1-6]\b[^>]*>\s*(?<label>'.self::TAB_LABEL.')\s*</h[1-6]>#iu', $html, $match) !== 1) {
+            return null;
+        }
+
+        return $match['label'];
+    }
+
+    /**
+     * Counts for reviewing the preview without reading every line.
+     *
+     * @param  list<array<string, mixed>>  $changes
+     * @return array<string, int>
+     */
+    private static function summary(array $changes): array
+    {
+        $summary = [
+            'TAB_LABEL_HEADINGS_REMOVED' => 0,
+            'SIZE_TABLE_LINKS_TO_CLOTHING' => 0,
+            'SIZE_TABLE_LINKS_TO_FOOTWEAR' => 0,
+            'SIZE_TABLE_LINKS_REMOVED' => 0,
+            'DESCRIPTIONS_EMPTIED' => 0,
+            'SHORT_DESCRIPTIONS_CLEARED' => 0,
+            'SHORT_DESCRIPTIONS_LABEL_TRIMMED' => 0,
+        ];
+
+        foreach ($changes as $change) {
+            $old = (string) $change['old']['description'];
+            $new = (string) $change['new']['description'];
+            $deadBefore = substr_count($old, 'sklep.wojdak.pl');
+            $clothing = substr_count($new, self::CLOTHING_SIZE_TABLE_URL) - substr_count($old, self::CLOTHING_SIZE_TABLE_URL);
+            $footwear = substr_count($new, self::FOOTWEAR_SIZE_TABLE_URL) - substr_count($old, self::FOOTWEAR_SIZE_TABLE_URL);
+
+            $summary['TAB_LABEL_HEADINGS_REMOVED'] += self::leadingTabLabel($old) !== null ? 1 : 0;
+            $summary['SIZE_TABLE_LINKS_TO_CLOTHING'] += $clothing;
+            $summary['SIZE_TABLE_LINKS_TO_FOOTWEAR'] += $footwear;
+            $summary['SIZE_TABLE_LINKS_REMOVED'] += max(0, $deadBefore - substr_count($new, 'sklep.wojdak.pl') - $clothing - $footwear);
+            $summary['DESCRIPTIONS_EMPTIED'] += $change['old']['description'] !== null && $change['new']['description'] === null ? 1 : 0;
+
+            if ($change['old']['short_description'] !== $change['new']['short_description']) {
+                $summary[$change['new']['short_description'] === null ? 'SHORT_DESCRIPTIONS_CLEARED' : 'SHORT_DESCRIPTIONS_LABEL_TRIMMED']++;
+            }
+        }
+
+        return $summary;
     }
 
     private static function currentSizeTableUrl(string $oldUrl): ?string

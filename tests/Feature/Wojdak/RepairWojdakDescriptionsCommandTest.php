@@ -54,6 +54,41 @@ it('keeps real text and maps footwear tables, and removes links it cannot map', 
         ->and(RepairWojdakDescriptionsCommand::repairShortDescription('Opis bluzy medycznej'))->toBe('Opis bluzy medycznej');
 });
 
+it('drops the Opis label from the start of a short description built from the description', function (): void {
+    // Shape of products 497–580 on production: the old importer took the
+    // short description from the description text, tab heading included.
+    $description = '<h2>Opis</h2> <p>bluza chirurgiczna</p> <p>Wygodna bluza wkładana przez głowę.</p>';
+    $label = RepairWojdakDescriptionsCommand::leadingTabLabel($description);
+
+    expect($label)->toBe('Opis')
+        ->and(RepairWojdakDescriptionsCommand::repairShortDescription('Opis bluza chirurgiczna Wygodna bluza wkładana przez głowę.', $label))
+        ->toBe('bluza chirurgiczna Wygodna bluza wkładana przez głowę.')
+        ->and(RepairWojdakDescriptionsCommand::repairShortDescription('<p>Opis bluza chirurgiczna</p>', $label))->toBe('<p>bluza chirurgiczna</p>')
+        // Without the label in the description, a short description that starts with "Opis" is real text.
+        ->and(RepairWojdakDescriptionsCommand::repairShortDescription('Opis bluza chirurgiczna', null))->toBe('Opis bluza chirurgiczna')
+        ->and(RepairWojdakDescriptionsCommand::leadingTabLabel('<p>Opis produktu jest tutaj.</p>'))->toBeNull();
+});
+
+it('prints summary counts for the preview', function (): void {
+    wojdakRepairProduct();
+    wojdakRepairProduct([
+        'description' => '<h2>Opis</h2> <p>bluza chirurgiczna</p>',
+        'short_description' => 'Opis bluza chirurgiczna',
+    ]);
+    wojdakRepairProduct(['description' => '<h2>Opis</h2>']);
+
+    $this->artisan('wojdak:repair-descriptions')
+        ->expectsOutputToContain('CHANGES=3')
+        ->expectsOutputToContain('TAB_LABEL_HEADINGS_REMOVED=3')
+        ->expectsOutputToContain('SIZE_TABLE_LINKS_TO_CLOTHING=1')
+        ->expectsOutputToContain('SIZE_TABLE_LINKS_REMOVED=0')
+        ->expectsOutputToContain('DESCRIPTIONS_EMPTIED=1')
+        ->expectsOutputToContain('SHORT_DESCRIPTIONS_CLEARED=2')
+        ->expectsOutputToContain('SHORT_DESCRIPTIONS_LABEL_TRIMMED=1')
+        ->expectsOutputToContain('short_description NEW: bluza chirurgiczna')
+        ->assertSuccessful();
+});
+
 it('previews without writing', function (): void {
     $product = wojdakRepairProduct();
 
