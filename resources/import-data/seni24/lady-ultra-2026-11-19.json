@@ -1,0 +1,25 @@
+{
+ "source": "TZMO CSV 'CSV LISTOPAD 2026 DLA APT I SM SZOI.csv' (19 November 2026), cena-brutto per piece, times the 15 pieces of the seni24.pl pack",
+ "scraped_on": "2026-11-19",
+ "pricing": "shop price = TZMO gross per piece x 15 + 20% (owner's instruction, 19 November 2026)",
+ "variants": [
+  {
+   "external_variant_id": "seni24-31324-32337",
+   "product": "Wkładki urologiczne dla kobiet Seni Lady Ultra Normal z prebiotykiem",
+   "label": "Ilość sztuk: 15 szt.",
+   "tzmo_unit_gross_minor": 115,
+   "pieces": 15,
+   "base_gross_minor": 1725,
+   "seni24_gross_minor": 1448
+  },
+  {
+   "external_variant_id": "seni24-31325-32338",
+   "product": "Wkładki urologiczne dla kobiet Seni Lady Ultra Extra z prebiotykiem",
+   "label": "Ilość sztuk: 15 szt.",
+   "tzmo_unit_gross_minor": 165,
+   "pieces": 15,
+   "base_gross_minor": 2475,
+   "seni24_gross_minor": 1998
+  }
+ ]
+}

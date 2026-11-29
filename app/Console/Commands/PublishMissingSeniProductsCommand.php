@@ -17,7 +17,8 @@ use JsonException;
 /**
  * Publishes the Seni products added on 15 November 2026 (resources/import-data/seni24/missing-2026-11-15.txt) once
  * seni24:import has brought them in as drafts: product status active + published_at, variants active.
- * Other seni24 drafts are left alone.
+ * Other seni24 drafts are left alone. --list points at another URL list, e.g.
+ * import-data/seni24/lady-ultra-2026-11-19.txt.
  *
  * Previews by default. --write records every touched product and variant first, so --rollback restores them.
  */
@@ -26,10 +27,11 @@ final class PublishMissingSeniProductsCommand extends Command
     public const URL_LIST = 'import-data/seni24/missing-2026-11-15.txt';
 
     protected $signature = 'seni24:publish-missing
+        {--list= : URL list under resources/, default import-data/seni24/missing-2026-11-15.txt.}
         {--write : Publish after writing a private backup. Otherwise preview only.}
         {--rollback= : Restore the products and variants recorded in a backup written by --write.}';
 
-    protected $description = 'Preview, publish or roll back publishing the Seni products added on 15 November 2026.';
+    protected $description = 'Preview, publish or roll back publishing the Seni products of a URL list (default: added on 15 November 2026).';
 
     public function handle(StorefrontCache $cache): int
     {
@@ -37,9 +39,17 @@ final class PublishMissingSeniProductsCommand extends Command
             return $this->rollback((string) $this->option('rollback'), $cache);
         }
 
+        $listPath = filled($this->option('list')) ? (string) $this->option('list') : self::URL_LIST;
+
+        if (! is_file(resource_path($listPath))) {
+            $this->error('LIST_NOT_FOUND='.$listPath);
+
+            return self::FAILURE;
+        }
+
         $products = Product::query()
             ->where('external_source', 'seni24')
-            ->whereIn('external_id', $this->externalIds())
+            ->whereIn('external_id', $this->externalIds($listPath))
             ->where('status', ProductStatus::DRAFT->value)
             ->withCount(['images', 'categories'])
             ->with(['variants' => fn ($query) => $query->where('status', ProductVariantStatus::DRAFT->value)])
@@ -50,7 +60,7 @@ final class PublishMissingSeniProductsCommand extends Command
             && $product->variants->contains(fn (ProductVariant $variant): bool => $variant->price_gross_amount > 0));
         $variants = $publishable->flatMap(fn (Product $product) => $product->variants->filter(fn (ProductVariant $variant): bool => $variant->price_gross_amount > 0));
 
-        $this->line('=== SENI PUBLISH (added 2026-11-15) ===');
+        $this->line('=== SENI PUBLISH ('.$listPath.') ===');
         $this->line('MODE='.((bool) $this->option('write') ? 'WRITE' : 'PREVIEW'));
         $this->line('DRAFT_PRODUCTS='.$products->count());
         $this->line('PRODUCTS_TO_PUBLISH='.$publishable->count());
@@ -156,9 +166,9 @@ final class PublishMissingSeniProductsCommand extends Command
     }
 
     /** @return list<string> */
-    private function externalIds(): array
+    private function externalIds(string $listPath): array
     {
-        $urls = preg_split('/\R/', (string) file_get_contents(resource_path(self::URL_LIST))) ?: [];
+        $urls = preg_split('/\R/', (string) file_get_contents(resource_path($listPath))) ?: [];
 
         return array_values(array_filter(array_map(
             static fn (string $url): ?string => preg_match('/_([0-9]+)(?:-[0-9]+)?$/', trim($url), $m) === 1 ? $m[1] : null,
