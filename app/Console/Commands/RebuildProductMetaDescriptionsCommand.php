@@ -36,13 +36,14 @@ final class RebuildProductMetaDescriptionsCommand extends Command
         $noSource = [];
         $unusable = [];
         $fromData = 0;
+        $shortFallback = 0;
         $perSource = max(0, (int) $this->option('show-unusable'));
 
         Product::query()
             ->where('status', ProductStatus::ACTIVE->value)
             ->orderBy('id')
             ->select(['id', 'name', 'short_description', 'description', 'seo_description', 'external_source'])
-            ->chunkById(200, function ($products) use (&$changes, &$weak, &$noSource, &$unusable, &$fromData, $perSource): void {
+            ->chunkById(200, function ($products) use (&$changes, &$weak, &$noSource, &$unusable, &$fromData, &$shortFallback, $perSource): void {
                 $weakProducts = $products->filter(fn (Product $product): bool => ProductMetaDescription::isWeak($product->getRawOriginal('seo_description')));
 
                 // Only the weak products need the data the fallback reads.
@@ -64,7 +65,14 @@ final class RebuildProductMetaDescriptionsCommand extends Command
                         $isFromData = $new !== null;
                     }
 
-                    if ($new === null || $new === $old) {
+                    // A short product-data fallback written before counts as weak but is already the best text.
+                    if ($new !== null && $new === $old) {
+                        $shortFallback++;
+
+                        continue;
+                    }
+
+                    if ($new === null) {
                         $source = (string) ($product->external_source ?: 'unknown');
                         $noSource[$source] = ($noSource[$source] ?? 0) + 1;
 
@@ -92,6 +100,7 @@ final class RebuildProductMetaDescriptionsCommand extends Command
         $this->line('WEAK_META='.$weak);
         $this->line('REBUILT_META='.count($changes).' FROM_DESCRIPTION='.(count($changes) - $fromData).' FROM_PRODUCT_DATA='.$fromData);
         $this->line('NO_USABLE_DESCRIPTION='.array_sum($noSource));
+        $this->line('SHORT_FALLBACK_KEPT='.$shortFallback);
 
         foreach (array_slice($noSource, 0, 10, true) as $source => $count) {
             $this->line('  NO_SOURCE '.$source.'='.$count);

@@ -19,6 +19,9 @@ final class ProductMetaDescription
 
     public const MAX_LENGTH = 155;
 
+    /** The shortest product-data fallback that is still worth writing; it needs the brand or category. */
+    public const FALLBACK_MIN_LENGTH = 40;
+
     /**
      * Supplier shop wording and generic boilerplate removed from both old and new text.
      *
@@ -53,7 +56,7 @@ final class ProductMetaDescription
      * medical-device notice, variant options ("Rozmiar: 21/22") and
      * a shop's menu scraped instead of it ("O sklepie O firmie Zamówienia…").
      */
-    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|zgodnie z instrukcj|tabel\p{L}* rozmiar|^Kolekcja\b|^(Rozmiar|Kolor|Size)\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
+    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|zgodnie z instrukcj|tabel\p{L}* rozmiar|^Kolekcja\b|^Sprawdź dostępne|^(Rozmiar|Kolor|Size)\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
 
     /**
      * A sentence ends at . ! ? or … followed by a capital or a digit, but not after a Polish abbreviation:
@@ -126,7 +129,22 @@ final class ProductMetaDescription
 
         $brand = self::brand($product);
         $category = self::category($product, $brand);
-        $sentences = self::shortSentences($product, $name);
+        $suffix = '';
+
+        if ($brand !== null && mb_stripos($name, $brand) === false) {
+            $suffix .= ' marki '.$brand;
+        }
+
+        if ($category !== null && mb_stripos($name, $category) === false) {
+            $suffix .= ' – '.self::lowerFirst($category);
+        }
+
+        // An old meta description that is this fallback, written by an earlier run, says nothing new.
+        $plainLead = self::normalised($name.$suffix);
+        $sentences = array_values(array_filter(
+            self::shortSentences($product, $name),
+            fn (string $sentence): bool => ! str_contains($plainLead, self::normalised($sentence)),
+        ));
 
         // A sentence that starts with the name says more than the name ("Prześcieradło jersey z gumą na materac
         // roz. 60x120 cm"), so it opens the description in its place.
@@ -141,21 +159,16 @@ final class ProductMetaDescription
             }
         }
 
-        $lead = Str::ucfirst($opening);
-
-        if ($brand !== null && mb_stripos($name, $brand) === false) {
-            $lead .= ' marki '.$brand;
-        }
-
-        if ($category !== null && mb_stripos($name, $category) === false) {
-            $lead .= ' – '.self::lowerFirst($category);
-        }
-
+        $lead = Str::ucfirst($opening).$suffix;
+        $hasContext = $suffix !== '';
         $parts = [$lead.'.', ...array_values($sentences)];
-        $sizes = self::sizes($product);
+        [$sizes, $simpleSizes] = self::sizes($product);
 
-        if (count($sizes) > 1) {
+        // A range only reads well for plain sizes ("34–46", "S–XL"), not "CL (33-35)–XXL (49 - 51)".
+        if (count($sizes) > 1 && (count($sizes) <= 5 || $simpleSizes)) {
             $parts[] = 'Rozmiary: '.(count($sizes) <= 5 ? implode(', ', $sizes) : $sizes[0].'–'.end($sizes)).'.';
+        } elseif (count($sizes) > 1) {
+            $parts[] = 'Sprawdź dostępne rozmiary.';
         } elseif ($product->variants->count() > 1) {
             $parts[] = 'Sprawdź dostępne warianty.';
         }
@@ -176,7 +189,17 @@ final class ProductMetaDescription
             $text = $next;
         }
 
-        return mb_strlen($text) >= self::MIN_LENGTH && ! self::isWeak($text) ? $text : null;
+        // A line that names the brand or category is kept from FALLBACK_MIN_LENGTH: "Wojdak T1072 Fartuch –
+        // fartuchy medyczne damskie." says more than an empty or boilerplate meta description, although the
+        // command will keep listing it as weak.
+        $minimum = $hasContext ? self::FALLBACK_MIN_LENGTH : self::MIN_LENGTH;
+
+        return mb_strlen($text) >= $minimum
+            && ! DescriptionCode::contains($text)
+            && ! ShopPromoText::matches($text)
+            && preg_match(self::PAGE_CHROME, $text) !== 1
+            && preg_match(self::BROKEN_PUNCTUATION, $text) !== 1
+            && self::removeSupplierPhrases($text) === $text ? $text : null;
     }
 
     /**
@@ -432,16 +455,17 @@ final class ProductMetaDescription
     }
 
     /**
-     * The product's sizes in their option order, or in natural order ("S, M, L", "36, 38, 40") when the options
-     * have none.
+     * The product's sizes, and whether they are plain numbers or letter sizes, which sort by their value whatever
+     * order the options were imported in ("40, 42, 43"; "S, M, XL"). Other sizes keep their option order, then
+     * natural order.
      *
-     * @return list<string>
+     * @return array{0: list<string>, 1: bool}
      */
     private static function sizes(Product $product): array
     {
         $letters = array_flip(['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', '4XL']);
 
-        return $product->variants
+        $sizes = $product->variants
             ->flatMap(fn ($variant) => $variant->attributeValues)
             ->filter(fn ($value): bool => preg_match('/^(rozmiar|size)/', Str::slug((string) $value->attribute?->name)) === 1)
             ->unique('id')
@@ -449,21 +473,24 @@ final class ProductMetaDescription
                 'order' => (int) $value->sort_order,
                 'label' => self::squish((string) preg_replace('/^(rozmiar|size)\s*:?\s*/iu', '', (string) $value->value)),
             ])
-            ->filter(fn (array $size): bool => $size['label'] !== '')
-            ->sort(function (array $a, array $b) use ($letters): int {
-                if ($a['order'] !== $b['order']) {
-                    return $a['order'] <=> $b['order'];
-                }
+            ->filter(fn (array $size): bool => $size['label'] !== '');
 
-                $aLetter = $letters[mb_strtoupper($a['label'])] ?? null;
-                $bLetter = $letters[mb_strtoupper($b['label'])] ?? null;
+        $numeric = $sizes->every(fn (array $size): bool => preg_match('/^\d+(?:[.,]\d+)?$/', $size['label']) === 1);
+        $lettered = $sizes->every(fn (array $size): bool => isset($letters[mb_strtoupper($size['label'])]));
 
-                return $aLetter !== null && $bLetter !== null ? $aLetter <=> $bLetter : strnatcasecmp($a['label'], $b['label']);
-            })
-            ->pluck('label')
-            ->unique()
-            ->values()
-            ->all();
+        $sorted = $sizes->sort(function (array $a, array $b) use ($letters, $numeric, $lettered): int {
+            if ($numeric) {
+                return (float) str_replace(',', '.', $a['label']) <=> (float) str_replace(',', '.', $b['label']);
+            }
+
+            if ($lettered) {
+                return $letters[mb_strtoupper($a['label'])] <=> $letters[mb_strtoupper($b['label'])];
+            }
+
+            return [$a['order'], 0] <=> [$b['order'], 0] ?: strnatcasecmp($a['label'], $b['label']);
+        });
+
+        return [$sorted->pluck('label')->unique()->values()->all(), $sizes->isNotEmpty() && ($numeric || $lettered)];
     }
 
     private static function normalised(string $text): string

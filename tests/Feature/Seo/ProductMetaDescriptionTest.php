@@ -280,6 +280,23 @@ it('builds a factual meta description from the product data when the description
     expect(ProductMetaDescription::fromProductData($sheet))
         ->toBe('Prześcieradło jersey z gumą na materac roz. 60x120 cm marki BabyMatex – pościel. Rozmiary: S, M, L.');
 
+    // Sizes imported in the wrong option order still read in order.
+    $sneakers = metaProduct('Męskie sneakersy KD MED 226', '', 'Eldan', 'Obuwie medyczne męskie', ['43', '40', '42'], null, null, [2, 0, 1]);
+
+    expect(ProductMetaDescription::fromProductData($sneakers))
+        ->toBe('Męskie sneakersy KD MED 226 marki Eldan – obuwie medyczne męskie. Rozmiary: 40, 42, 43.');
+
+    // Many sizes with labels that make no range are not listed.
+    $insoles = metaProduct('Slimflex Simple 3/4 - średnia gęstość A50', '', null, 'Bazy do produkcji wkładek', ['CS (30-32)', 'CL (33-35)', 'XS (36-38)', 'S (39-41)', 'M (42-44)', 'XXL (49 - 51)']);
+
+    expect(ProductMetaDescription::fromProductData($insoles))
+        ->toBe('Slimflex Simple 3/4 - średnia gęstość A50 – bazy do produkcji wkładek. Sprawdź dostępne rozmiary.');
+
+    // Brand or category but nothing else: a short line still beats boilerplate; the bare name alone does not.
+    expect(ProductMetaDescription::fromProductData(metaProduct('Wojdak T1072 Fartuch', '', 'Wojdak', 'Fartuchy medyczne damskie', [])))
+        ->toBe('Wojdak T1072 Fartuch – fartuchy medyczne damskie.')
+        ->and(ProductMetaDescription::fromProductData(metaProduct('Krzesło pod prysznic na kółkach z oparciem Thuasne', '', null, null, [])))->toBeNull();
+
     // Too little to say: nothing rather than a padded line.
     expect(ProductMetaDescription::fromProductData(metaProduct('Testowy Produkt', '<p>Test123.</p>', null, null, [])))->toBeNull();
 });
@@ -291,9 +308,17 @@ it('rebuilds weak meta descriptions from the product data in the command', funct
         ->and(Artisan::output())->toContain('REBUILT_META=1 FROM_DESCRIPTION=0 FROM_PRODUCT_DATA=1')->toContain('FROM_PRODUCT_DATA')
         ->and($sandal->fresh()->seo_description)->toBe('Obuwie medyczne damskie BW 172 Wojdak. Sandały w kolorze białym. Rozmiary: 36, 41.');
 
+    // A short fallback is written too; on the next run it is reported as kept, not as unusable.
+    $apron = metaProduct('Wojdak T1072 Fartuch', '', 'Wojdak', 'Fartuchy medyczne damskie', []);
+    Artisan::call('seo:product-meta-descriptions', ['--write' => true]);
+
+    expect($apron->fresh()->seo_description)->toBe('Wojdak T1072 Fartuch – fartuchy medyczne damskie.')
+        ->and(Artisan::call('seo:product-meta-descriptions'))->toBe(0)
+        ->and(Artisan::output())->toContain('WEAK_META=1')->toContain('NO_USABLE_DESCRIPTION=0')->toContain('SHORT_FALLBACK_KEPT=1');
+
     // The new text is not weak, so a second run leaves it alone.
     expect(Artisan::call('seo:product-meta-descriptions'))->toBe(0)
-        ->and(Artisan::output())->toContain('WEAK_META=0');
+        ->and(Artisan::output())->toContain('WEAK_META=1')->toContain('SHORT_FALLBACK_KEPT=1');
 });
 
 it('keeps the fallback free of reworded names, promotions, supplier categories, notices and option labels', function (): void {
@@ -331,7 +356,7 @@ it('keeps the fallback free of reworded names, promotions, supplier categories, 
 /**
  * @param  list<string>  $sizes
  */
-function metaProduct(string $name, string $description, ?string $brand, ?string $category, array $sizes, ?string $oldMeta = null, ?string $parentCategory = null): Product
+function metaProduct(string $name, string $description, ?string $brand, ?string $category, array $sizes, ?string $oldMeta = null, ?string $parentCategory = null, array $sizeOrder = []): Product
 {
     static $sequence = 0;
     $sequence++;
@@ -357,7 +382,7 @@ function metaProduct(string $name, string $description, ?string $brand, ?string 
 
     foreach ($sizes as $index => $label) {
         $variant = ProductVariant::query()->create(['product_id' => $product->id, 'sku' => 'META-'.$sequence.'-'.$index, 'is_default' => $index === 0, 'status' => ProductVariantStatus::ACTIVE]);
-        $variant->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $size->id, 'value' => $label, 'slug' => 'size-'.$sequence.'-'.$index, 'sort_order' => 0])->id);
+        $variant->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $size->id, 'value' => $label, 'slug' => 'size-'.$sequence.'-'.$index, 'sort_order' => $sizeOrder[$index] ?? 0])->id);
     }
 
     return $product->load(['categories.parent.parent.parent', 'attributeValues.attribute', 'variants.attributeValues.attribute']);
