@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+		<title>ICONIC - Nożyczki wieloczynnościowe</title>
+		<link rel="shortcut icon" href="/favicon.png" />
+		<meta name="Author" content="HONKI Digital Agency, HONKI Software House - UX Commerce - +48 (61) 852-83-00 - biuro(at)honki.pl"/>
+		<meta name="robots" content="index, follow" />
+		<meta name="googlebot" content="index, follow" />
+		<meta name="copyright" content="ICONIC" />
+		<meta name="keywords" content="Nożyczki wielofunkcyjne do cięcia materiałów ortopedycznych" />
+		<meta name="description" content="Nożyczki wieloczynnościowe produkowane przez
+firmę CHIFA (polskiego producenta narzedzi chirurgicznych) wykonane są wysokogatunkowej stali
+nierdzewnej, która w połączeniu z wysoką jakością
+wykonania powoduje, że nożyczki te z łatwością
+pozwalają na..." />
+    </head>
+	<body>
+    <div class="page">
+        <div class="page__preloader"></div>
+		<header class="page__header">
+			<div class="navbar">
+				<div class="container">
+					<a class="navbar__item navbar__item--logo" href="/">
+						<img src="assets/img/logo.png" width="112" height="18" alt="Logo"/>
+					</a>
+					<a class="navbar__item navbar__item--phone hidden-xs" href="tel:608332018">
+						<i class="fa fa-mobile" aria-hidden="true"></i>
+						<span>608 332 018</span>
+					</a>
+					<div class="navbar__item navbar__item--search hidden-xs hidden-sm hidden-md">
+					    <form class="searchform" action="/wyszukiwarka" method="post">
+							<input class="searchform__input" placeholder="Wpisz szukaną frazę" name="s"/>
+							<input class="searchform__submit" type="submit" value=""/>
+						</form>
+						<div class="ajax-search">
+						</div>
+					</div>
+					<div class="user-block hidden-xs hidden-sm hidden-md">
+												<a class="user-block__link user-block__link--login" href="/logowanie">Zaloguj się</a>
+						<a class="user-block__link user-block__link--register" href="/rejestracja">Załóż konto</a>
+											</div>
+					<a class="navbar__item navbar__item--menubutton hidden-lg" href="#">
+						<span class="menu-bar"></span>
+						<span class="menu-bar"></span>
+						<span class="menu-bar"></span>
+						<div class="menu-cross"></div>
+					</a>
+					<a class="navbar__item navbar__item--cart" href="/koszyk">
+						<span class="cart__count" id="cart_total_quantity">0</span>
+						<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+						<span class="hidden-xs hidden-sm hidden-md">Koszyk</span>
+					</a>
+					<a class="navbar__item navbar__item--wishlist" href="/lista-zyczen">
+						<i class="fa fa-heart-o" aria-hidden="true"></i>
+						<span class="hidden-xs hidden-sm hidden-md">Lista życzeń</span>
+					</a>
+				</div>
+			</div>
+			<div class="cart-menu-overlay"></div>
+			<div class="menu">
+				<div class="container">
+					<div class="menu__search hidden-lg">
+						<form class="searchform" action="/wyszukiwarka" method="post">
+							<input class="searchform__input" placeholder="Wpisz szukaną frazę" name="s"/>
+							<input class="searchform__submit" type="submit" value=""/>
+						</form>
+						<div class="ajax-search">
+						</div>
+					</div>
+					<ul class="menulist">
+												<li class="menulist__item"><a class="menulist__link " href="/produkty/zaopatrzenie-ran-stopy-cukrzycowej">Zaopatrzenie Stopy Cukrzycowej</a></li>
+												<li class="menulist__item"><a class="menulist__link " href="/produkty/podologia">Podologia</a></li>
+												<li class="menulist__item"><a class="menulist__link " href="/produkty/zaopatrzenie-ortopedyczne-stopy">Zaopatrzenie Ortopedyczne Stopy</a></li>
+												<li class="menulist__item"><a class="menulist__link " href="/produkty/zaopatrzenie-po-zabiegach-na-hallux-valgus">Zaopatrzenie po operacjach Hallux Valgus</a></li>
+												<li class="menulist__item"><a class="menulist__link active" href="/produkty/materialy-do-produkcji-wkladek">Materiały do produkcji wkładek</a></li>
+											</ul>
+					<div class="user hidden-lg">
+												<a class="user__link user__link--login" href="/logowanie">Zaloguj się</a>
+						<a class="user__link user__link--register" href="/rejestracja">Załóż konto</a>
+											</div>
+				</div>
+			</div>
+			<div class="cart">
+				<div class="cart__item hidden-xs">
+					<table class="cart__table">
+						<tr class="cart__tr">
+							<th class="cart__th cart__td--product">PRODUKT</th>
+							<th class="cart__th cart__td--quantity">ILOŚĆ</th>
+							<th class="cart__th cart__td--price">CENA</th>
+						</tr>
+					</table>
+				</div>
+				<div class="cart__item">
+					<table class="cart__table" id="minicart">
+					</table>
+				</div>
+				<a class="mybutton mybutton--cart" href="/koszyk">PRZEJDŹ DO PŁATNOŚCI</a>
+				<div class="user user--cart hidden-lg">
+										<a class="user__link user__link--cart user__link--carticon" href="/logowanie">Zaloguj się</a>
+					<a class="user__link user__link--cart" href="/rejestracja">Załóż konto</a>
+									</div>
+			</div>
+		</header>
+		<div class="page__content">
+            <section class="single-product">
+                <div class="container">
+                    <div class="single-product__content">
+                        <nav class="breadcrumbs">
+                            <div class="breadcrumbs__items hidden-sm hidden-md hidden-lg">
+                                <a class="breadcrumbs__item" href="/">...</a>
+                                																<a class="breadcrumbs__item" href="/produkty/materialy-do-produkcji-wkladek">Materiały do produkcji wkładek</a>								<a class="breadcrumbs__item" href="/produkty/narzedzia-dla-technikow-ortopedycznych">Narzędzia dla techników ortopedycznych</a>
+                                <span class="breadcrumbs__item breadcrumbs__item--active">Nożyczki wieloczynnościowe</span>                            </div>
+                            <div class="breadcrumbs__items hidden-xs">
+                                <a class="breadcrumbs__item" href="/">Home</a>
+                                																<a class="breadcrumbs__item" href="/produkty/materialy-do-produkcji-wkladek">Materiały do produkcji wkładek</a>								<a class="breadcrumbs__item" href="/produkty/narzedzia-dla-technikow-ortopedycznych">Narzędzia dla techników ortopedycznych</a>
+                                <span class="breadcrumbs__item breadcrumbs__item--active">Nożyczki wieloczynnościowe</span>                            </div>
+                            <div class="breadcrumbs__arrows hidden-xs hidden-sm hidden-md">
+																                            </div>
+                        </nav>
+                        <div class="row">
+                            <div class="col-sm-6 col-lg-5">
+                                <h2 class="spr-title hidden-sm hidden-md hidden-lg">Nożyczki wieloczynnościowe</h2>
+                                <div class="product-gallery">
+									<div class="swiper-container gallery-big">
+										<div class="swiper-wrapper">
+																				<span hidden>Array
+(
+    [id] => 23
+    [galleryId] => 38
+    [productId] => 38
+    [languageId] => 1
+    [src] => /_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1382_DSC1382.jpg
+    [srcMin] => /.miniatury/0/38/_DSC1382_DSC1382_mini.jpg
+    [srcBig] => /_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1382_DSC1382.jpg
+    [name] => Nożyczki wieloczynnociowe
+    [alt] => Nożyczki wieloczynnociowe
+    [title] => Nożyczki wieloczynnociowe
+)
+1</span>
+											<div class="swiper-slide">
+												<div class="swiper-zoom-container">
+													<img id="max0" class="product-pic" src="_images/.miniatury/0/38/_DSC1382_DSC1382_mini.jpg" data-zoom-image="_images/_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1382_DSC1382.jpg"/>
+												</div>
+											</div>
+																				<span hidden>Array
+(
+    [id] => 1240
+    [galleryId] => 1239
+    [productId] => 38
+    [languageId] => 1
+    [src] => /_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1383_DSC1383.jpg
+    [srcMin] => /.miniatury/0/38/_DSC1383_DSC1383_mini.jpg
+    [srcBig] => /_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1383_DSC1383.jpg
+    [name] => Nożyczki wieloczynnociowe
+    [alt] => Nożyczki wieloczynnociowe
+    [title] => Nożyczki wieloczynnociowe
+)
+1</span>
+											<div class="swiper-slide">
+												<div class="swiper-zoom-container">
+													<img id="max1" class="product-pic" src="_images/.miniatury/0/38/_DSC1383_DSC1383_mini.jpg" data-zoom-image="_images/_images/produkty/Podologia/narzedzia/No_yczki_wieloczynnosciowe/_DSC1383_DSC1383.jpg"/>
+												</div>
+											</div>
+																				</div>
+									</div>
+									<div class="swiper-container gallery-thumbs">
+										<div class="swiper-wrapper">
+																					<div class="swiper-slide">
+												<div id="min0" class="gallery-thumbs__item" style="background-image:url('_images/.miniatury/0/38/_DSC1382_DSC1382_mini.jpg');"></div>
+											</div>
+																					<div class="swiper-slide">
+												<div id="min1" class="gallery-thumbs__item" style="background-image:url('_images/.miniatury/0/38/_DSC1383_DSC1383_mini.jpg');"></div>
+											</div>
+																				</div>
+									</div>
+									<div class="product-gallery__nav product-gallery__nav--prev"></div>
+									<div class="product-gallery__nav product-gallery__nav--next"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-7 spr-frame-container">
+                              <div class="spr-frame">
+                                <h2 class="spr-title hidden-xs">Nożyczki wieloczynnościowe</h2>
+																																				<p class="spr-price main-price"><b>178.35 zł</b> <span></span> </p>
+                                <div class="stars">
+                                                                    </div>
+                                <div class="hidden-sm hidden-md hidden-lg">
+																												  <a class="mybutton mybutton--spr-addtocart addProduct">
+										<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+										<span>DODAJ DO KOSZYKA</span>
+									  </a>
+                                  <a class="mybutton mybutton--spr-addtowhishlist addWishlist">
+                                    <i class="fa fa-heart-o" aria-hidden="true"></i>
+                                    <span>DODAJ DO LISTY ŻYCZEŃ</span>
+                                  </a>
+                                </div>
+                                <table class="spr-table">
+                                    									<tr>
+                                        <td class="spr-table__cell spr-table__cell--head">Dostępny:</td>
+                                        <td class="spr-table__cell"><span id="product_status">Dostępny</span></td>
+                                    </tr>
+									                                                                        <tr>
+                                        <td class="spr-table__cell spr-table__cell--head">Czas wysyłki:</td>
+                                        <td class="spr-table__cell"><span>24 h - 2 dni</span></td>
+                                    </tr>
+																											<tr>
+                                        <td class="spr-table__cell spr-table__cell--head">Jednostka miary:</td>
+                                        <td class="spr-table__cell"><span>sztuka</span></td>
+                                    </tr>
+									                                    <tr>
+                                        <td class="spr-table__cell spr-table__cell--head">Numer katalogowy:</td>
+                                        <td class="spr-table__cell"><span id="product_cat">ND-108-200-PL</span></td>
+                                    </tr>
+                                </table>
+								<input type="hidden" id="product_id" name="product_id" value="38"/>
+                                <div class="hidden-xs">
+																												  <a class="mybutton mybutton--spr-addtocart addProduct">
+										<i class="fa fa-shopping-basket" aria-hidden="true"></i>
+										<span>DODAJ DO KOSZYKA</span>
+									  </a>
+																			                                  <a class="mybutton mybutton--spr-addtowhishlist addWishlist">
+                                    <i class="fa fa-heart-o" aria-hidden="true"></i>
+                                    <span>DODAJ DO LISTY ŻYCZEŃ</span>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spr-tabs">
+                    <div class="carousel__dropdown carousel__dropdown--spr hidden-sm hidden-md hidden-lg">
+                        <p class="carousel__dropdown-current">Opis produktu
+																									</p>
+												                    </div>
+                    <ul class="spr-tabs__menu hidden-xs">
+                        <li class="spr-tabs__menu-item spr-tabs__menu-item--left active">
+                            <a class="spr-tabs__menu-link" data-toggle="tab" href="#spr1">Opis produktu</a>
+                        </li>
+                                                												                    </ul>
+                    <div class="spr-tabs__content tab-content">
+                        <div id="spr1" class="tab-pane fade in active">
+                            <div id="attr_desc">
+                                <p>Nożyczki wieloczynnościowe produkowane przez firmę CHIFA (polskiego producenta narzedzi chirurgicznych).</p>
+<p>&nbsp;</p>
+<p>Wykonane są wysokogatunkowej stali nierdzewnej, kt&oacute;ra w połączeniu z wysoką jakością wykonania powoduje, że nożyczki te z łatwością pozwalają na cięcie r&oacute;żnorodnych materiał&oacute;w i tworzyw sztucznych.</p>
+<p>Ergonomiczna rękojeść w połączeniu z optymalną długością części pracującej, zapewnia komfort pracy oraz niweluje uczucie zmęczenia.</p>
+                            </div>
+                        </div>
+                        <div id="spr2" class="tab-pane fade in">
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam facilisis vehicula scelerisque.
+                                Mauris ac pulvinar erat. Integer viverra ornare lorem eleifend vulputate.
+                            </p>
+                        </div>
+                        <div id="spr3" class="tab-pane fade in">
+                            <div>
+                            </div>
+                        </div>
+												                    </div>
+                </div>
+            </section>
+            <section class="carousel carousel--spr">
+                <div class="container carousel__container">
+                    <div class="carousel__dropdown carousel__dropdown--spr2 hidden-sm hidden-md hidden-lg">
+                        <p class="carousel__dropdown-current">Inne produkty w kategorii<span class="carousel__caret"></span></p>
+                        <ul class="carousel__dropdown-list">
+                            <li class="carousel__dropdown-item active">
+                                <a class="carousel-nav-link carousel__dropdown-link" data-toggle="tab" href="#menu0">Inne&nbsp;produkty&nbsp;w&nbsp;kategorii</a>
+                            </li>
+                            <li class="carousel__dropdown-item">
+                                <a class="carousel-nav-link carousel__dropdown-link" data-toggle="tab" href="#menu1">Powiązane&nbsp;produkty</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <ul class="spr-tabs__menu spr-tabs__menu--2 hidden-xs">
+                        <li class="spr-tabs__menu-item spr-tabs__menu-item--left active">
+                            <a class="spr-tabs__menu-link" data-toggle="tab" href="#menu0">Inne produkty&nbsp;w&nbsp;kategorii</a>
+                        </li>
+                        <li class="spr-tabs__menu-item spr-tabs__menu-item--right">
+                            <a class="spr-tabs__menu-link carousel-nav-link" data-toggle="tab" href="#menu1">Powiązane&nbsp;produkty</a>
+                        </li>
+                    </ul>
+                    <div class="carousel__content carousel__content--spr tab-content">
+                        <div id="menu0" class="tab-pane fade in active">
+                            <div class="carousel-menu0 product-carousel product-carousel--spr">
+                            </div>
+                        </div>
+                        <div id="menu1" class="tab-pane fade">
+                            <div class="carousel-menu1 product-carousel product-carousel--spr">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        <section class="followus">
+            <div class="container followus__container">
+                <div class="row">
+                    <div class="col-sm-12 col-lg-3">
+                        <a class="followus__item followus__item--facebook" target="_blank" href="https://facebook.com/iconicpodologia">Obserwuj nas</a>
+                    </div>
+                    <div class="col-sm-4 col-lg-3">
+                        <a class="followus__item followus__item--phone" href="tel:608332018">608 332 018</a>
+                    </div>
+                    <div class="col-sm-4 col-lg-3">
+                        <a class="followus__item followus__item--email" href="mailto:biuro@iconic.pl">biuro@iconic.pl</a>
+                    </div>
+                                    </div>
+            </div>
+        </section>
+    </div>
+    <footer class="page__footer footer">
+        <div class="container footer__container">
+            <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                    <a class="footer__logo" href="#"><img src="/assets/img/logo-footer.png" width="121" height="19"
+                                                          alt="Logo stopka"/></a>
+                </div>
+								<div class="col-sm-4 col-lg-3">
+                    <div class="footer__info footer__info--company">
+                        <h3 class="footer__text footer__text--header">O sklepie</h3>
+                        <ul>
+															                            <li><a class="footer__text" href="/o-sklepie/o-firmie">O firmie</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/zamowienia">Zamówienia</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/warunki-dostawy">Warunki dostawy</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/formy-platnosci">Formy płatności</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/gwarancja-i-reklamacje">Gwarancja i reklamacje</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/zwroty">Zwroty</a></li>
+																							                            <li><a class="footer__text" href="/o-sklepie/kontakt">Kontakt</a></li>
+															                        </ul>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-sm-push-4 col-lg-3 col-lg-push-0">
+                    <div class="footer__info footer__info--shipping">
+                        <h3 class="footer__text footer__text--header">Pomoc</h3>
+                        <ul>
+																						<li><a class="footer__text" href="/pomoc/do-pobrania">Do pobrania</a></li>
+																														<li><a class="footer__text" href="/pomoc/pomoc-konsultanta">Pomoc konsultanta</a></li>
+																														<li><a class="footer__text" href="/pomoc/regulamin">Regulamin</a></li>
+																														<li><a class="footer__text" href="/pomoc/ekspert-radzi">Ekspert radzi</a></li>
+															                        </ul>
+                    </div>
+                </div>
+				                <div class="col-sm-4 col-sm-pull-4 col-lg-3 col-lg-pull-0">
+                    <div class="footer__info footer__info--iconic">
+                        <h3 class="footer__text footer__text--header">ICONIC</h3>
+                        <ul class="footer__text--address">
+                            <li>
+                                <p class="footer__text">ul. Wrzosowa 28</p>
+                            </li>
+                            <li>
+                                <p class="footer__text">60-185 Skórzewo</p>
+                            </li>
+                            <li>
+                                <p class="footer__text footer__text--last">NIP: 783-143-34-84</p>
+                            </li>
+                            <li>
+                                <p class="footer__text">REGON 301480010</p>
+                            </li>
+                            <li style="margin-top: 1.5rem;">
+                                <p class="footer__text">Biuro</p>
+                            </li>
+                            <li>
+                                <p class="footer__text">ul. Arbuzowa 83</p>
+                            </li>
+                            <li>
+                                <p class="footer__text footer__text--last">60-185 Skórzewo</p>
+                            </li>
+                            <li style="margin-top: 1.5rem;">
+                                <p class="footer__text">Nr konta  28 1240 1747 1111 0010 3629 4265</p>
+                            </li>
+                            <li>
+                                <p class="footer__text footer__text--last">Bank PEKAO SA</p>
+                            </li>
+			    <li style="margin-top: 1.5rem">
+				<p class="footer__text footer__text--last"><strong>Split Payment:</strong><br/>Nr konta 85 1050 1520 1000 0097 2337 8528</p>
+                            </li>
+                            <li>
+                                <p class="footer__text footer__text--last">Bank ING Bank</p>
+                            </li>
+			    <li style="margin-top: 1rem"><p class="footer__text"></p></li>
+                        </ul>
+												<img src="/assets/img/przelewy24.svg" width="125" alt="" style="background: #fff">
+												<img src="/assets/img/master-visa.png" width="125" alt="" style="background: #fff">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4 col-lg-3">
+                    <p class="footer__text footer__text--copyright">Copyright &copy; 2018-2026 Iconic </p>
+                </div>
+                <div class="col-sm-4 col-lg-6 footer__colwrapper">
+                    <div class="col-sm-12 col-lg-6">
+                        <p class="footer__text footer__text--copyright footer__text--created">Created by <a href="https://honki.pl/" target="_blank" title="Digital Agency">HONKI</a> </p>
+                    </div>
+                    <div class="col-sm-12 col-lg-6">
+                        <p class="footer__text footer__text--copyright footer__text--cms footer__text--last"><a href="https://agencjainteraktywna.pl/" target="_blank" title="Agencja Interaktywna">Agencja Interaktywna</a></p>
+                    </div>
+                </div>
+								<div class="col-sm-4 col-lg-3">
+									<p class="footer__text footer__text--copyright footer__text--cms footer__text--last"><a href="https://pageeditor.pl/" target="_blank" title="System CMS">CMS PageEditor</a></p>
+								</div>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

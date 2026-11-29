@@ -275,16 +275,23 @@ final class RehaFundProductScraper
         ] as $selector) {
             $html = $this->innerHtml($crawler, $selector);
 
-            if ($html !== null && trim(strip_tags($html)) !== '') {
-                return $this->cleanDescriptionHtml($html, $name);
+            if ($html === null) {
+                continue;
+            }
+
+            $html = $this->cleanDescriptionHtml($html, $name);
+
+            if (($this->plainTextFromHtml($html) ?? '') !== '') {
+                return $html;
             }
         }
 
         $plain = $this->textBetweenLabels(
             $this->normalizeText(strip_tags($productScopeHtml)),
             'Opis towaru',
-            ['Cechy towaru', 'Do pobrania', 'Produkty podobne', 'Produkty powiązane']
+            ['Cechy towaru', 'Do pobrania', 'Produkty podobne', 'Produkty powiązane', 'Często zamawiane razem', '© Comarch']
         );
+        $plain = $plain !== null ? $this->withoutSupplierBoilerplate($plain) : null;
 
         if ($plain !== null && $plain !== '') {
             return '<p>'.htmlspecialchars($plain, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</p>';
@@ -304,7 +311,55 @@ final class RehaFundProductScraper
             $html = preg_replace('#^\s*<h1\b[^>]*>\s*'.preg_quote($name, '#').'\s*</h1>\s*#isu', '', $html) ?? $html;
         }
 
+        // The block's own "Opis towaru" heading is the tab label, not text.
+        $html = preg_replace('#^\s*<h[1-6]\b[^>]*>\s*Opis\s+towaru\s*</h[1-6]>\s*#isu', '', $html) ?? $html;
+        $html = $this->removeSupplierContactParagraphs($html);
+        $html = preg_replace('#<p>\s*(?:&nbsp;|\x{00a0})?\s*</p>#iu', '', $html) ?? $html;
+
         return trim($html);
+    }
+
+    /**
+     * RehaFund appends its own address to most descriptions ("Producent: Reha Fund
+     * sp. z o. o., ul. Staniewicka 14…", "Podmiot prowadzący reklamę: Reha Fund…").
+     * That block describes the supplier, not the product, and would name RehaFund
+     * as the advertiser on our shop, so drop it. A "Producent:" line naming another
+     * manufacturer is product information and stays.
+     */
+    private function removeSupplierContactParagraphs(string $html): string
+    {
+        return preg_replace_callback(
+            '#<p\b[^>]*>((?:(?!</p>).)*)</p>#isu',
+            fn (array $match): string => $this->isSupplierContactText($this->plainTextFromHtml($match[1]) ?? '') ? '' : $match[0],
+            $html
+        ) ?? $html;
+    }
+
+    private function isSupplierContactText(string $text): bool
+    {
+        if (preg_match('/^Podmiot\s+prowadz\p{L}*\s+reklam\p{L}*\b/iu', $text) === 1) {
+            return true;
+        }
+
+        return preg_match('/^(?:Producent|Wytw\p{L}rca|Dystrybutor|Importer)\s*:/iu', $text) === 1
+            && preg_match('/Reha\s*Fund|Staniewicka/iu', $text) === 1;
+    }
+
+    /**
+     * Meta descriptions repeat the supplier block, and pages without a description
+     * fall back to the shop name ("REHA FUND Sp. z o.o.").
+     */
+    private function withoutSupplierBoilerplate(string $text): string
+    {
+        $text = $this->normalizeText($text);
+        $text = preg_replace('/\s*(?:Producent|Wytw\p{L}rca|Dystrybutor|Importer)\s*:\s*Reha\s*Fund.*$/isu', '', $text) ?? $text;
+        $text = preg_replace('/\s*Podmiot\s+prowadz\p{L}*\s+reklam\p{L}*\b.*$/isu', '', $text) ?? $text;
+
+        if (preg_match('/^Reha\s*Fund\s+sp\.?\s*z\s*o\.?\s*o\.?$/iu', trim($text, " \t\n\r\0\x0B,")) === 1) {
+            return '';
+        }
+
+        return trim($text);
     }
 
     /**
@@ -1198,8 +1253,10 @@ final class RehaFundProductScraper
 
     private function extractShortDescription(?string $seoDescription, ?string $descriptionHtml): ?string
     {
-        if (is_string($seoDescription) && trim($seoDescription) !== '') {
-            return $this->normalizeText($seoDescription);
+        $metaSummary = is_string($seoDescription) ? $this->withoutSupplierBoilerplate($seoDescription) : '';
+
+        if ($metaSummary !== '') {
+            return $metaSummary;
         }
 
         $plain = $this->plainTextFromHtml($descriptionHtml) ?? '';
@@ -1329,6 +1386,9 @@ final class RehaFundProductScraper
         if ($html === null) {
             return null;
         }
+
+        // Keep a space between blocks so "</p><p>" does not glue two sentences together.
+        $html = preg_replace('#<br\s*/?>|</(?:p|li|h[1-6]|div|tr|td|th)>#iu', '$0 ', $html) ?? $html;
 
         return $this->normalizeText(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }

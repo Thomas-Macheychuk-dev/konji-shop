@@ -492,7 +492,13 @@ final class IconicProductScraper
 
     private function descriptionHtml(Crawler $crawler, string $sourceUrl, string $productName): ?string
     {
-        foreach ([
+        $tabPaneSelector = $this->descriptionTabPaneSelector($crawler);
+
+        foreach (array_filter([
+            // The shop renders the description in #attr_desc inside the pane
+            // that the "Opis produktu" tab link points at (#spr1).
+            '#attr_desc',
+            $tabPaneSelector,
             '#opis-produktu',
             '#opis',
             '#description',
@@ -503,7 +509,7 @@ final class IconicProductScraper
             '.productDescriptionContent',
             '[data-tab="description"]',
             '[data-tab-content="description"]',
-        ] as $selector) {
+        ]) as $selector) {
             try {
                 $node = $crawler->filter($selector)->first();
             } catch (Throwable) {
@@ -523,6 +529,51 @@ final class IconicProductScraper
 
         return $this->descriptionHtmlFromHeading($crawler, $sourceUrl)
             ?? $this->descriptionHtmlFromContentHeading($crawler, $sourceUrl, $productName);
+    }
+
+    /**
+     * Selector for the tab pane that the "Opis produktu" tab link targets.
+     */
+    private function descriptionTabPaneSelector(Crawler $crawler): ?string
+    {
+        try {
+            $links = $crawler->filter('a[data-toggle="tab"][href^="#"]');
+        } catch (Throwable) {
+            return null;
+        }
+
+        foreach ($links as $link) {
+            if (! $link instanceof DOMElement || $this->comparable($link->textContent ?? '') !== 'opis produktu') {
+                continue;
+            }
+
+            $id = ltrim($link->getAttribute('href'), '#');
+
+            if (preg_match('/^[A-Za-z][\w-]*$/', $id) === 1) {
+                return '#'.$id;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Shop navigation and footer headings ("O sklepie", "Pomoc") are never
+     * the start of a product description.
+     */
+    private function isInsidePageChrome(DOMNode $node): bool
+    {
+        for ($current = $node->parentNode; $current instanceof DOMElement; $current = $current->parentNode) {
+            if (in_array(strtolower($current->tagName), ['footer', 'header', 'nav'], true)) {
+                return true;
+            }
+
+            if (preg_match('/(^|\s)(page__footer|footer|page__header|header)(\s|$)/i', $current->getAttribute('class')) === 1) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function descriptionHtmlFromHeading(Crawler $crawler, string $sourceUrl): ?string
@@ -611,8 +662,10 @@ final class IconicProductScraper
 
             $text = $this->normalizeText($heading->text('', false));
             $comparable = $this->comparable($text);
+            $node = $heading->getNode(0);
 
             if ($text === ''
+                || ($node instanceof DOMNode && $this->isInsidePageChrome($node))
                 || $comparable === $productComparable
                 || in_array($comparable, [
                     'opis produktu',
