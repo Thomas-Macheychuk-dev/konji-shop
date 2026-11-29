@@ -16,6 +16,9 @@ use Illuminate\Support\Str;
  * The base prices are frozen in resources/import-data/seni24/prices-2026-11-15.json, one per seni24 variant
  * (size and pack), scraped from seni24.pl, which shows the same prices as matopat24.pl. Each variant is set to its
  * base price times the markup, so rerunning the command never stacks the markup.
+ *
+ * --table points at another frozen table with the same shape, e.g. import-data/seni24/lady-ultra-2026-11-19.json,
+ * whose base prices come from the TZMO price list (owner's instruction, 19 November 2026).
  */
 final class ApplySeniPriceMarkupCommand extends Command
 {
@@ -26,10 +29,11 @@ final class ApplySeniPriceMarkupCommand extends Command
     public const MARKUP_PERCENT = 20;
 
     protected $signature = 'seni:apply-price-markup
+        {--table= : Price table under resources/, default import-data/seni24/prices-2026-11-15.json.}
         {--write : Apply the price changes after writing a private backup. Otherwise preview only.}
         {--rollback= : Restore the prices from a backup written by --write.}';
 
-    protected $description = 'Preview, apply or roll back Seni prices at the matopat24/seni24 price + 20%.';
+    protected $description = 'Preview, apply or roll back Seni prices at the base price of a frozen table + 20%.';
 
     public function handle(): int
     {
@@ -37,7 +41,15 @@ final class ApplySeniPriceMarkupCommand extends Command
             return $this->rollbackChanges((string) $this->option('rollback')) ? self::SUCCESS : self::FAILURE;
         }
 
-        $table = json_decode((string) file_get_contents(resource_path(self::TABLE)), true, flags: JSON_THROW_ON_ERROR);
+        $tablePath = filled($this->option('table')) ? (string) $this->option('table') : self::TABLE;
+
+        if (! is_file(resource_path($tablePath))) {
+            $this->error('TABLE_NOT_FOUND='.$tablePath);
+
+            return self::FAILURE;
+        }
+
+        $table = json_decode((string) file_get_contents(resource_path($tablePath)), true, flags: JSON_THROW_ON_ERROR);
         $bases = collect($table['variants'])->keyBy('external_variant_id');
         $changes = [];
         $unchanged = 0;
@@ -79,7 +91,8 @@ final class ApplySeniPriceMarkupCommand extends Command
                 }
             });
 
-        $this->line('=== SENI PRICES (matopat24/seni24 + '.self::MARKUP_PERCENT.'%) ===');
+        $this->line('=== SENI PRICES (base + '.self::MARKUP_PERCENT.'%) ===');
+        $this->line('TABLE='.$tablePath);
         $this->line('TABLE_VARIANTS='.$bases->count().' IN_SHOP='.count($matched).' NOT_IN_SHOP='.($bases->count() - count($matched)));
         $this->line('PRICE_CHANGES='.count($changes).' ALREADY_CURRENT='.$unchanged.' SKIPPED='.count($skipped));
 
@@ -98,7 +111,7 @@ final class ApplySeniPriceMarkupCommand extends Command
         }
 
         if ($changes !== []) {
-            $this->writeChangesWithBackup('seni-markup', $changes, ['table' => self::TABLE]);
+            $this->writeChangesWithBackup('seni-markup', $changes, ['table' => $tablePath]);
         }
 
         return self::SUCCESS;
