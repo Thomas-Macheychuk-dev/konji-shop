@@ -49,16 +49,17 @@ final class ProductMetaDescription
 
     /**
      * Parameter lists, size-table links, medical-device notices and collection names scraped with the
-     * description ("Podatek VAT23,00%Kod EAN…", "Zobacz tabelę rozmiarową", "Kolekcja POWER PIECES"), and
+     * description ("Podatek VAT23,00%Kod EAN…", "Zobacz tabelę rozmiarową", "Kolekcja POWER PIECES"), the
+     * medical-device notice, variant options ("Rozmiar: 21/22") and
      * a shop's menu scraped instead of it ("O sklepie O firmie Zamówienia…").
      */
-    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|tabel\p{L}* rozmiar|^Kolekcja\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
+    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|zgodnie z instrukcj|tabel\p{L}* rozmiar|^Kolekcja\b|^(Rozmiar|Kolor|Size)\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
 
     /**
      * A sentence ends at . ! ? or … followed by a capital or a digit, but not after a Polish abbreviation:
      * "dotyka aż ok. 10% populacji" is one sentence.
      */
-    private const SENTENCE_BREAK = '/(?<=[.!?…])(?<!\bok\.)(?<!\bnp\.)(?<!\btzw\.)(?<!\bm\.in\.)(?<!\bca\.)(?<!\bnr\.)(?<!\bdr\.)(?<!\bprof\.)(?<!\bwg\.)(?<!\bmin\.)(?<!\bmax\.)(?<!\broz\.)\s+(?=[\p{Lu}0-9„"])/u';
+    private const SENTENCE_BREAK = '/(?<=[.!?…])(?<!\bok\.)(?<!\bnp\.)(?<!\btzw\.)(?<!\bm\.in\.)(?<!\bca\.)(?<!\bnr\.)(?<!\bdr\.)(?<!\bprof\.)(?<!\bwg\.)(?<!\bmin\.)(?<!\bmax\.)(?<!\broz\.)(?<!\brozm\.)(?<!\bwym\.)\s+(?=[\p{Lu}0-9„"])/u';
 
     /**
      * A list item's trailing comma or colon followed by an added full stop ("łydki,. Niewydolność").
@@ -124,7 +125,7 @@ final class ProductMetaDescription
         }
 
         $brand = self::brand($product);
-        $category = self::category($product);
+        $category = self::category($product, $brand);
         $sentences = self::shortSentences($product, $name);
 
         // A sentence that starts with the name says more than the name ("Prześcieradło jersey z gumą na materac
@@ -140,7 +141,7 @@ final class ProductMetaDescription
             }
         }
 
-        $lead = $opening;
+        $lead = Str::ucfirst($opening);
 
         if ($brand !== null && mb_stripos($name, $brand) === false) {
             $lead .= ' marki '.$brand;
@@ -313,12 +314,13 @@ final class ProductMetaDescription
 
         $sentences = self::distinctSentences($sources, $name);
 
-        // The old meta description is a last resort: it can disagree with the description (another size).
+        // The old meta description is a last resort: it can disagree with the description (another size). Its
+        // sentences are real ones, so two words ("Elastyczny pas.") are enough there.
         $old = self::removeSupplierPhrases(self::squish(strip_tags((string) $product->getRawOriginal('seo_description'))));
 
         // A breadcrumb-like old meta description has no sentence; only one that has is reused.
         if ($sentences === [] && preg_match('/[.!?]/u', $old) === 1 && ! ShopPromoText::matches($old)) {
-            $sentences = self::distinctSentences([[$old]], $name);
+            $sentences = self::distinctSentences([[$old]], $name, 2);
         }
 
         return $sentences;
@@ -328,21 +330,31 @@ final class ProductMetaDescription
      * @param  list<list<string>>  $sources
      * @return list<string>
      */
-    private static function distinctSentences(array $sources, string $name): array
+    private static function distinctSentences(array $sources, string $name, int $minWords = 3): array
     {
         $sentences = [];
         $seen = [self::normalised($name)];
+        $nameWords = self::words($name);
 
         foreach ($sources as $units) {
             foreach (self::sentences($units, $name, 10) as $sentence) {
                 $key = self::normalised($sentence);
+                $words = self::words($sentence);
 
-                // Fewer than three words is a label or menu item ("Warunki dostawy"), not a fact.
-                if (substr_count($key, ' ') < 2 || preg_match(self::PARAMETER_SENTENCE, $sentence) === 1) {
+                // Fewer words is a label or menu item ("Warunki dostawy"); no lowercase word is a model code
+                // ("KM MED 226").
+                if (substr_count($key, ' ') < $minWords - 1
+                    || preg_match('/\p{Ll}{3}/u', $sentence) !== 1
+                    || preg_match(self::PARAMETER_SENTENCE, $sentence) === 1) {
                     continue;
                 }
 
-                // Nothing the name or an earlier sentence already says.
+                // Nothing the name or an earlier sentence already says, even reworded ("Fartuch T1068 Wojdak"
+                // for "Wojdak T1068 Fartuch").
+                if ($words !== [] && count(array_intersect($words, $nameWords)) / count($words) >= 0.8) {
+                    continue;
+                }
+
                 foreach ($seen as $known) {
                     if (str_contains($known, $key)) {
                         continue 2;
@@ -355,6 +367,19 @@ final class ProductMetaDescription
         }
 
         return $sentences;
+    }
+
+    /**
+     * The words of three or more characters, without units.
+     *
+     * @return list<string>
+     */
+    private static function words(string $text): array
+    {
+        return array_values(array_unique(array_filter(
+            explode(' ', self::normalised($text)),
+            fn (string $word): bool => mb_strlen($word) >= 3 && ! in_array($word, ['roz', 'rozm', 'cm', 'mm', 'ml'], true),
+        )));
     }
 
     /** The product's brand, without a company suffix ("Antar Spółka Jawna" → "Antar"). */
@@ -370,22 +395,36 @@ final class ProductMetaDescription
     }
 
     /**
-     * The primary category's name, or its parent's when the leaf only qualifies it ("Dla dzieci", "Inne").
+     * What the product is, from its categories, primary first: the nearest category up the tree whose name
+     * describes products. Leaves that only qualify their parent ("Dla dzieci", "Inne"), promotions ("Odzież —
+     * Okazje" gives "Odzież"), supplier or brand names ("Sanipur", "CHIFA - Narzędzia podologiczne" gives
+     * "Narzędzia podologiczne") and refinements after a dash are left out.
      */
-    private static function category(Product $product): ?string
+    private static function category(Product $product, ?string $brand): ?string
     {
-        $category = $product->categories->sortByDesc(fn ($category): int => (int) $category->pivot?->is_primary)->first();
+        $slug = fn (string $text): string => str_replace('-', '', Str::slug($text));
+        $skip = array_filter([$slug((string) $product->external_source), $slug((string) $brand)]);
+        $categories = $product->categories->sortByDesc(fn ($category): int => (int) $category->pivot?->is_primary);
 
-        for ($depth = 0; $category !== null && $depth < 4; $depth++, $category = $category->parent) {
-            if ($category->status?->isActive() !== true) {
-                return null;
-            }
+        foreach ($categories as $category) {
+            for ($depth = 0; $category !== null && $depth < 4; $depth++, $category = $category->parent) {
+                if ($category->status?->isActive() !== true) {
+                    break;
+                }
 
-            $name = self::squish((string) $category->name);
-            $first = mb_strtolower(Str::before($name, ' '));
+                $parts = array_filter(
+                    preg_split('/\s+[-–—]\s+/u', self::squish((string) $category->name)) ?: [],
+                    fn (string $part): bool => $part !== ''
+                        && preg_match('/okazj|wyprzeda|promocj|nowości|outlet/iu', $part) !== 1
+                        && preg_match('/^\p{Lu}[\p{Lu}\d]+$/u', $part) !== 1
+                        && ! in_array($slug($part), $skip, true),
+                );
+                $name = (string) reset($parts);
+                $first = mb_strtolower(Str::before($name, ' '));
 
-            if ($name !== '' && ! in_array($first, ['specjalne', 'inne', 'pozostałe', 'dla', 'do', 'z', 'ze', 'na', 'nowości', 'okazje', 'wyprzedaż'], true)) {
-                return $name;
+                if ($name !== '' && ! in_array($first, ['specjalne', 'inne', 'pozostałe', 'dla', 'do', 'z', 'ze', 'na'], true)) {
+                    return $name;
+                }
             }
         }
 
@@ -393,19 +432,35 @@ final class ProductMetaDescription
     }
 
     /**
-     * The product's sizes in their option order.
+     * The product's sizes in their option order, or in natural order ("S, M, L", "36, 38, 40") when the options
+     * have none.
      *
      * @return list<string>
      */
     private static function sizes(Product $product): array
     {
+        $letters = array_flip(['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', '4XL']);
+
         return $product->variants
             ->flatMap(fn ($variant) => $variant->attributeValues)
             ->filter(fn ($value): bool => preg_match('/^(rozmiar|size)/', Str::slug((string) $value->attribute?->name)) === 1)
             ->unique('id')
-            ->sortBy('sort_order')
-            ->map(fn ($value): string => self::squish((string) $value->value))
-            ->filter()
+            ->map(fn ($value): array => [
+                'order' => (int) $value->sort_order,
+                'label' => self::squish((string) preg_replace('/^(rozmiar|size)\s*:?\s*/iu', '', (string) $value->value)),
+            ])
+            ->filter(fn (array $size): bool => $size['label'] !== '')
+            ->sort(function (array $a, array $b) use ($letters): int {
+                if ($a['order'] !== $b['order']) {
+                    return $a['order'] <=> $b['order'];
+                }
+
+                $aLetter = $letters[mb_strtoupper($a['label'])] ?? null;
+                $bLetter = $letters[mb_strtoupper($b['label'])] ?? null;
+
+                return $aLetter !== null && $bLetter !== null ? $aLetter <=> $bLetter : strnatcasecmp($a['label'], $b['label']);
+            })
+            ->pluck('label')
             ->unique()
             ->values()
             ->all();
