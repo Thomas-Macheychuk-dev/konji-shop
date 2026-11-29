@@ -351,6 +351,18 @@ it('keeps the fallback free of reworded names, promotions, supplier categories, 
 
     expect(ProductMetaDescription::fromProductData($blanket))
         ->toBe('BabyMatex Kocyk z microfibry BONO – kocyki. Kocyk z mikrofibry Kaszmirowy Dotyk, rozm. 75*100.');
+
+    // Iconic: "Wariant:" option lines are no sentences.
+    $glue = metaProduct('Klej Renia Ortec', '<p>Wariant: 4 kg.</p><p>Wariant: 10 kg.</p><p>Klej do materiałów ortopedycznych</p>', null, 'Kleje', []);
+
+    expect(ProductMetaDescription::fromProductData($glue))
+        ->toBe('Klej Renia Ortec – kleje. Klej do materiałów ortopedycznych.');
+
+    // Ortezka: a category starting with "Kule," is still lowercased.
+    $cane = metaProduct('Laska aluminiowa z uchwytem typu T', '', 'Thuasne', 'Kule, laski, trójnogi i czwórnogi', []);
+
+    expect(ProductMetaDescription::fromProductData($cane))
+        ->toBe('Laska aluminiowa z uchwytem typu T marki Thuasne – kule, laski, trójnogi i czwórnogi.');
 });
 
 /**
