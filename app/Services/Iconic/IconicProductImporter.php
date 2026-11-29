@@ -726,7 +726,7 @@ final class IconicProductImporter
     /**
      * @param  array<string, mixed>  $scraped
      */
-    private function shortDescriptionHtml(array $scraped): ?string
+    public function shortDescriptionHtml(array $scraped): ?string
     {
         $summary = $this->plainTextSnippet($scraped['seo_description'] ?? null, 500)
             ?: $this->firstParagraphText($scraped['description_html'] ?? null, 500);
@@ -855,7 +855,7 @@ final class IconicProductImporter
             .'</tbody></table></section>';
     }
 
-    private function cleanImportedHtml(?string $html): ?string
+    public function cleanImportedHtml(?string $html): ?string
     {
         if ($html === null) {
             return null;
