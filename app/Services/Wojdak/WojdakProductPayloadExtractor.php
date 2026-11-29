@@ -26,7 +26,11 @@ final class WojdakProductPayloadExtractor
         $sizeTablePdfUrl = $this->extractSizeTablePdfUrl($crawler);
         $attributeDefinitions = $this->extractAttributeDefinitions($crawler);
         $woocommerceVariations = $this->extractWooCommerceVariations($crawler, $attributeDefinitions);
-        $descriptionHtml = $this->extractDescriptionHtml($crawler);
+        $descriptionHtml = $this->extractHtml($crawler, '.product-description')
+            ?? $this->extractHtml($crawler, '#tab-description')
+            ?? $this->extractHtml($crawler, '.woocommerce-Tabs-panel--description')
+            ?? $this->extractHtml($crawler, '.woocommerce-product-details__short-description')
+            ?? $this->extractHtml($crawler, '.single-product__about-text');
         $descriptionText = $this->normalizeWhitespace(strip_tags(html_entity_decode((string) $descriptionHtml, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         $name = $this->extractFirstText($crawler, 'h1.product_title')
             ?? $this->extractFirstText($crawler, '.single-product__about-title')
@@ -55,57 +59,6 @@ final class WojdakProductPayloadExtractor
             'woocommerce_product_id' => $this->extractWooCommerceProductId($crawler),
             'woocommerce_variations' => $woocommerceVariations,
         ];
-    }
-
-    /**
-     * First description block that holds real text. A block that only carries
-     * the tab labels ("Opis", "Tabela rozmiarów") is skipped, otherwise the
-     * product ends up with "OpisTabela rozmiarów…" as its description.
-     */
-    private function extractDescriptionHtml(Crawler $crawler): ?string
-    {
-        foreach ([
-            '.product__description__content',
-            '.product-description',
-            '#tab-description',
-            '.woocommerce-Tabs-panel--description',
-            '.woocommerce-product-details__short-description',
-            '.single-product__about-text',
-            '.product__purchase__excerpt',
-        ] as $selector) {
-            $html = $this->extractHtml($crawler, $selector);
-
-            if ($html === null) {
-                continue;
-            }
-
-            $html = $this->withoutTabChrome($html);
-
-            if (! $this->isOnlyTabLabels($html)) {
-                return $html;
-            }
-        }
-
-        return null;
-    }
-
-    private function withoutTabChrome(string $html): string
-    {
-        $html = preg_replace('#<ul\b[^>]*(?:class="[^"]*\b(?:tabs|wc-tabs|nav-tabs)\b[^"]*"|role="tablist")[^>]*>.*?</ul>#isu', '', $html) ?? $html;
-        $html = preg_replace('#^\s*<h[1-6]\b[^>]*>\s*(?:Opis(?:\s+produktu)?|Tabela\s+rozmiar\p{L}*|Specyfikacja)\s*</h[1-6]>\s*#iu', '', $html) ?? $html;
-
-        return trim($html);
-    }
-
-    private function isOnlyTabLabels(string $html): bool
-    {
-        $text = $this->normalizeWhitespace(strip_tags(html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-
-        if ($text === null) {
-            return true;
-        }
-
-        return preg_match('/^(?:\s*(?:Opis(?:\s+produktu)?|Tabela\s+rozmiar\p{L}*|Zobacz\s+tabel\p{L}*\s+rozmiarow\p{L}*(?:\s+Wojdak)?|Specyfikacja|Informacje\s+dodatkowe|Opinie(?:\s*\(\d+\))?)\s*)+$/iu', $text) === 1;
     }
 
     private function extractCanonical(Crawler $crawler): ?string
