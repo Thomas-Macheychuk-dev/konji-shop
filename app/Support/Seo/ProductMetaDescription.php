@@ -56,7 +56,7 @@ final class ProductMetaDescription
      * medical-device notice, variant options ("Rozmiar: 21/22") and
      * a shop's menu scraped instead of it ("O sklepie O firmie Zamówienia…").
      */
-    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|zgodnie z instrukcj|tabel\p{L}* rozmiar|^Kolekcja\b|^Sprawdź dostępne|^(Rozmiar|Kolor|Size)\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
+    private const PARAMETER_SENTENCE = '/\b(VAT|EAN|SKU|Symbol|Numer katalogowy|Kod produktu|Parametry produktu|Dane produktu|Jednostka miary|Termin realizacji|Dostępność|O sklepie|wyrób medyczny)\b|zgodnie z instrukcj|tabel\p{L}* rozmiar|^Kolekcja\b|^Sprawdź dostępne|^(Rozmiar|Kolor|Size|Wariant)\b|^(O firmie|Zamówienia|Warunki dostawy|Formy płatności|Gwarancja i reklamacje|Zwroty|Kontakt)\.?$/iu';
 
     /**
      * A sentence ends at . ! ? or … followed by a capital or a digit, but not after a Polish abbreviation:
@@ -501,7 +501,7 @@ final class ProductMetaDescription
     /** "Fartuchy medyczne" → "fartuchy medyczne", but "USG" and "Pro-Med" keep their capitals. */
     private static function lowerFirst(string $text): string
     {
-        $first = Str::before($text, ' ');
+        $first = rtrim(Str::before($text, ' '), ',;:');
 
         if (preg_match('/^\p{Lu}\p{Ll}*$/u', $first) !== 1) {
             return $text;
