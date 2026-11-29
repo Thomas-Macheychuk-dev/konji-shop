@@ -296,6 +296,38 @@ it('rebuilds weak meta descriptions from the product data in the command', funct
         ->and(Artisan::output())->toContain('WEAK_META=0');
 });
 
+it('keeps the fallback free of reworded names, promotions, supplier categories, notices and option labels', function (): void {
+    // Wojdak: the promo category gives its first part, the old meta only rewords the name, sizes sort naturally.
+    $apron = metaProduct('Wojdak T1068 Fartuch', '<h2>Opis</h2><h2>Tabela rozmiarów</h2><p><a href="#">Zobacz tabelę rozmiarową Wojdak</a></p>', 'Wojdak', 'Odzież — Okazje', ['54', '40', '56', '52'], 'Fartuch T1068 Wojdak. Elastyczny pas.');
+
+    expect(ProductMetaDescription::fromProductData($apron))
+        ->toBe('Wojdak T1068 Fartuch – odzież. Elastyczny pas. Rozmiary: 40, 52, 54, 56.');
+
+    // Reha Fund: the medical-device notice is no description; a supplier-named category is skipped.
+    $basket = metaProduct('Koszyk do chodzika czterokołowego RF-615', '<p>To jest wyrób medyczny. Używaj go zgodnie z instrukcją używania lub etykietą.</p>', 'Reha Fund', 'Rehafund', [], null, 'Akcesoria do podpórek i balkoników');
+
+    expect(ProductMetaDescription::fromProductData($basket))
+        ->toBe('Koszyk do chodzika czterokołowego RF-615 marki Reha Fund – akcesoria do podpórek i balkoników.');
+
+    // Iconic: a brand before the dash is dropped, option lines are not sentences, letter sizes keep their order.
+    $insole = metaProduct('Slimflex Simple 3/4 - mała gęstość A30 Shore', '<p>Rozmiar: Rozmiar S.</p><p>Rozmiar: Rozmiar M.</p>', null, 'SLIMFLEX - Bazy do produkcji wkładek', ['Rozmiar XL', 'Rozmiar S', 'Rozmiar M'], null);
+
+    expect(ProductMetaDescription::fromProductData($insole))
+        ->toBe('Slimflex Simple 3/4 - mała gęstość A30 Shore – bazy do produkcji wkładek. Rozmiary: S, M, XL.');
+
+    // Eldan: a lowercase name is capitalised and a bare model code is no sentence.
+    $sneakers = metaProduct('męskie wygodne skórzane sneakersy KD MED 226', '<p>KM MED 226</p><table><tr><td>40</td></tr></table>', 'Eldan', 'Obuwie medyczne męskie', ['45', '40', '43']);
+
+    expect(ProductMetaDescription::fromProductData($sneakers))
+        ->toBe('Męskie wygodne skórzane sneakersy KD MED 226 marki Eldan – obuwie medyczne męskie. Rozmiary: 40, 43, 45.');
+
+    // Sanipur: "rozm." does not end the sentence.
+    $blanket = metaProduct('BabyMatex Kocyk z microfibry BONO', '<p>Kocyk z mikrofibry Kaszmirowy Dotyk, rozm. 75*100</p>', 'BabyMatex', 'Kocyki', []);
+
+    expect(ProductMetaDescription::fromProductData($blanket))
+        ->toBe('BabyMatex Kocyk z microfibry BONO – kocyki. Kocyk z mikrofibry Kaszmirowy Dotyk, rozm. 75*100.');
+});
+
 /**
  * @param  list<string>  $sizes
  */
@@ -325,7 +357,7 @@ function metaProduct(string $name, string $description, ?string $brand, ?string 
 
     foreach ($sizes as $index => $label) {
         $variant = ProductVariant::query()->create(['product_id' => $product->id, 'sku' => 'META-'.$sequence.'-'.$index, 'is_default' => $index === 0, 'status' => ProductVariantStatus::ACTIVE]);
-        $variant->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $size->id, 'value' => $label, 'slug' => 'size-'.$sequence.'-'.$index, 'sort_order' => $index])->id);
+        $variant->attributeValues()->attach(AttributeValue::query()->create(['attribute_id' => $size->id, 'value' => $label, 'slug' => 'size-'.$sequence.'-'.$index, 'sort_order' => 0])->id);
     }
 
     return $product->load(['categories.parent.parent.parent', 'attributeValues.attribute', 'variants.attributeValues.attribute']);
