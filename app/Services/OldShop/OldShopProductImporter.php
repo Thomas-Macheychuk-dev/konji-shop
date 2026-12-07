@@ -57,7 +57,8 @@ final class OldShopProductImporter
      */
     public function plan(array $page): array
     {
-        $externalId = 'p'.(int) $page['id_product'];
+        // Products added by hand from a supplier list (never in the old shop) carry their own external id.
+        $externalId = filled($page['external_id'] ?? null) ? (string) $page['external_id'] : 'p'.(int) $page['id_product'];
         $vat = (int) ($page['vat_rate'] ?? 23) === 8 ? VatRate::VAT_8 : VatRate::VAT_23;
         $combinations = (array) ($page['combinations'] ?? []);
         $reference = $this->normaliseSku((string) ($page['reference'] ?? '')) ?: 'OLD-'.(int) $page['id_product'];
@@ -303,10 +304,12 @@ final class OldShopProductImporter
     private function syncImages(Product $product, array $page): void
     {
         $rows = [];
+        // Hand-added products take their photos from the manufacturer, whose hosts the data file names.
+        $hosts = array_values(array_filter(array_map('strval', (array) ($page['image_hosts'] ?? [])))) ?: [OldShopScraper::HOST, 'www.'.OldShopScraper::HOST];
 
         foreach (array_values(array_unique(array_map('strval', (array) ($page['images'] ?? [])))) as $url) {
             try {
-                $rows[] = $this->remoteImageImporter->import($url, 'products/ortezka-old/'.$product->external_id.'/gallery', 'public', [OldShopScraper::HOST, 'www.'.OldShopScraper::HOST]);
+                $rows[] = $this->remoteImageImporter->import($url, 'products/ortezka-old/'.$product->external_id.'/gallery', 'public', $hosts);
             } catch (Throwable $exception) {
                 $this->warnings[] = 'Image skipped for '.$product->external_id.': '.$url.' — '.$exception->getMessage();
             }

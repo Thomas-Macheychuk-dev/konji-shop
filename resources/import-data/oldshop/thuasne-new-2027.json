@@ -1,0 +1,112 @@
+{
+    "source": "thuasne-2027-list",
+    "note": "Thuasne products in the 2027 wholesale list (cennikthuasne_2027.pdf) that the shop did not have, added on 7 December 2026 at wholesale net x 1.08 x 1.20 in whole złoty. Photos from Thuasne (thuasne.com media centre, thuasneusa.com); descriptions written from the list and Thuasne's product pages. The thumb support glove from the 3 December newsletter is not in the list and has no price yet.",
+    "brand": "thuasne",
+    "products": [
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-U09903",
+            "name": "Select Walker Air Orteza typu but krótka Thuasne",
+            "reference": "U09903",
+            "brand": "Thuasne",
+            "category": "kostka-i-stopa",
+            "vat_rate": 8,
+            "description_html": "<p>Krótka orteza typu but (walker) z nadmuchiwaną wkładką. Unieruchamia staw skokowy i stopę po urazie lub zabiegu, a sztywne boczne szyny i wyprofilowana podeszwa pozwalają chodzić z obciążeniem kończyny.</p><p><strong>Wskazania:</strong></p><ul><li>skręcenia stawu skokowego I–III stopnia,</li><li>stabilne złamania stopy i stawu skokowego,</li><li>unieruchomienie pooperacyjne i pourazowe.</li></ul><p><strong>Cechy:</strong></p><ul><li>wkładka z komorami powietrznymi, zintegrowaną pompką i zaworem – dopasowuje ucisk i pomaga kontrolować obrzęk,</li><li>formowalne boczne szyny z tworzywa,</li><li>amortyzująca podeszwa o kołyskowym profilu ułatwiająca chód,</li><li>miękka, wyściełana wkładka do stopy,</li><li>pasuje na prawą i lewą nogę.</li></ul><p><strong>Wersja krótka</strong> – przy urazach w okolicy kostki i stopy. Dla urazów dolnej części podudzia wybierz wersję długą.</p><p><strong>Rozmiary (rozmiar obuwia):</strong> XS 32–35, S 35–38, M 39–43, L 44–47, XL 47–50.</p>",
+            "short_description_html": "<p>Krótki but ortopedyczny z nadmuchiwaną wkładką do unieruchomienia stawu skokowego i stopy. Rozmiary XS–XL, na prawą i lewą nogę.</p>",
+            "images": ["https://www.thuasneusa.com/wp-content/uploads/2024/04/SelectWalker_Web.webp"],
+            "image_hosts": ["thuasneusa.com"],
+            "combinations": [
+                {"id_product_attribute": "XS", "price_gross": 188, "options": {"ROZMIAR": "XS"}},
+                {"id_product_attribute": "S", "price_gross": 188, "options": {"ROZMIAR": "S"}},
+                {"id_product_attribute": "M", "price_gross": 188, "options": {"ROZMIAR": "M"}},
+                {"id_product_attribute": "L", "price_gross": 188, "options": {"ROZMIAR": "L"}},
+                {"id_product_attribute": "XL", "price_gross": 188, "options": {"ROZMIAR": "XL"}}
+            ]
+        },
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-U09803",
+            "name": "Select Walker Air Orteza typu but długa Thuasne",
+            "reference": "U09803",
+            "brand": "Thuasne",
+            "category": "kostka-i-stopa",
+            "vat_rate": 8,
+            "description_html": "<p>Długa orteza typu but (walker) z nadmuchiwaną wkładką. Unieruchamia staw skokowy, stopę i dolną część podudzia po urazie lub zabiegu, a sztywne boczne szyny i wyprofilowana podeszwa pozwalają chodzić z obciążeniem kończyny.</p><p><strong>Wskazania:</strong></p><ul><li>skręcenia stawu skokowego I–III stopnia,</li><li>stabilne złamania stopy, stawu skokowego i dolnej jednej trzeciej podudzia,</li><li>unieruchomienie pooperacyjne i pourazowe.</li></ul><p><strong>Cechy:</strong></p><ul><li>wkładka z komorami powietrznymi, zintegrowaną pompką i zaworem – dopasowuje ucisk i pomaga kontrolować obrzęk,</li><li>formowalne boczne szyny z tworzywa,</li><li>amortyzująca podeszwa o kołyskowym profilu ułatwiająca chód,</li><li>miękka, wyściełana wkładka do stopy,</li><li>pasuje na prawą i lewą nogę.</li></ul><p><strong>Wersja długa</strong> – dla wyższych pacjentów oraz przy urazach i złamaniach dolnej części podudzia.</p><p><strong>Rozmiary (rozmiar obuwia):</strong> XS 32–35, S 35–38, M 39–43, L 44–47, XL 47–50.</p>",
+            "short_description_html": "<p>Długi but ortopedyczny z nadmuchiwaną wkładką do unieruchomienia stawu skokowego, stopy i dolnej części podudzia. Rozmiary XS–XL, na prawą i lewą nogę.</p>",
+            "images": ["https://www.thuasneusa.com/wp-content/uploads/2024/04/SelectWalker_Web.webp"],
+            "image_hosts": ["thuasneusa.com"],
+            "combinations": [
+                {"id_product_attribute": "XS", "price_gross": 188, "options": {"ROZMIAR": "XS"}},
+                {"id_product_attribute": "S", "price_gross": 188, "options": {"ROZMIAR": "S"}},
+                {"id_product_attribute": "M", "price_gross": 188, "options": {"ROZMIAR": "M"}},
+                {"id_product_attribute": "L", "price_gross": 188, "options": {"ROZMIAR": "L"}},
+                {"id_product_attribute": "XL", "price_gross": 188, "options": {"ROZMIAR": "XL"}}
+            ]
+        },
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-2349-01",
+            "name": "Action Reliever Orteza odciążająca kolano Thuasne",
+            "reference": "2349 01",
+            "brand": "Thuasne",
+            "category": "kolano",
+            "vat_rate": 8,
+            "description_html": "<p>Miękka, dziana orteza odciążająca staw kolanowy przy chorobie zwyrodnieniowej. System czterech pasów działa na zasadzie korekcji trójpunktowej i odciąża chory przedział stawu. To najlżejsza i najbardziej dyskretna orteza na zwyrodnienie kolana w ofercie Thuasne – można ją nosić pod ubraniem.</p><p><strong>Wskazania:</strong></p><ul><li>objawowa, łagodna do umiarkowanej, jednoprzedziałowa choroba zwyrodnieniowa stawu udowo-piszczelowego,</li><li>odciążenie stawu po urazie, zabiegu lub w przebiegu zmian zwyrodnieniowych,</li><li>ból i obrzęk kolana.</li></ul><p><strong>Cechy:</strong></p><ul><li>regulowane pasy z zapięciami magnetycznymi – szybkie zakładanie i dopasowanie od przodu,</li><li>anatomicznie wyprofilowane pasy i owalna wkładka wokół rzepki,</li><li>dzianina bez ucisku w dole podkolanowym,</li><li>wyrób medyczny klasy I z oznakowaniem CE.</li></ul><p><strong>Rozmiary</strong> (obwód uda 14 cm nad kolanem / obwód kolana / obwód łydki 12 cm pod kolanem):</p><ul><li>1: 38–41 / 32–34 / 28–31 cm</li><li>2: 42–45 / 35–37 / 32–35 cm</li><li>3: 45–48 / 38–41 / 35–38 cm</li><li>4: 48–51 / 42–45 / 39–42 cm</li><li>5: 50–53 / 46–49 / 41–44 cm</li><li>6: 53–56 / 50–53 / 44–47 cm</li><li>7: 56–61 / 53–56 / 48–51 cm</li><li>8: 61–66 / 56–59 / 51–54 cm</li></ul>",
+            "short_description_html": "<p>Miękka orteza odciążająca kolano przy łagodnej i umiarkowanej chorobie zwyrodnieniowej. System 4 pasów z zapięciami magnetycznymi, rozmiary 1–8.</p>",
+            "images": [
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695esju8dnwdt4jprh/out.webp?t=fill&width=1600",
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695es9z4yncwqbbqqw/out.webp?t=fill&width=1600",
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695esccm8z181unn9e/out.webp?t=fill&width=1600"
+            ],
+            "image_hosts": ["dxm.mediacenter.thuasne.com"],
+            "combinations": [
+                {"id_product_attribute": "1", "price_gross": 529, "options": {"ROZMIAR": "1"}},
+                {"id_product_attribute": "2", "price_gross": 529, "options": {"ROZMIAR": "2"}},
+                {"id_product_attribute": "3", "price_gross": 529, "options": {"ROZMIAR": "3"}},
+                {"id_product_attribute": "4", "price_gross": 529, "options": {"ROZMIAR": "4"}},
+                {"id_product_attribute": "5", "price_gross": 529, "options": {"ROZMIAR": "5"}},
+                {"id_product_attribute": "6", "price_gross": 529, "options": {"ROZMIAR": "6"}},
+                {"id_product_attribute": "7", "price_gross": 529, "options": {"ROZMIAR": "7"}},
+                {"id_product_attribute": "8", "price_gross": 529, "options": {"ROZMIAR": "8"}}
+            ]
+        },
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-U30901",
+            "name": "UniReliever Orteza odciążająca kolano z jednostronną szyną Thuasne",
+            "reference": "U30901",
+            "brand": "Thuasne",
+            "category": "kolano",
+            "vat_rate": 8,
+            "description_html": "<p>Półsztywna orteza odciążająca staw kolanowy z jednostronną szyną przegubową, przy umiarkowanej i zaawansowanej chorobie zwyrodnieniowej. Pacjent sam ustawia siłę odciążenia pokrętłem, a dźwignia trójpunktowa odciąża chory przedział stawu.</p><p><strong>Wskazania:</strong></p><ul><li>objawowa, umiarkowana do zaawansowanej, jednoprzedziałowa choroba zwyrodnieniowa stawu udowo-piszczelowego,</li><li>odciążenie stawu po urazie, zabiegu lub w przebiegu zmian zwyrodnieniowych,</li><li>niestabilność i wiotkość stawu,</li><li>alternatywa dla osteotomii lub operacyjnej korekcji osi kończyny.</li></ul><p><strong>Cechy:</strong></p><ul><li>regulacja odciążenia pokrętłem,</li><li>elastyczne skorupy dopasowujące się do kształtu nogi,</li><li>silikonowe wykończenie pasów i wyściółek zapobiega zsuwaniu się,</li><li>brak pasa w dole podkolanowym – wygodna także przy obrzęku lub torbieli Bakera,</li><li>dla osób o średniej i wysokiej aktywności,</li><li>wyrób medyczny klasy I z oznakowaniem CE.</li></ul><p><strong>Rozmiar:</strong> uniwersalny, regulowany (33–76 cm).</p>",
+            "short_description_html": "<p>Półsztywna orteza odciążająca kolano z jednostronną szyną i regulacją odciążenia pokrętłem, przy umiarkowanej i zaawansowanej chorobie zwyrodnieniowej. Rozmiar uniwersalny.</p>",
+            "images": [
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695ezyduje8okejdmh/out.webp?t=fill&width=1600",
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695esykapthzyru3hr/out.webp?t=fill&width=1600",
+                "https://dxm.mediacenter.thuasne.com/api/wedia/dam/transform/drd3ezyz695eso9i6nr7mn3qry/out.webp?t=fill&width=1600"
+            ],
+            "image_hosts": ["dxm.mediacenter.thuasne.com"],
+            "combinations": [
+                {"id_product_attribute": "uniwersalny", "price_gross": 1129, "options": {}}
+            ]
+        },
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-2512-01",
+            "name": "Orteza kolana OA UltraLight Thuasne",
+            "reference": "2512 01",
+            "brand": "Thuasne",
+            "category": "kolano",
+            "vat_rate": 8,
+            "description_html": "<p>Nowość Thuasne na 2027 rok: lekka orteza stawu kolanowego dla osób z chorobą zwyrodnieniową kolana (OA). Wspiera kolano w ruchu przy łagodnych zmianach zwyrodnieniowych obejmujących jeden przedział stawu udowo-piszczelowego.</p><p><strong>Cechy:</strong></p><ul><li>kompresyjna dzianina,</li><li>elastyczne paski w kształcie litery X zapewniają delikatne, dynamiczne odciążenie,</li><li>prosta konstrukcja ułatwia codzienne zakładanie.</li></ul><p><strong>Rozmiary</strong> (obwód uda 14 cm nad kolanem): 1: 41–45 cm, 2: 45–50 cm, 3: 50–55 cm, 4: 55–61 cm.</p>",
+            "short_description_html": "<p>Lekka kompresyjna orteza kolana z elastycznymi paskami X przy łagodnej chorobie zwyrodnieniowej. Rozmiary 1–4.</p>",
+            "images": [],
+            "combinations": [
+                {"id_product_attribute": "1", "price_gross": 104, "options": {"ROZMIAR": "1"}},
+                {"id_product_attribute": "2", "price_gross": 104, "options": {"ROZMIAR": "2"}},
+                {"id_product_attribute": "3", "price_gross": 104, "options": {"ROZMIAR": "3"}},
+                {"id_product_attribute": "4", "price_gross": 104, "options": {"ROZMIAR": "4"}}
+            ]
+        }
+    ]
+}
