@@ -1,0 +1,633 @@
+{
+  "source": "Akces-Med price list from 1 January 2027",
+  "source_file": "CENNIK AKCES MED 0D 1 STYCZNIA 2027.pdf",
+  "effective_from": "2027-01-01",
+  "price_basis": "net",
+  "currency": "PLN",
+  "rule": "shop gross = round(net x (1 + VAT) x 1.20) whole zloty, never lower than the current price",
+  "products": [
+    {
+      "external_id": "79",
+      "model": "BodyMap A",
+      "page": 83,
+      "variants": {
+        "REH4MAT-79-1": 425,
+        "REH4MAT-79-2": 451,
+        "REH4MAT-79-3": 478,
+        "REH4MAT-79-4": 558,
+        "REH4MAT-79-5": 651,
+        "REH4MAT-79-6": 731,
+        "REH4MAT-79-7": 757
+      }
+    },
+    {
+      "external_id": "1725",
+      "model": "BodyMap A+",
+      "page": 84,
+      "variants": {
+        "REH4MAT-1725-1": 697,
+        "REH4MAT-1725-2": 817,
+        "REH4MAT-1725-3": 936,
+        "REH4MAT-1725-4": 1115,
+        "REH4MAT-1725-5": 1156
+      }
+    },
+    {
+      "external_id": "154",
+      "model": "BodyMap AB",
+      "page": 88,
+      "variants": {
+        "REH4MAT-154-1": 1120,
+        "REH4MAT-154-2": 1186,
+        "REH4MAT-154-3": 1292,
+        "REH4MAT-154-4": 1369,
+        "REH4MAT-154-5": 1449,
+        "REH4MAT-154-6": 1541
+      }
+    },
+    {
+      "external_id": "167",
+      "model": "BodyMap AC",
+      "page": 89,
+      "variants": {
+        "REH4MAT-167-1": 1231,
+        "REH4MAT-167-2": 1270,
+        "REH4MAT-167-3": 1364,
+        "REH4MAT-167-4": 1448,
+        "REH4MAT-167-5": 1554,
+        "REH4MAT-167-6": 1714
+      }
+    },
+    {
+      "external_id": "86",
+      "model": "BodyMap B",
+      "page": 86,
+      "variants": {
+        "REH4MAT-86-1": 425,
+        "REH4MAT-86-2": 584,
+        "REH4MAT-86-3": 811,
+        "REH4MAT-86-4": 876
+      }
+    },
+    {
+      "external_id": "1739",
+      "model": "BodyMap B+",
+      "page": 87,
+      "variants": {
+        "REH4MAT-1739-1": 657,
+        "REH4MAT-1739-2": 896,
+        "REH4MAT-1739-3": 1235,
+        "REH4MAT-1739-4": 1254,
+        "REH4MAT-1739-5": 1334
+      }
+    },
+    {
+      "external_id": "117",
+      "model": "BodyMap C",
+      "page": 90,
+      "variants": {
+        "REH4MAT-117-1": 598,
+        "REH4MAT-117-2": 678,
+        "REH4MAT-117-3": 757,
+        "REH4MAT-117-4": 837,
+        "REH4MAT-117-5": 917,
+        "REH4MAT-117-6": 996
+      }
+    },
+    {
+      "external_id": "175",
+      "model": "BodyMap D",
+      "page": 91,
+      "variants": {
+        "REH4MAT-175": 587
+      }
+    },
+    {
+      "external_id": "651",
+      "model": "BodyMap DX",
+      "page": 91,
+      "variants": {
+        "REH4MAT-651": 685
+      }
+    },
+    {
+      "external_id": "667",
+      "model": "BodyMap DY",
+      "page": 92,
+      "variants": {
+        "REH4MAT-667": 587
+      }
+    },
+    {
+      "external_id": "694",
+      "model": "BodyMap DZ",
+      "page": 92,
+      "variants": {
+        "REH4MAT-694": 685
+      }
+    },
+    {
+      "external_id": "216",
+      "model": "BodyMap E",
+      "page": 93,
+      "variants": {
+        "REH4MAT-216-1": 434,
+        "REH4MAT-216-2": 475
+      }
+    },
+    {
+      "external_id": "276",
+      "model": "BodyMap H",
+      "page": 94,
+      "variants": {
+        "REH4MAT-276-1": 587,
+        "REH4MAT-276-2": 721,
+        "REH4MAT-276-3": 859
+      }
+    },
+    {
+      "external_id": "1672",
+      "model": "BodyMap N",
+      "page": 96,
+      "variants": {
+        "REH4MAT-1672-1": 1023,
+        "REH4MAT-1672-2": 1600
+      }
+    },
+    {
+      "external_id": "1607",
+      "model": "BodyMap O",
+      "page": 96,
+      "variants": {
+        "REH4MAT-1607-1": 1354,
+        "REH4MAT-1607-2": 1554,
+        "REH4MAT-1607-3": 1395,
+        "REH4MAT-1607-4": 1952,
+        "REH4MAT-1607-5": 2324
+      }
+    },
+    {
+      "external_id": "dynamiczna-4-punktowa-kamizelka-typu-h-fp-02",
+      "model": "FP-02",
+      "page": 110,
+      "variants": {
+        "FP-02-L": 240,
+        "FP-02-M": 270,
+        "FP-02-S": 250,
+        "FP-02-XL": 250,
+        "FP-02-XS": 230,
+        "FP-02-XXS": 230
+      }
+    },
+    {
+      "external_id": "klasyczna-4-punktowa-kamizelka-typu-h-fp-03",
+      "model": "FP-03",
+      "page": 110,
+      "variants": {
+        "FP-03-L": 230,
+        "FP-03-M": 210,
+        "FP-03-S": 210,
+        "FP-03-XL": 230
+      }
+    },
+    {
+      "external_id": "2-punktowy-pas-tulowia-ze-wspomaganiem-zapiecia-fp-04",
+      "model": "FP-04",
+      "page": 111,
+      "variants": {
+        "FP-04": 150
+      }
+    },
+    {
+      "external_id": "dynamiczny-2-punktowy-pas-tulowia-fp-05",
+      "model": "FP-05",
+      "page": 111,
+      "variants": {
+        "FP-05-L": 160,
+        "FP-05-M": 160,
+        "FP-05-S": 160,
+        "FP-05-XL": 170,
+        "FP-05-XS": 150
+      }
+    },
+    {
+      "external_id": "dynamiczne-4-punktowe-pasy-tulowia-fp-06",
+      "model": "FP-06",
+      "page": 111,
+      "variants": {
+        "FP-06-L": 210,
+        "FP-06-M": 190,
+        "FP-06-S": 170
+      }
+    },
+    {
+      "external_id": "jednostronny-stabilizator-tulowia-fp-07",
+      "model": "FP-07",
+      "page": 112,
+      "variants": {
+        "FP-07-L": 280,
+        "FP-07-M": 260,
+        "FP-07-S": 270
+      }
+    },
+    {
+      "external_id": "dynamiczna-6-punktowa-kamizelka-tulowia-fp-08",
+      "model": "FP-08",
+      "page": 112,
+      "variants": {
+        "FP-08-L": 270,
+        "FP-08-M": 270,
+        "FP-08-S": 260,
+        "FP-08-XL": 290,
+        "FP-08-XS": 250
+      }
+    },
+    {
+      "external_id": "2-punktowy-dynamiczny-pas-biodrowy-fp-12",
+      "model": "FP-12",
+      "page": 117,
+      "variants": {
+        "FP-12-2XL": 210,
+        "FP-12-L": 190,
+        "FP-12-M": 180,
+        "FP-12-S": 170,
+        "FP-12-XL": 200,
+        "FP-12-XS": 170
+      }
+    },
+    {
+      "external_id": "4-punktowy-dynamiczny-pas-biodrowy-fp-13",
+      "model": "FP-13",
+      "page": 118,
+      "variants": {
+        "FP-13-L": 250,
+        "FP-13-M": 230,
+        "FP-13-S": 210,
+        "FP-13-XS": 200
+      }
+    },
+    {
+      "external_id": "2-punktowy-pas-biodrowy-fp-14",
+      "model": "FP-14",
+      "page": 118,
+      "variants": {
+        "FP-14-L": 130,
+        "FP-14-M": 110,
+        "FP-14-S": 100
+      }
+    },
+    {
+      "external_id": "2-punktowy-pas-biodrowy-ze-wspomaganiem-zapiecia-fp-15",
+      "model": "FP-15",
+      "page": 118,
+      "variants": {
+        "FP-15-L": 190,
+        "FP-15-M": 150,
+        "FP-15-S": 130
+      }
+    },
+    {
+      "external_id": "stabilizator-miednicy-fp-16-2",
+      "model": "FP-16",
+      "page": 118,
+      "variants": {
+        "FP-16-L": 750,
+        "FP-16-M": 690,
+        "FP-16-S": 650,
+        "FP-16-XL": 890
+      }
+    },
+    {
+      "external_id": "dynamiczny-otwarty-stabilizujacy-pas-brzuszny-fp-18",
+      "model": "FP-18",
+      "page": 114,
+      "variants": {
+        "FP-18-L": 250,
+        "FP-18-M": 230,
+        "FP-18-S": 230
+      }
+    },
+    {
+      "external_id": "anatomiczna-dynamiczna-uprzaz-miednicy-fp-19",
+      "model": "FP-19",
+      "page": 119,
+      "variants": {
+        "FP-19-L": 350,
+        "FP-19-M": 300
+      }
+    },
+    {
+      "external_id": "pasy-odwodzace-uda-fp-20",
+      "model": "FP-20",
+      "page": 120,
+      "variants": {
+        "FP-20-L": 190,
+        "FP-20-M": 170,
+        "FP-20-S": 150
+      }
+    },
+    {
+      "external_id": "dynamiczne-stabilizatory-kostek-fp-22",
+      "model": "FP-22",
+      "page": 120,
+      "variants": {
+        "FP-22-L": 230,
+        "FP-22-M": 210,
+        "FP-22-S": 210,
+        "FP-22-XL": 230,
+        "FP-22-XS": 190
+      }
+    },
+    {
+      "external_id": "anatomiczne-pasy-odwodzace-uda-fp-23",
+      "model": "FP-23",
+      "page": 121,
+      "variants": {
+        "FP-23-L": 230,
+        "FP-23-M": 180
+      }
+    },
+    {
+      "external_id": "pasy-odwodzace-uda-fp-24",
+      "model": "FP-24",
+      "page": 121,
+      "variants": {
+        "FP-24-L": 290,
+        "FP-24-M": 260,
+        "FP-24-S": 230
+      }
+    },
+    {
+      "external_id": "stabilizator-konczyn-fp-25-2",
+      "model": "FP-25",
+      "page": 121,
+      "variants": {
+        "FP-25-2-L": 110,
+        "FP-25-2-M": 80
+      }
+    },
+    {
+      "external_id": "stabilizator-konczyn-fp-25",
+      "model": "FP-25",
+      "page": 121,
+      "variants": {
+        "FP-25-L": 110,
+        "FP-25-M": 80
+      }
+    },
+    {
+      "external_id": "stabilizator-podudzi-fp-26",
+      "model": "FP-26",
+      "page": 121,
+      "variants": {
+        "FP-26-L": 170,
+        "FP-26-M": 150
+      }
+    },
+    {
+      "external_id": "uniwersalny-pas-stabilizujacy-fp-30",
+      "model": "FP-30",
+      "page": 122,
+      "variants": {
+        "FP-30-L": 190,
+        "FP-30-M": 150,
+        "FP-30-S": 110
+      }
+    },
+    {
+      "external_id": "kamizelka-z-pasem-obwodowym-fp-33",
+      "model": "FP-33",
+      "page": 115,
+      "variants": {
+        "FP-33-L": 370,
+        "FP-33-M": 320
+      }
+    },
+    {
+      "external_id": "fp-34-6-punktowa-dynamiczna-kamizelka-air",
+      "model": "FP-34",
+      "page": 116,
+      "variants": {
+        "FP-34-L": 430,
+        "FP-34-M": 410,
+        "FP-34-S": 390
+      }
+    },
+    {
+      "external_id": "fp-36-6-punktowa-dynamiczna-kamizelka-air-ze-stabilizatorem-miednicy",
+      "model": "FP-36",
+      "page": 116,
+      "variants": {
+        "FP-36-L": 600,
+        "FP-36-M": 550,
+        "FP-36-S": 500
+      }
+    },
+    {
+      "external_id": "fp-a-5",
+      "model": "FP-A-5",
+      "page": 124,
+      "variants": {
+        "FP-A-5-MAXI": 30,
+        "FP-A-5-MINI": 20
+      }
+    },
+    {
+      "external_id": "fp-a-6",
+      "model": "FP-A-6",
+      "page": 124,
+      "variants": {
+        "FP-A-6-MAXI": 40,
+        "FP-A-6-MINI": 30
+      }
+    },
+    {
+      "external_id": "termoaktywny-klin-elewacyjny-pod-konczyny-dolne-k-ss-06",
+      "model": "K-SS-06",
+      "page": 152,
+      "variants": {
+        "K-SS-06": 355
+      }
+    },
+    {
+      "external_id": "poduszka-elewacyjna-w-pokrowcu-zmywalnym-k-ss-09",
+      "model": "K-SS-09",
+      "page": 153,
+      "variants": {
+        "K-SS-09": 238
+      }
+    },
+    {
+      "external_id": "dlugi-separator-konczyn-dolnych-k-ss-31",
+      "model": "K-SS-31",
+      "page": 156,
+      "variants": {
+        "K-SS-31": 299
+      }
+    },
+    {
+      "external_id": "klin-pod-konczyny-p-ss-06",
+      "model": "P-SS-06",
+      "page": 143,
+      "variants": {
+        "P-SS-06": 160
+      }
+    },
+    {
+      "external_id": "jednostronny-stabilizator-tulowia-p-ss-08",
+      "model": "P-SS-08",
+      "page": 144,
+      "variants": {
+        "P-SS-08": 720
+      }
+    },
+    {
+      "external_id": "walek-stabilizujacy-p-ss-13",
+      "model": "P-SS-13",
+      "page": 145,
+      "variants": {
+        "P-SS-13": 628
+      }
+    },
+    {
+      "external_id": "walek-pod-glowe-typu-banan-p-ss-15",
+      "model": "P-SS-15",
+      "page": 146,
+      "variants": {
+        "P-SS-15": 128
+      }
+    },
+    {
+      "external_id": "stabilizator-szyjny-p-ss-19",
+      "model": "P-SS-19",
+      "page": 147,
+      "variants": {
+        "P-SS-19": 240
+      }
+    },
+    {
+      "external_id": "poduszka-silikonowa-p-ss-21",
+      "model": "P-SS-21",
+      "page": 147,
+      "variants": {
+        "P-SS-21": 78
+      }
+    },
+    {
+      "external_id": "oslona-termoaktywna-p-ss-22",
+      "model": "P-SS-22",
+      "page": 148,
+      "variants": {
+        "P-SS-22": 152
+      }
+    },
+    {
+      "external_id": "stabilizator-glowy-p-ss-25",
+      "model": "P-SS-25",
+      "page": 148,
+      "variants": {
+        "P-SS-25": 112
+      }
+    },
+    {
+      "external_id": "niemowlecy-klin-antyrefluksowy-p-ss-27",
+      "model": "P-SS-27",
+      "page": 149,
+      "variants": {
+        "P-SS-27": 288
+      }
+    },
+    {
+      "external_id": "uniwersalna-poduszka-pozycjonujaca-p-ss-29",
+      "model": "P-SS-29",
+      "page": 150,
+      "variants": {
+        "P-SS-29": 107
+      }
+    },
+    {
+      "external_id": "uniwersalna-poduszka-p-ss-31",
+      "model": "P-SS-31",
+      "page": 150,
+      "variants": {
+        "P-SS-31": 127
+      }
+    },
+    {
+      "external_id": "poduszka-pozycjonujaca-konczyny-dolne-p-ss-33",
+      "model": "P-SS-33",
+      "page": 156,
+      "variants": {
+        "P-SS-33": 253
+      }
+    },
+    {
+      "external_id": "siedzisko-sensoryczne-typu-fasolka-p-ss-38",
+      "model": "P-SS-38",
+      "page": 155,
+      "variants": {
+        "P-SS-38": 726
+      }
+    },
+    {
+      "external_id": "poduszka-stabilizujaca-glowe-p-ss-44",
+      "model": "P-SS-44",
+      "page": 157,
+      "variants": {
+        "P-SS-44": 1200
+      }
+    },
+    {
+      "external_id": "uniwersalny-separator-konczyn-p-ss-51",
+      "model": "P-SS-51",
+      "page": 155,
+      "variants": {
+        "P-SS-51": 191
+      }
+    },
+    {
+      "external_id": "przeciwodlezynowa-poduszka-pod-konczyny-dolne-p-ss-52",
+      "model": "P-SS-52",
+      "page": 155,
+      "variants": {
+        "P-SS-52": 157
+      }
+    },
+    {
+      "external_id": "poduszka-do-zmiany-pozycji-p-ss-54",
+      "model": "P-SS-54",
+      "page": 156,
+      "variants": {
+        "P-SS-54": 400
+      }
+    },
+    {
+      "external_id": "zaglowek-trapez-p-ss-55",
+      "model": "P-SS-55",
+      "page": 157,
+      "variants": {
+        "P-SS-55": 209
+      }
+    },
+    {
+      "external_id": "953",
+      "model": "PP",
+      "page": 100,
+      "variants": {
+        "REH4MAT-953": 798
+      }
+    },
+    {
+      "external_id": "5588",
+      "model": "Stolik na kolana",
+      "page": 77,
+      "variants": {
+        "REH4MAT-5588-1": 420,
+        "REH4MAT-5588-2": 420,
+        "REH4MAT-5588-3": 460,
+        "REH4MAT-5588-4": 460,
+        "REH4MAT-5588-5": 460
+      }
+    }
+  ]
+}
