@@ -71,11 +71,11 @@ it('keeps every table entry matched to a real list price and page', function ():
     $table = json_decode((string) file_get_contents(resource_path(ApplyAkcesMed2027PricesCommand::TABLE)), true, flags: JSON_THROW_ON_ERROR);
 
     expect($table['effective_from'])->toBe('2027-01-01')
-        ->and($table['products'])->toHaveCount(76)
+        ->and($table['products'])->toHaveCount(94)
         ->and(collect($table['products'])->pluck('external_id')->duplicates())->toBeEmpty();
 
     foreach ($table['products'] as $entry) {
-        expect($entry['page'])->toBeGreaterThanOrEqual(77)->toBeLessThanOrEqual(157)
+        expect($entry['page'])->toBeGreaterThanOrEqual(77)->toBeLessThanOrEqual(162)
             ->and($entry['variants'])->not->toBeEmpty();
 
         foreach ($entry['variants'] as $net) {
@@ -90,15 +90,21 @@ it('splits unpriced one-variant products into the list sizes, then prices and ac
     $mattressDefault = akcesMedVariant($mattress, 'REH4MAT-540', null, externalVariantId: 'reh4mat-540-default');
     $belt = akcesMedProduct('pas-mocujacy-hb-fp-45', 'FP-45 Pas mocujący HB');
     akcesMedVariant($belt, 'FP-45', null, externalVariantId: 'reh4mat-pas-mocujacy-hb-fp-45-default');
+    // TJK strap (1066): length/width sizes as the list writes them, two prices. BM_002 pump (1643): one variant.
+    $strap = akcesMedProduct('1066', 'TJK – Taśma jednostronna z klamrą');
+    akcesMedVariant($strap, 'REH4MAT-1066', null, externalVariantId: 'reh4mat-1066-default');
+    $pump = akcesMedProduct('1643', 'BM_002 Pompka duża ręczna');
+    $pumpVariant = akcesMedVariant($pump, 'REH4MAT-1643', null, externalVariantId: 'reh4mat-1643-default');
 
     $this->artisan('reh4mat:sync-size-variants', ['--sizes' => 'import-data/akces-med/size-variants-2027.json'])
-        ->expectsOutputToContain('TO_SPLIT=2 (VARIANTS_TO_CREATE=10)')
+        ->expectsOutputToContain('TO_SPLIT=3 (VARIANTS_TO_CREATE=14)')
         ->expectsOutputToContain('SPLIT product='.$mattress->id.' [active] BodyMap® K – Materac stabilizujący sizes=1,1+,2,2+,3,3+,4,4+')
+        ->expectsOutputToContain('SPLIT product='.$strap->id.' [active] TJK – Taśma jednostronna z klamrą sizes=63/2,5,63/3,63/4,63/5')
         ->expectsOutputToContain('NOT_IN_SHOP 334316')
         ->assertSuccessful();
 
     $this->artisan('reh4mat:sync-size-variants', ['--sizes' => 'import-data/akces-med/size-variants-2027.json', '--write' => true])
-        ->expectsOutputToContain('VARIANTS_CREATED=10')
+        ->expectsOutputToContain('VARIANTS_CREATED=14')
         ->assertSuccessful();
 
     $variants = $mattress->variants()->with('attributeValues')->where('status', '!=', ProductVariantStatus::ARCHIVED->value)->get();
@@ -108,14 +114,19 @@ it('splits unpriced one-variant products into the list sizes, then prices and ac
         ->and($variants->firstWhere('sku', 'REH4MAT-540-1PLUS')->external_variant_id)->toBe('reh4mat-540-opt-1-plus-any')
         ->and($mattressDefault->fresh()->status)->toBe(ProductVariantStatus::ARCHIVED);
 
-    // 1+ is 1684 zł net -> 1684 x 1.08 x 1.2 = 2182.46 -> 2182 zł; FP-45 MAXI is 750 net -> 972 zł.
-    $this->artisan('akcesmed:apply-2027-prices', ['--write' => true])->expectsOutputToContain('WRITTEN_PRICES=10')->assertSuccessful();
-    $this->artisan('reh4mat:activate-variants', ['--write' => true])->expectsOutputToContain('ACTIVATED=10')->assertSuccessful();
+    // 1+ is 1684 zł net -> 1684 x 1.08 x 1.2 = 2182.46 -> 2182 zł; FP-45 MAXI is 750 net -> 972 zł; TJK 63/2,5 is
+    // 28 net -> 36 zł and 63/5 is 35 net -> 45 zł; the pump is 182 net -> 236 zł.
+    $this->artisan('akcesmed:apply-2027-prices', ['--write' => true])->expectsOutputToContain('WRITTEN_PRICES=15')->assertSuccessful();
+    $this->artisan('reh4mat:activate-variants', ['--write' => true])->expectsOutputToContain('ACTIVATED=15')->assertSuccessful();
 
     expect(ProductVariant::query()->where('sku', 'REH4MAT-540-1PLUS')->sole())
         ->price_gross_amount->toBe(218200)
         ->status->toBe(ProductVariantStatus::ACTIVE)
-        ->and(ProductVariant::query()->where('sku', 'FP-45-MAXI')->sole()->price_gross_amount)->toBe(97200);
+        ->and(ProductVariant::query()->where('sku', 'FP-45-MAXI')->sole()->price_gross_amount)->toBe(97200)
+        ->and(ProductVariant::query()->where('sku', 'REH4MAT-1066-63-2,5')->sole()->price_gross_amount)->toBe(3600)
+        ->and(ProductVariant::query()->where('sku', 'REH4MAT-1066-63-5')->sole()->price_gross_amount)->toBe(4500)
+        ->and($pumpVariant->fresh()->price_gross_amount)->toBe(23600)
+        ->and($pumpVariant->fresh()->status)->toBe(ProductVariantStatus::ACTIVE);
 
     // Without --sizes the description parser still decides, and these products are not touched again.
     $this->artisan('reh4mat:sync-size-variants')->expectsOutputToContain('TO_SPLIT=0')->assertSuccessful();

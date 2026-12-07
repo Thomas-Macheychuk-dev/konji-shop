@@ -262,3 +262,58 @@ These were unpriced one-variant products; `reh4mat:sync-size-variants --sizes=im
 | FP-46 | FP-46-L | 1210 | 1568 |
 | P-SS-17 | P-SS-17-1 | 230 | 298 |
 | P-SS-17 | P-SS-17-2 | 274 | 355 |
+
+## BodyMap and StabiloBed accessories (December 2026)
+
+Pumps, the service valve and the M-SS mattress keep their one variant. The rest are split into the list sizes first. Covers (PV, PVN, PE, P3D, PN), the massage pad (PMN), the anti-slip pad and the Velcro option are priced per cushion model and size, so they stay unpriced; PA-VM-07 is not in the list.
+
+| Model | SKU | List net | New gross |
+|---|---|---|---|
+| BM_002 | REH4MAT-1643 | 182 | 236 |
+| BM_005 | REH4MAT-1967 | 420 | 544 |
+| ZW | REH4MAT-4091 | 70 | 91 |
+| M-SS | M-SS | 1950 | 2527 |
+| WG | REH4MAT-1224-1 | 62 | 80 |
+| WG | REH4MAT-1224-2 | 118 | 153 |
+| SB/WG | REH4MAT-GRANULAT-SB-WG-1 | 70 | 91 |
+| SB/WG | REH4MAT-GRANULAT-SB-WG-2 | 130 | 168 |
+| PM-SS-56 | PM-SS-56-1 | 462 | 599 |
+| PM-SS-56 | PM-SS-56-2 | 560 | 726 |
+| K4 | REH4MAT-1164-1 | 168 | 218 |
+| K4 | REH4MAT-1164-2 | 168 | 218 |
+| K4 | REH4MAT-1164-3 | 168 | 218 |
+| K6 | REH4MAT-1167-1 | 294 | 381 |
+| K6 | REH4MAT-1167-2 | 294 | 381 |
+| K6 | REH4MAT-1167-3 | 294 | 381 |
+| KH | REH4MAT-1177-1 | 178 | 231 |
+| KH | REH4MAT-1177-2 | 178 | 231 |
+| KH | REH4MAT-1177-3 | 178 | 231 |
+| P | REH4MAT-1016-2,5 | 12 | 16 |
+| P | REH4MAT-1016-3 | 12 | 16 |
+| P | REH4MAT-1016-4 | 12 | 16 |
+| P | REH4MAT-1016-5 | 12 | 16 |
+| TON | REH4MAT-983-110-4 | 22 | 29 |
+| TON | REH4MAT-983-120-4 | 22 | 29 |
+| TON | REH4MAT-983-135-4 | 22 | 29 |
+| TON | REH4MAT-983-170-5 | 27 | 35 |
+| TON | REH4MAT-983-190-5 | 27 | 35 |
+| TON | REH4MAT-983-200-5 | 27 | 35 |
+| TOK | REH4MAT-1058-185-4 | 77 | 100 |
+| TOK | REH4MAT-1058-185-5 | 77 | 100 |
+| TJK | REH4MAT-1066-63-2,5 | 28 | 36 |
+| TJK | REH4MAT-1066-63-3 | 28 | 36 |
+| TJK | REH4MAT-1066-63-4 | 35 | 45 |
+| TJK | REH4MAT-1066-63-5 | 35 | 45 |
+| TONK | REH4MAT-1074-174-2,5 | 43 | 56 |
+| TONK | REH4MAT-1074-174-3 | 50 | 65 |
+| TONK | REH4MAT-1074-174-4 | 56 | 73 |
+| TONK | REH4MAT-1074-174-5 | 63 | 82 |
+| ZPK | REH4MAT-1083-19-2,5 | 28 | 36 |
+| ZPK | REH4MAT-1083-19-3 | 28 | 36 |
+| ZPK | REH4MAT-1083-19-4 | 35 | 45 |
+| ZPK | REH4MAT-1083-19-5 | 35 | 45 |
+| PPN | REH4MAT-1092-185-8 | 56 | 73 |
+| PPN | REH4MAT-1092-185-17 | 74 | 96 |
+| PPN | REH4MAT-1092-185-25 | 97 | 126 |
+| TZ | REH4MAT-1113-30-2,5 | 43 | 56 |
+| TZ | REH4MAT-1113-30-5 | 56 | 73 |

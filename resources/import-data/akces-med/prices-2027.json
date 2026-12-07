@@ -745,6 +745,180 @@
         "P-SS-17-1": 230,
         "P-SS-17-2": 274
       }
+    },
+    {
+      "external_id": "1643",
+      "model": "BM_002",
+      "page": 98,
+      "variants": {
+        "REH4MAT-1643": 182
+      }
+    },
+    {
+      "external_id": "1967",
+      "model": "BM_005",
+      "page": 98,
+      "variants": {
+        "REH4MAT-1967": 420
+      }
+    },
+    {
+      "external_id": "4091",
+      "model": "ZW",
+      "page": 99,
+      "variants": {
+        "REH4MAT-4091": 70
+      }
+    },
+    {
+      "external_id": "materac-rurowy-m-ss",
+      "model": "M-SS",
+      "page": 157,
+      "variants": {
+        "M-SS": 1950
+      }
+    },
+    {
+      "external_id": "1224",
+      "model": "WG",
+      "page": 99,
+      "variants": {
+        "REH4MAT-1224-1": 62,
+        "REH4MAT-1224-2": 118
+      }
+    },
+    {
+      "external_id": "granulat-sb-wg",
+      "model": "SB/WG",
+      "page": 158,
+      "variants": {
+        "REH4MAT-GRANULAT-SB-WG-1": 70,
+        "REH4MAT-GRANULAT-SB-WG-2": 130
+      }
+    },
+    {
+      "external_id": "poduszka-pod-konczyny-dolne-z-klinem-pm-ss-56",
+      "model": "PM-SS-56",
+      "page": 158,
+      "variants": {
+        "PM-SS-56-1": 462,
+        "PM-SS-56-2": 560
+      }
+    },
+    {
+      "external_id": "1164",
+      "model": "K4",
+      "page": 103,
+      "variants": {
+        "REH4MAT-1164-1": 168,
+        "REH4MAT-1164-2": 168,
+        "REH4MAT-1164-3": 168
+      }
+    },
+    {
+      "external_id": "1167",
+      "model": "K6",
+      "page": 103,
+      "variants": {
+        "REH4MAT-1167-1": 294,
+        "REH4MAT-1167-2": 294,
+        "REH4MAT-1167-3": 294
+      }
+    },
+    {
+      "external_id": "1177",
+      "model": "KH",
+      "page": 104,
+      "variants": {
+        "REH4MAT-1177-1": 178,
+        "REH4MAT-1177-2": 178,
+        "REH4MAT-1177-3": 178
+      }
+    },
+    {
+      "external_id": "1016",
+      "model": "P",
+      "page": 101,
+      "variants": {
+        "REH4MAT-1016-2,5": 12,
+        "REH4MAT-1016-3": 12,
+        "REH4MAT-1016-4": 12,
+        "REH4MAT-1016-5": 12
+      }
+    },
+    {
+      "external_id": "983",
+      "model": "TON",
+      "page": 101,
+      "variants": {
+        "REH4MAT-983-110-4": 22,
+        "REH4MAT-983-120-4": 22,
+        "REH4MAT-983-135-4": 22,
+        "REH4MAT-983-170-5": 27,
+        "REH4MAT-983-190-5": 27,
+        "REH4MAT-983-200-5": 27
+      }
+    },
+    {
+      "external_id": "1058",
+      "model": "TOK",
+      "page": 101,
+      "variants": {
+        "REH4MAT-1058-185-4": 77,
+        "REH4MAT-1058-185-5": 77
+      }
+    },
+    {
+      "external_id": "1066",
+      "model": "TJK",
+      "page": 101,
+      "variants": {
+        "REH4MAT-1066-63-2,5": 28,
+        "REH4MAT-1066-63-3": 28,
+        "REH4MAT-1066-63-4": 35,
+        "REH4MAT-1066-63-5": 35
+      }
+    },
+    {
+      "external_id": "1074",
+      "model": "TONK",
+      "page": 102,
+      "variants": {
+        "REH4MAT-1074-174-2,5": 43,
+        "REH4MAT-1074-174-3": 50,
+        "REH4MAT-1074-174-4": 56,
+        "REH4MAT-1074-174-5": 63
+      }
+    },
+    {
+      "external_id": "1083",
+      "model": "ZPK",
+      "page": 102,
+      "variants": {
+        "REH4MAT-1083-19-2,5": 28,
+        "REH4MAT-1083-19-3": 28,
+        "REH4MAT-1083-19-4": 35,
+        "REH4MAT-1083-19-5": 35
+      }
+    },
+    {
+      "external_id": "1092",
+      "model": "PPN",
+      "page": 102,
+      "variants": {
+        "REH4MAT-1092-185-8": 56,
+        "REH4MAT-1092-185-17": 74,
+        "REH4MAT-1092-185-25": 97
+      }
+    },
+    {
+      "external_id": "1113",
+      "model": "TZ",
+      "page": 102,
+      "variants": {
+        "REH4MAT-1113-30-2,5": 43,
+        "REH4MAT-1113-30-5": 56
+      }
     }
   ]
 }
