@@ -142,6 +142,20 @@ final class Reh4MatSizeOptions
         return new self($status, $status === self::STATUS_SPLIT && count($sizes) > 1 ? $sizes : [], $sided, $flags, $unread);
     }
 
+    /**
+     * Sizes given from a supplier price list for a product whose description has no readable size table.
+     *
+     * @param  list<string>  $sizes
+     */
+    public static function fromSizes(array $sizes): self
+    {
+        $sizes = array_values(array_unique(array_map(self::normalizeLabel(...), $sizes)));
+
+        return count($sizes) > 1
+            ? new self(self::STATUS_SPLIT, $sizes, false, [], [])
+            : new self(self::STATUS_SINGLE, [], false, [], []);
+    }
+
     public function needsVariants(): bool
     {
         return $this->status === self::STATUS_SPLIT;
@@ -198,8 +212,8 @@ final class Reh4MatSizeOptions
             return self::SIZE_RANKS[$size];
         }
 
-        // Numeric sizes (shoes, "5") sort by value after the letter sizes.
-        return 200 + (int) round((float) str_replace(',', '.', $size) * 2);
+        // Numeric sizes (shoes, "5") sort by value after the letter sizes; "1+" (a thicker size 1) follows "1".
+        return 200 + (int) round((float) str_replace(',', '.', $size) * 2) + (str_ends_with($size, '+') ? 1 : 0);
     }
 
     private static function normalizeLabel(string $label): string

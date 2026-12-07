@@ -20,10 +20,15 @@ use Illuminate\Support\Str;
  * Reh4Mat products were imported with a single variant, so shoppers could not pick a size. Products whose
  * size table cannot be read with confidence are listed for review and left alone. Every write is backed up
  * so --rollback can remove the new variants and restore the old default ones.
+ *
+ * With --sizes, only the products in that JSON file ({"<external id>": ["S", "M", ...]}) are split, into the
+ * sizes it gives; this is for products whose description has no readable size table but whose supplier
+ * price list names the sizes (Akces-Med).
  */
 final class SyncReh4MatSizeVariantsCommand extends Command
 {
     protected $signature = 'reh4mat:sync-size-variants
+        {--sizes= : JSON file under resources/ (or a path) with the sizes per external id; only those products are split.}
         {--write : Create the size/side variants after writing a private backup. Otherwise preview only.}
         {--rollback= : Remove the variants created by a --write backup and restore the previous ones.}';
 
@@ -35,18 +40,42 @@ final class SyncReh4MatSizeVariantsCommand extends Command
             return $this->rollback((string) $this->option('rollback'));
         }
 
+        $givenSizes = null;
+
+        if (filled($this->option('sizes'))) {
+            $file = (string) $this->option('sizes');
+            $path = is_file($file) ? $file : resource_path($file);
+
+            if (! is_file($path)) {
+                $this->error('SIZES_FILE_NOT_FOUND='.$file);
+
+                return self::FAILURE;
+            }
+
+            $givenSizes = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        }
+
         $products = Product::query()
             ->where('external_source', 'reh4mat')
+            ->when($givenSizes !== null, fn ($query) => $query->whereIn('external_id', array_map('strval', array_keys($givenSizes))))
             ->with(['variants' => fn ($query) => $query->with('attributeValues')])
             ->orderBy('id')
             ->get();
+
+        if ($givenSizes !== null) {
+            foreach (array_diff(array_map('strval', array_keys($givenSizes)), $products->pluck('external_id')->all()) as $missing) {
+                $this->warn('NOT_IN_SHOP '.$missing);
+            }
+        }
 
         $toSplit = [];
         $counts = ['done' => 0, 'single' => 0, 'no_table' => 0, 'review' => 0, 'no_default' => 0];
         $lines = [];
 
         foreach ($products as $product) {
-            $options = Reh4MatSizeOptions::fromDescription($product->description);
+            $options = $givenSizes === null
+                ? Reh4MatSizeOptions::fromDescription($product->description)
+                : Reh4MatSizeOptions::fromSizes($givenSizes[$product->external_id]);
             $label = sprintf('product=%d [%s] %s', $product->id, $product->status?->value ?? '-', Str::limit((string) $product->name, 60));
 
             if ($options->status === Reh4MatSizeOptions::STATUS_REVIEW) {

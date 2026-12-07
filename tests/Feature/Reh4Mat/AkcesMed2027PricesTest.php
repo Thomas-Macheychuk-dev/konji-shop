@@ -71,7 +71,7 @@ it('keeps every table entry matched to a real list price and page', function ():
     $table = json_decode((string) file_get_contents(resource_path(ApplyAkcesMed2027PricesCommand::TABLE)), true, flags: JSON_THROW_ON_ERROR);
 
     expect($table['effective_from'])->toBe('2027-01-01')
-        ->and($table['products'])->toHaveCount(65)
+        ->and($table['products'])->toHaveCount(76)
         ->and(collect($table['products'])->pluck('external_id')->duplicates())->toBeEmpty();
 
     foreach ($table['products'] as $entry) {
@@ -84,16 +84,53 @@ it('keeps every table entry matched to a real list price and page', function ():
     }
 });
 
+it('splits unpriced one-variant products into the list sizes, then prices and activates them', function (): void {
+    // BodyMap K (540): eight sizes, "1+" being the thicker size 1. FP-45 (pas-mocujacy-hb-fp-45): MINI and MAXI.
+    $mattress = akcesMedProduct('540', 'BodyMap® K – Materac stabilizujący');
+    $mattressDefault = akcesMedVariant($mattress, 'REH4MAT-540', null, externalVariantId: 'reh4mat-540-default');
+    $belt = akcesMedProduct('pas-mocujacy-hb-fp-45', 'FP-45 Pas mocujący HB');
+    akcesMedVariant($belt, 'FP-45', null, externalVariantId: 'reh4mat-pas-mocujacy-hb-fp-45-default');
+
+    $this->artisan('reh4mat:sync-size-variants', ['--sizes' => 'import-data/akces-med/size-variants-2027.json'])
+        ->expectsOutputToContain('TO_SPLIT=2 (VARIANTS_TO_CREATE=10)')
+        ->expectsOutputToContain('SPLIT product='.$mattress->id.' [active] BodyMap® K – Materac stabilizujący sizes=1,1+,2,2+,3,3+,4,4+')
+        ->expectsOutputToContain('NOT_IN_SHOP 334316')
+        ->assertSuccessful();
+
+    $this->artisan('reh4mat:sync-size-variants', ['--sizes' => 'import-data/akces-med/size-variants-2027.json', '--write' => true])
+        ->expectsOutputToContain('VARIANTS_CREATED=10')
+        ->assertSuccessful();
+
+    $variants = $mattress->variants()->with('attributeValues')->where('status', '!=', ProductVariantStatus::ARCHIVED->value)->get();
+
+    expect($variants->pluck('sku')->sort()->values()->all())->toBe(['REH4MAT-540-1', 'REH4MAT-540-1PLUS', 'REH4MAT-540-2', 'REH4MAT-540-2PLUS', 'REH4MAT-540-3', 'REH4MAT-540-3PLUS', 'REH4MAT-540-4', 'REH4MAT-540-4PLUS'])
+        ->and($variants->firstWhere('sku', 'REH4MAT-540-1PLUS')->attributeValues->pluck('value')->all())->toBe(['1+'])
+        ->and($variants->firstWhere('sku', 'REH4MAT-540-1PLUS')->external_variant_id)->toBe('reh4mat-540-opt-1-plus-any')
+        ->and($mattressDefault->fresh()->status)->toBe(ProductVariantStatus::ARCHIVED);
+
+    // 1+ is 1684 zł net -> 1684 x 1.08 x 1.2 = 2182.46 -> 2182 zł; FP-45 MAXI is 750 net -> 972 zł.
+    $this->artisan('akcesmed:apply-2027-prices', ['--write' => true])->expectsOutputToContain('WRITTEN_PRICES=10')->assertSuccessful();
+    $this->artisan('reh4mat:activate-variants', ['--write' => true])->expectsOutputToContain('ACTIVATED=10')->assertSuccessful();
+
+    expect(ProductVariant::query()->where('sku', 'REH4MAT-540-1PLUS')->sole())
+        ->price_gross_amount->toBe(218200)
+        ->status->toBe(ProductVariantStatus::ACTIVE)
+        ->and(ProductVariant::query()->where('sku', 'FP-45-MAXI')->sole()->price_gross_amount)->toBe(97200);
+
+    // Without --sizes the description parser still decides, and these products are not touched again.
+    $this->artisan('reh4mat:sync-size-variants')->expectsOutputToContain('TO_SPLIT=0')->assertSuccessful();
+});
+
 function akcesMedProduct(string $externalId, string $name): Product
 {
     return Product::query()->create(['external_source' => 'reh4mat', 'external_id' => $externalId, 'name' => $name, 'slug' => 'akces-'.$externalId, 'status' => ProductStatus::ACTIVE]);
 }
 
-function akcesMedVariant(Product $product, string $sku, ?int $grossAmount, ProductVariantStatus $status = ProductVariantStatus::DRAFT): ProductVariant
+function akcesMedVariant(Product $product, string $sku, ?int $grossAmount, ProductVariantStatus $status = ProductVariantStatus::DRAFT, ?string $externalVariantId = null): ProductVariant
 {
     return ProductVariant::query()->create([
         'product_id' => $product->id,
-        'external_variant_id' => strtolower($sku),
+        'external_variant_id' => $externalVariantId ?? strtolower($sku),
         'sku' => $sku,
         'status' => $status,
         'price_net_amount' => $grossAmount === null ? null : VatRate::VAT_8->netFromGross($grossAmount),

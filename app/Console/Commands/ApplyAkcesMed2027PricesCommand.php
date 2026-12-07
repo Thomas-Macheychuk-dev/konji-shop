@@ -17,9 +17,11 @@ use Illuminate\Console\Command;
  *
  * These products came in through the Reh4Mat import; Reh4Mat's own price list does not cover them, so half had no
  * price and the rest were priced from other shops (reh4mat:apply-online-prices). The list nets are frozen in
- * resources/import-data/akces-med/prices-2027.json per variant SKU, matched size for size. Products the shop sells as
- * one variant where the list prices several sizes are left out of the file, as is BodyMap M (priced per order).
- * Archived variants are never touched. Run reh4mat:activate-variants afterwards to put newly priced drafts on sale.
+ * resources/import-data/akces-med/prices-2027.json per variant SKU, matched size for size. Unpriced products the shop
+ * sold as one variant are split first into the list's sizes (reh4mat:sync-size-variants with
+ * --sizes=import-data/akces-med/size-variants-2027.json); priced one-variant products and BodyMap M (priced per
+ * order) are left out. Archived variants are never touched. Run reh4mat:activate-variants afterwards to put newly
+ * priced drafts on sale.
  */
 final class ApplyAkcesMed2027PricesCommand extends Command
 {

@@ -137,15 +137,21 @@ final class Reh4MatSizeVariantSync
     private static function externalVariantId(Product $product, ?string $size, ?string $side): string
     {
         return 'reh4mat-'.$product->external_id.'-opt-'
-            .($size === null ? 'any' : Str::slug(str_replace('/', ' ', $size)))
+            .($size === null ? 'any' : self::sizeSlug($size))
             .'-'.($side ?? 'any');
+    }
+
+    /** "S/M" -> "s-m"; "1+" -> "1-plus", so it does not collide with size "1". */
+    private static function sizeSlug(string $size): string
+    {
+        return Str::slug(str_replace(['/', '+'], [' ', ' plus'], $size));
     }
 
     private function optionSku(string $baseSku, ?string $size, ?string $side): string
     {
         return implode('-', array_filter([
             $baseSku,
-            $size === null ? null : str_replace('/', '-', $size),
+            $size === null ? null : str_replace(['/', '+'], ['-', 'PLUS'], $size),
             $side === null ? null : strtoupper($side),
         ], static fn (?string $part): bool => $part !== null && $part !== ''));
     }
@@ -201,11 +207,11 @@ final class Reh4MatSizeVariantSync
 
     private function attributeValue(Attribute $attribute, string $value, int $sortOrder): AttributeValue
     {
-        $externalOptionId = $attribute->external_attribute_id.'-'.Str::slug(str_replace('/', ' ', $value));
+        $externalOptionId = $attribute->external_attribute_id.'-'.self::sizeSlug($value);
 
         $attributeValue = AttributeValue::query()->firstOrCreate(
             ['attribute_id' => $attribute->id, 'external_option_id' => $externalOptionId],
-            ['value' => $value, 'slug' => Str::slug(str_replace('/', ' ', $value)), 'sort_order' => $sortOrder],
+            ['value' => $value, 'slug' => self::sizeSlug($value), 'sort_order' => $sortOrder],
         );
 
         if ((int) $attributeValue->sort_order !== $sortOrder) {
