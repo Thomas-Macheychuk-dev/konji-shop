@@ -215,3 +215,50 @@ Products matched: 65, variants: 168. New prices: 108, raised: 10, current price 
 - P-SS-28 Dziecięcy separator kończyn dolnych (P-SS-28): one shop variant, list has sizes 1=269, 2=271, 3=285, 4=299
 - P-SS-30 Wałek podkolanowy z klinem międzyudowym (P-SS-30): one shop variant, list has sizes 1=252, 2=321
 - P-SS-32 Wałek podkolanowy z klinem międzyudowym i stabilizatorami bocznymi (P-SS-32): one shop variant, list has sizes 1=292, 2=369, 3=441, 4=462, 5=515, 6=578
+
+## Split into sizes (December 2026)
+
+These were unpriced one-variant products; `reh4mat:sync-size-variants --sizes=import-data/akces-med/size-variants-2027.json` splits them into the list sizes, then the price command prices them.
+
+| Model | SKU | List net | New gross |
+|---|---|---|---|
+| BodyMap K | REH4MAT-540-1 | 1286 | 1667 |
+| BodyMap K | REH4MAT-540-1PLUS | 1684 | 2182 |
+| BodyMap K | REH4MAT-540-2 | 2264 | 2934 |
+| BodyMap K | REH4MAT-540-2PLUS | 2956 | 3831 |
+| BodyMap K | REH4MAT-540-3 | 2544 | 3297 |
+| BodyMap K | REH4MAT-540-3PLUS | 3320 | 4303 |
+| BodyMap K | REH4MAT-540-4 | 2754 | 3569 |
+| BodyMap K | REH4MAT-540-4PLUS | 3592 | 4655 |
+| BodyMap A PRO | BODYMAP-A-PRO-1 | 1050 | 1361 |
+| BodyMap A PRO | BODYMAP-A-PRO-2 | 1350 | 1750 |
+| BodyMap A PRO | BODYMAP-A-PRO-3 | 1500 | 1944 |
+| BodyMap S | REH4MAT-7160-1 | 932 | 1208 |
+| BodyMap S | REH4MAT-7160-2 | 1131 | 1466 |
+| FP-09 | FP-09-XS | 200 | 259 |
+| FP-09 | FP-09-S | 250 | 324 |
+| FP-09 | FP-09-M | 270 | 350 |
+| FP-09 | FP-09-L | 300 | 389 |
+| FP-09 | FP-09-XL | 340 | 441 |
+| FP-17 | FP-17-S | 240 | 311 |
+| FP-17 | FP-17-M | 260 | 337 |
+| FP-17 | FP-17-L | 280 | 363 |
+| FP-31 | FP-31-S | 390 | 505 |
+| FP-31 | FP-31-M | 410 | 531 |
+| FP-31 | FP-31-L | 430 | 557 |
+| FP-32 | FP-32-XS | 200 | 259 |
+| FP-32 | FP-32-S | 230 | 298 |
+| FP-32 | FP-32-M | 250 | 324 |
+| FP-32 | FP-32-L | 270 | 350 |
+| FP-32 | FP-32-XL | 290 | 376 |
+| FP-38 | FP-38-S | 200 | 259 |
+| FP-38 | FP-38-M | 210 | 272 |
+| FP-38 | FP-38-L | 220 | 285 |
+| FP-38 | FP-38-XL | 230 | 298 |
+| FP-45 | FP-45-MINI | 520 | 674 |
+| FP-45 | FP-45-MAXI | 750 | 972 |
+| FP-46 | FP-46-S | 900 | 1166 |
+| FP-46 | FP-46-M | 1170 | 1516 |
+| FP-46 | FP-46-L | 1210 | 1568 |
+| P-SS-17 | P-SS-17-1 | 230 | 298 |
+| P-SS-17 | P-SS-17-2 | 274 | 355 |

@@ -628,6 +628,123 @@
         "REH4MAT-5588-4": 460,
         "REH4MAT-5588-5": 460
       }
+    },
+    {
+      "external_id": "540",
+      "model": "BodyMap K",
+      "page": 95,
+      "variants": {
+        "REH4MAT-540-1": 1286,
+        "REH4MAT-540-1PLUS": 1684,
+        "REH4MAT-540-2": 2264,
+        "REH4MAT-540-2PLUS": 2956,
+        "REH4MAT-540-3": 2544,
+        "REH4MAT-540-3PLUS": 3320,
+        "REH4MAT-540-4": 2754,
+        "REH4MAT-540-4PLUS": 3592
+      }
+    },
+    {
+      "external_id": "334316",
+      "model": "BodyMap A PRO",
+      "page": 85,
+      "variants": {
+        "BODYMAP-A-PRO-1": 1050,
+        "BODYMAP-A-PRO-2": 1350,
+        "BODYMAP-A-PRO-3": 1500
+      }
+    },
+    {
+      "external_id": "7160",
+      "model": "BodyMap S",
+      "page": 97,
+      "variants": {
+        "REH4MAT-7160-1": 932,
+        "REH4MAT-7160-2": 1131
+      }
+    },
+    {
+      "external_id": "4-punktowa-kamizelka-tulowia-z-pianka-odciazajaca-fp-09",
+      "model": "FP-09",
+      "page": 112,
+      "variants": {
+        "FP-09-XS": 200,
+        "FP-09-S": 250,
+        "FP-09-M": 270,
+        "FP-09-L": 300,
+        "FP-09-XL": 340
+      }
+    },
+    {
+      "external_id": "327832",
+      "model": "FP-17",
+      "page": 113,
+      "variants": {
+        "FP-17-S": 240,
+        "FP-17-M": 260,
+        "FP-17-L": 280
+      }
+    },
+    {
+      "external_id": "fp-31-pelna-kamizelka-polsztywna",
+      "model": "FP-31",
+      "page": 114,
+      "variants": {
+        "FP-31-S": 390,
+        "FP-31-M": 410,
+        "FP-31-L": 430
+      }
+    },
+    {
+      "external_id": "kamizelka-air-z-dzianiny-dystansowej-ze-zintegrowanymi-klamrami-fp-32",
+      "model": "FP-32",
+      "page": 115,
+      "variants": {
+        "FP-32-XS": 200,
+        "FP-32-S": 230,
+        "FP-32-M": 250,
+        "FP-32-L": 270,
+        "FP-32-XL": 290
+      }
+    },
+    {
+      "external_id": "331718",
+      "model": "FP-38",
+      "page": 116,
+      "variants": {
+        "FP-38-S": 200,
+        "FP-38-M": 210,
+        "FP-38-L": 220,
+        "FP-38-XL": 230
+      }
+    },
+    {
+      "external_id": "pas-mocujacy-hb-fp-45",
+      "model": "FP-45",
+      "page": 124,
+      "variants": {
+        "FP-45-MINI": 520,
+        "FP-45-MAXI": 750
+      }
+    },
+    {
+      "external_id": "zestaw-belticar-hb-fp-46",
+      "model": "FP-46",
+      "page": 124,
+      "variants": {
+        "FP-46-S": 900,
+        "FP-46-M": 1170,
+        "FP-46-L": 1210
+      }
+    },
+    {
+      "external_id": "polsztywne-walki-do-stabilizacji-tulowia-p-ss-17",
+      "model": "P-SS-17",
+      "page": 146,
+      "variants": {
+        "P-SS-17-1": 230,
+        "P-SS-17-2": 274
+      }
     }
   ]
 }
