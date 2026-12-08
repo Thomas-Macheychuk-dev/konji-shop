@@ -1,6 +1,6 @@
 {
     "source": "thuasne-2027-list",
-    "note": "Thuasne products in the 2027 wholesale list (cennikthuasne_2027.pdf) that the shop did not have, added on 7 December 2026 at wholesale net x 1.08 x 1.20 in whole złoty. Photos from Thuasne (thuasne.com media centre, thuasneusa.com); descriptions written from the list and Thuasne's product pages. The thumb support glove from the 3 December newsletter is not in the list and has no price yet. OA UltraLight (2512 01) has no photo online; its photos were cut from the Thuasne brochure opaskanakolano251201.pdf (December 2026 newsletter) and are kept in images/thuasne-2512-01.",
+    "note": "Thuasne products in the 2027 wholesale list (cennikthuasne_2027.pdf) that the shop did not have, added on 7 December 2026 at wholesale net x 1.08 x 1.20 in whole złoty. Photos from Thuasne (thuasne.com media centre, thuasneusa.com); descriptions written from the list and Thuasne's product pages. The thumb glove from the 3 December newsletter is the list's Rękawiczka OA UltraLight 2565 01 (55 zł net, added 8 December 2026); its photos were cut from the Thuasne brochure rekawiczka256501.pdf and are kept in images/thuasne-2565-01. OA UltraLight (2512 01) has no photo online; its photos were cut from the Thuasne brochure opaskanakolano251201.pdf (December 2026 newsletter) and are kept in images/thuasne-2512-01.",
     "brand": "thuasne",
     "products": [
         {
@@ -110,6 +110,26 @@
                 {"id_product_attribute": "2B", "price_gross": 104, "options": {"ROZMIAR": "2", "MODEL": "B"}},
                 {"id_product_attribute": "3B", "price_gross": 104, "options": {"ROZMIAR": "3", "MODEL": "B"}},
                 {"id_product_attribute": "4B", "price_gross": 104, "options": {"ROZMIAR": "4", "MODEL": "B"}}
+            ]
+        },
+        {
+            "source": "thuasne-2027-list",
+            "external_id": "thuasne-2565-01",
+            "name": "Rękawiczka OA UltraLight na kciuk Thuasne",
+            "reference": "2565 01",
+            "brand": "Thuasne",
+            "category": "nadgarstek-i-dlon",
+            "vat_rate": 8,
+            "description_html": "<p>Nowość Thuasne: rękawiczka 2 w 1 przy chorobie zwyrodnieniowej stawu kciuka (CMC I). Łączy kompresję z odciążeniem kciuka i łagodzi ból oraz sztywność stawu, nie ograniczając ruchu.</p><p><strong>Wskazanie:</strong> łagodna do umiarkowanej choroba zwyrodnieniowa stawu kciuka.</p><p><strong>Cechy:</strong></p><ul><li>system TensionStrap – elastyczne paski utrzymują kciuk w anatomicznej pozycji spoczynkowej i ułatwiają utrzymanie otwartej przestrzeni między kciukiem a palcem wskazującym,</li><li>kompresja dzięki cienkiej, elastycznej tkaninie,</li><li>szybkoschnący materiał i dyskretna forma do noszenia na co dzień,</li><li>zapięcie na rzep na nadgarstku.</li></ul><p><strong>Rozmiary</strong> (obwód dłoni): S: 17–19 cm, M: 19–21 cm, L: 21–23 cm. Osobne modele na prawą i lewą rękę.</p>",
+            "short_description_html": "<p>Rękawiczka 2 w 1 – kompresja i odciążenie kciuka przy chorobie zwyrodnieniowej stawu kciuka. Rozmiary S–L, na prawą lub lewą rękę.</p>",
+            "images": ["resources/import-data/oldshop/images/thuasne-2565-01/1-rekawiczka.jpg", "resources/import-data/oldshop/images/thuasne-2565-01/2-na-dloni.jpg", "resources/import-data/oldshop/images/thuasne-2565-01/3-opakowanie.jpg"],
+            "combinations": [
+                {"id_product_attribute": "S-P", "price_gross": 71, "options": {"ROZMIAR": "S", "STRONA": "Prawa"}},
+                {"id_product_attribute": "M-P", "price_gross": 71, "options": {"ROZMIAR": "M", "STRONA": "Prawa"}},
+                {"id_product_attribute": "L-P", "price_gross": 71, "options": {"ROZMIAR": "L", "STRONA": "Prawa"}},
+                {"id_product_attribute": "S-L", "price_gross": 71, "options": {"ROZMIAR": "S", "STRONA": "Lewa"}},
+                {"id_product_attribute": "M-L", "price_gross": 71, "options": {"ROZMIAR": "M", "STRONA": "Lewa"}},
+                {"id_product_attribute": "L-L", "price_gross": 71, "options": {"ROZMIAR": "L", "STRONA": "Lewa"}}
             ]
         }
     ]
