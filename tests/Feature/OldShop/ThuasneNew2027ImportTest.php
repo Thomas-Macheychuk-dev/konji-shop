@@ -21,7 +21,7 @@ it('imports the new 2027 Thuasne products as drafts in the shop categories at th
     $ankle = Category::query()->create(['name' => 'Kostka i stopa', 'slug' => 'kostka-i-stopa', 'status' => CategoryStatus::ACTIVE]);
 
     $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/thuasne-new-2027.json', '--dry-run' => true])
-        ->expectsOutputToContain('PRODUCTS=5 VARIANTS=23 UNPRICED=0')
+        ->expectsOutputToContain('PRODUCTS=5 VARIANTS=27 UNPRICED=0')
         ->expectsOutputToContain('CATEGORY kolano: 3')
         ->expectsOutputToContain('CATEGORY kostka-i-stopa: 2')
         ->assertSuccessful();
@@ -32,6 +32,14 @@ it('imports the new 2027 Thuasne products as drafts in the shop categories at th
 
     $walker = Product::query()->where('external_id', 'thuasne-U09903')->with(['variants', 'categories'])->sole();
     $uni = Product::query()->where('external_id', 'thuasne-U30901')->with(['variants', 'categories'])->sole();
+    // OA UltraLight comes in sizes 1-4 for each model: A (right knee outer / left knee inner) and B (the reverse).
+    $oa = Product::query()->where('external_id', 'thuasne-2512-01')->with('variants.attributeValues.attribute')->sole();
+    $oa3B = $oa->variants->firstWhere('external_variant_id', 'ortezka-old-thuasne-2512-01-3B');
+
+    expect($oa->variants)->toHaveCount(8)
+        ->and($oa->variants->pluck('price_gross_amount')->unique()->all())->toBe([10400])
+        ->and($oa3B->attributeValues->mapWithKeys(fn ($value) => [$value->attribute->name => $value->value])->all())->toBe(['Rozmiar' => '3', 'Model' => 'B'])
+        ->and($oa->description)->toContain('Model A</strong>: ból po zewnętrznej stronie prawego kolana');
 
     expect($walker->status)->toBe(ProductStatus::DRAFT)
         ->and($walker->categories->pluck('id')->all())->toBe([$ankle->id])
@@ -44,7 +52,7 @@ it('imports the new 2027 Thuasne products as drafts in the shop categories at th
 
     // The import prices match the 2027 rule, so the price command has nothing to change for them.
     $this->artisan('thuasne:apply-2027-prices')
-        ->expectsOutputToContain('IN_SHOP=5 PRICE_CHANGES=0 UP=0 KEPT_HIGHER=0 VAT_CHANGES=0 ALREADY_CURRENT=23')
+        ->expectsOutputToContain('IN_SHOP=5 PRICE_CHANGES=0 UP=0 KEPT_HIGHER=0 VAT_CHANGES=0 ALREADY_CURRENT=27')
         ->assertSuccessful();
 });
 
@@ -75,7 +83,7 @@ it('adds photos to chosen products only, from the repo or the maker, keeping the
     // OA UltraLight has no photo online: its three photos come from the repo, packshot first.
     $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/thuasne-new-2027.json', '--only' => ['thuasne-2512-01']])
         ->doesntExpectOutputToContain('Image skipped')
-        ->expectsOutputToContain('PRODUCTS=1 VARIANTS=4')
+        ->expectsOutputToContain('PRODUCTS=1 VARIANTS=8')
         ->expectsOutputToContain('IMPORTED=1 FAILED=0')
         ->assertSuccessful();
 

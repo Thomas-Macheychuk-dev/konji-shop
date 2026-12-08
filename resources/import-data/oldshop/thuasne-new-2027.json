@@ -98,14 +98,18 @@
             "brand": "Thuasne",
             "category": "kolano",
             "vat_rate": 8,
-            "description_html": "<p>Nowość Thuasne na 2027 rok: lekka orteza stawu kolanowego dla osób z chorobą zwyrodnieniową kolana (OA). Wspiera kolano w ruchu przy łagodnych zmianach zwyrodnieniowych obejmujących jeden przedział stawu udowo-piszczelowego.</p><p><strong>Cechy:</strong></p><ul><li>kompresyjna dzianina,</li><li>elastyczne paski w kształcie litery X zapewniają delikatne, dynamiczne odciążenie,</li><li>prosta konstrukcja ułatwia codzienne zakładanie.</li></ul><p><strong>Rozmiary</strong> (obwód uda 14 cm nad kolanem): 1: 41–45 cm, 2: 45–50 cm, 3: 50–55 cm, 4: 55–61 cm.</p>",
-            "short_description_html": "<p>Lekka kompresyjna orteza kolana z elastycznymi paskami X przy łagodnej chorobie zwyrodnieniowej. Rozmiary 1–4.</p>",
+            "description_html": "<p>Nowość Thuasne na 2027 rok: lekka orteza stawu kolanowego dla osób z chorobą zwyrodnieniową kolana (OA). Wspiera kolano w ruchu przy łagodnych zmianach zwyrodnieniowych obejmujących jeden przedział stawu udowo-piszczelowego.</p><p><strong>Cechy:</strong></p><ul><li>kompresyjna dzianina,</li><li>elastyczne paski w kształcie litery X zapewniają delikatne, dynamiczne odciążenie,</li><li>prosta konstrukcja ułatwia codzienne zakładanie.</li></ul><p><strong>Rozmiary</strong> (obwód uda 14 cm nad kolanem): 1: 41–45 cm, 2: 45–50 cm, 3: 50–55 cm, 4: 55–61 cm.</p><p><strong>Model A lub B</strong> – paski działają na jedną stronę kolana, więc wybierz model według miejsca bólu:</p><ul><li><strong>Model A</strong>: ból po zewnętrznej stronie prawego kolana lub po wewnętrznej stronie lewego kolana,</li><li><strong>Model B</strong>: ból po wewnętrznej stronie prawego kolana lub po zewnętrznej stronie lewego kolana.</li></ul>",
+            "short_description_html": "<p>Lekka kompresyjna orteza kolana z elastycznymi paskami X przy łagodnej chorobie zwyrodnieniowej. Rozmiary 1–4, model A (prawe kolano z zewnątrz, lewe od wewnątrz) lub B (prawe kolano od wewnątrz, lewe z zewnątrz).</p>",
             "images": ["resources/import-data/oldshop/images/thuasne-2512-01/1-orteza.jpg", "resources/import-data/oldshop/images/thuasne-2512-01/2-na-nodze.jpg", "resources/import-data/oldshop/images/thuasne-2512-01/3-opakowanie.jpg"],
             "combinations": [
-                {"id_product_attribute": "1", "price_gross": 104, "options": {"ROZMIAR": "1"}},
-                {"id_product_attribute": "2", "price_gross": 104, "options": {"ROZMIAR": "2"}},
-                {"id_product_attribute": "3", "price_gross": 104, "options": {"ROZMIAR": "3"}},
-                {"id_product_attribute": "4", "price_gross": 104, "options": {"ROZMIAR": "4"}}
+                {"id_product_attribute": "1A", "price_gross": 104, "options": {"ROZMIAR": "1", "MODEL": "A"}},
+                {"id_product_attribute": "2A", "price_gross": 104, "options": {"ROZMIAR": "2", "MODEL": "A"}},
+                {"id_product_attribute": "3A", "price_gross": 104, "options": {"ROZMIAR": "3", "MODEL": "A"}},
+                {"id_product_attribute": "4A", "price_gross": 104, "options": {"ROZMIAR": "4", "MODEL": "A"}},
+                {"id_product_attribute": "1B", "price_gross": 104, "options": {"ROZMIAR": "1", "MODEL": "B"}},
+                {"id_product_attribute": "2B", "price_gross": 104, "options": {"ROZMIAR": "2", "MODEL": "B"}},
+                {"id_product_attribute": "3B", "price_gross": 104, "options": {"ROZMIAR": "3", "MODEL": "B"}},
+                {"id_product_attribute": "4B", "price_gross": 104, "options": {"ROZMIAR": "4", "MODEL": "B"}}
             ]
         }
     ]
