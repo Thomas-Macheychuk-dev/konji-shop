@@ -21,6 +21,7 @@ use App\Services\Images\RemoteImageImporter;
 use App\Services\Products\ProductBrandAttribute;
 use App\Support\Seo\ProductMetaDescription;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Throwable;
@@ -38,6 +39,9 @@ final class OldShopProductImporter
     public const SOURCE = 'ortezka-old';
 
     private const MAX_DATABASE_STRING_LENGTH = 190;
+
+    /** Photos committed with the data files; an image entry starting with this path is read from disk. */
+    public const LOCAL_IMAGE_DIRECTORY = 'resources/import-data/oldshop/images/';
 
     /**
      * @var list<string>
@@ -309,7 +313,9 @@ final class OldShopProductImporter
 
         foreach (array_values(array_unique(array_map('strval', (array) ($page['images'] ?? [])))) as $url) {
             try {
-                $rows[] = $this->remoteImageImporter->import($url, 'products/ortezka-old/'.$product->external_id.'/gallery', 'public', $hosts);
+                $rows[] = str_starts_with($url, self::LOCAL_IMAGE_DIRECTORY)
+                    ? $this->storeLocalImage($url, 'products/ortezka-old/'.$product->external_id.'/gallery')
+                    : $this->remoteImageImporter->import($url, 'products/ortezka-old/'.$product->external_id.'/gallery', 'public', $hosts);
             } catch (Throwable $exception) {
                 $this->warnings[] = 'Image skipped for '.$product->external_id.': '.$url.' — '.$exception->getMessage();
             }
@@ -338,6 +344,46 @@ final class OldShopProductImporter
                 ],
             );
         }
+    }
+
+    /**
+     * A photo committed with the data file, for products whose maker publishes no photo online (only a brochure).
+     *
+     * @return array{disk: string, path: string, source_url: string, mime_type: string, file_size: int, sha256: string}
+     */
+    private function storeLocalImage(string $relativePath, string $directory): array
+    {
+        $absolutePath = realpath(base_path($relativePath));
+        $root = realpath(base_path(self::LOCAL_IMAGE_DIRECTORY));
+
+        if ($absolutePath === false || $root === false || ! str_starts_with($absolutePath, $root.DIRECTORY_SEPARATOR)) {
+            throw new InvalidArgumentException('Local image not found');
+        }
+
+        $contents = (string) file_get_contents($absolutePath);
+        $size = @getimagesizefromstring($contents);
+        $mimeType = is_array($size) ? $size['mime'] : null;
+        $extension = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mimeType] ?? null;
+
+        if ($extension === null || strlen($contents) > 10 * 1024 * 1024) {
+            throw new InvalidArgumentException('Local image is not a JPEG, PNG or WebP under 10 MB');
+        }
+
+        $sha256 = hash('sha256', $contents);
+        $path = $directory.'/'.$sha256.'.'.$extension;
+
+        if (! Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->put($path, $contents);
+        }
+
+        return [
+            'disk' => 'public',
+            'path' => $path,
+            'source_url' => $relativePath,
+            'mime_type' => $mimeType,
+            'file_size' => strlen($contents),
+            'sha256' => $sha256,
+        ];
     }
 
     /** "ROZMIAR" → "Rozmiar", "KOLOR" → "Kolor": the names the new shop's option groups use. */

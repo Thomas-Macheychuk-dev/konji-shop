@@ -280,7 +280,9 @@
             "vat_rate": 8,
             "description_html": "<p>Stabilizator stawu kolanowego bez otworu na rzepkę marki Neox (model K-01).</p><ul><li>Termoaktywny neopren 3mm</li><li>Zmniejsza obciążenie stawu kolanowego, bóle związane z obrzękami i zdrętwieniami</li><li>Nie krępuje ruchów przy zachowaniu pełnej amplitudy ruchu kolana</li><li>Uwaga K-01 nie posiada otworu stabilizującego rzepkę!</li></ul><p><strong>Rozmiary</strong> (obwód wokół rzepki):</p><ul><li>S: 33,5-36,0 cm</li><li>M: 36,0-38,5 cm</li><li>L: 38,5-43,5 cm</li><li>XL: 43,5-51,0 cm</li><li>XXL: 51,0-55,0 cm</li><li>XXXL: 55,0-59,0 cm</li></ul><p>Kody NFZ: H.03.03.00, H.03.03.01.</p>",
             "short_description_html": "<p>Stabilizator stawu kolanowego bez otworu na rzepkę Neox K-01 – rozmiary S, M, L, XL, XXL, XXXL.</p>",
-            "images": [],
+            "images": [
+                "https://neoxmed.com/wp2015/wp-content/uploads/2015/12/K-01.jpg"
+            ],
             "image_hosts": [
                 "neoxmed.com"
             ],

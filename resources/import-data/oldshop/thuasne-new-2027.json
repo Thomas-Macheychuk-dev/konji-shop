@@ -1,6 +1,6 @@
 {
     "source": "thuasne-2027-list",
-    "note": "Thuasne products in the 2027 wholesale list (cennikthuasne_2027.pdf) that the shop did not have, added on 7 December 2026 at wholesale net x 1.08 x 1.20 in whole złoty. Photos from Thuasne (thuasne.com media centre, thuasneusa.com); descriptions written from the list and Thuasne's product pages. The thumb support glove from the 3 December newsletter is not in the list and has no price yet.",
+    "note": "Thuasne products in the 2027 wholesale list (cennikthuasne_2027.pdf) that the shop did not have, added on 7 December 2026 at wholesale net x 1.08 x 1.20 in whole złoty. Photos from Thuasne (thuasne.com media centre, thuasneusa.com); descriptions written from the list and Thuasne's product pages. The thumb support glove from the 3 December newsletter is not in the list and has no price yet. OA UltraLight (2512 01) has no photo online; its photos were cut from the Thuasne brochure opaskanakolano251201.pdf (December 2026 newsletter) and are kept in images/thuasne-2512-01.",
     "brand": "thuasne",
     "products": [
         {
@@ -100,7 +100,7 @@
             "vat_rate": 8,
             "description_html": "<p>Nowość Thuasne na 2027 rok: lekka orteza stawu kolanowego dla osób z chorobą zwyrodnieniową kolana (OA). Wspiera kolano w ruchu przy łagodnych zmianach zwyrodnieniowych obejmujących jeden przedział stawu udowo-piszczelowego.</p><p><strong>Cechy:</strong></p><ul><li>kompresyjna dzianina,</li><li>elastyczne paski w kształcie litery X zapewniają delikatne, dynamiczne odciążenie,</li><li>prosta konstrukcja ułatwia codzienne zakładanie.</li></ul><p><strong>Rozmiary</strong> (obwód uda 14 cm nad kolanem): 1: 41–45 cm, 2: 45–50 cm, 3: 50–55 cm, 4: 55–61 cm.</p>",
             "short_description_html": "<p>Lekka kompresyjna orteza kolana z elastycznymi paskami X przy łagodnej chorobie zwyrodnieniowej. Rozmiary 1–4.</p>",
-            "images": [],
+            "images": ["resources/import-data/oldshop/images/thuasne-2512-01/1-orteza.jpg", "resources/import-data/oldshop/images/thuasne-2512-01/2-na-nodze.jpg", "resources/import-data/oldshop/images/thuasne-2512-01/3-opakowanie.jpg"],
             "combinations": [
                 {"id_product_attribute": "1", "price_gross": 104, "options": {"ROZMIAR": "1"}},
                 {"id_product_attribute": "2", "price_gross": 104, "options": {"ROZMIAR": "2"}},

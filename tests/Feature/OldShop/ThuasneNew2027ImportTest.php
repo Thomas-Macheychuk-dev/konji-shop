@@ -11,7 +11,10 @@ use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
-beforeEach(fn () => Storage::fake('local'));
+beforeEach(function (): void {
+    Storage::fake('local');
+    Storage::fake('public');
+});
 
 it('imports the new 2027 Thuasne products as drafts in the shop categories at the list price + 20%', function (): void {
     $knee = Category::query()->create(['name' => 'Kolano', 'slug' => 'kolano', 'status' => CategoryStatus::ACTIVE]);
@@ -58,4 +61,35 @@ it('downloads the photos of hand-added products from the hosts the data file nam
         ->doesntExpectOutputToContain('Disallowed image host')
         ->expectsOutputToContain('IMPORTED=5 FAILED=0')
         ->assertSuccessful();
+});
+
+it('adds photos to chosen products only, from the repo or the maker, keeping them on sale', function (): void {
+    Category::query()->create(['name' => 'Kolano', 'slug' => 'kolano', 'status' => CategoryStatus::ACTIVE]);
+    Category::query()->create(['name' => 'Kostka i stopa', 'slug' => 'kostka-i-stopa', 'status' => CategoryStatus::ACTIVE]);
+    Http::preventStrayRequests();
+    Http::fake(['*' => Http::response('', 404)]);
+
+    $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/thuasne-new-2027.json', '--no-images' => true])->assertSuccessful();
+    Product::query()->update(['status' => ProductStatus::ACTIVE]);
+
+    // OA UltraLight has no photo online: its three photos come from the repo, packshot first.
+    $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/thuasne-new-2027.json', '--only' => ['thuasne-2512-01']])
+        ->doesntExpectOutputToContain('Image skipped')
+        ->expectsOutputToContain('PRODUCTS=1 VARIANTS=4')
+        ->expectsOutputToContain('IMPORTED=1 FAILED=0')
+        ->assertSuccessful();
+
+    $brace = Product::query()->where('external_id', 'thuasne-2512-01')->with('images')->sole();
+    $main = $brace->images->firstWhere('is_main', true);
+
+    expect($brace->status)->toBe(ProductStatus::ACTIVE)
+        ->and($brace->images)->toHaveCount(3)
+        ->and($main->source_url)->toBe('resources/import-data/oldshop/images/thuasne-2512-01/1-orteza.jpg')
+        ->and($main->mime_type)->toBe('image/jpeg')
+        ->and(Storage::disk('public')->exists($main->path))->toBeTrue()
+        ->and(Product::query()->where('external_id', 'thuasne-U30901')->sole()->images()->count())->toBe(0);
+
+    $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/thuasne-new-2027.json', '--only' => ['thuasne-nope']])
+        ->expectsOutputToContain('NOT_IN_FILE=thuasne-nope')
+        ->assertFailed();
 });

@@ -76,3 +76,10 @@ it('downloads Neox photos from neoxmed.com', function (): void {
         ->expectsOutputToContain('IMPORTED=76 FAILED=0')
         ->assertSuccessful();
 });
+
+it('takes the K-01 photo from neoxmed.com', function (): void {
+    $k01 = collect(json_decode((string) file_get_contents(base_path(NEOX_FILE)), true)['products'])->firstWhere('external_id', 'neox-K-01');
+
+    expect($k01['images'])->toBe(['https://neoxmed.com/wp2015/wp-content/uploads/2015/12/K-01.jpg'])
+        ->and($k01['image_hosts'])->toBe(['neoxmed.com']);
+});

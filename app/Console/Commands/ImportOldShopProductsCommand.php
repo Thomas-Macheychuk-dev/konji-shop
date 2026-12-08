@@ -17,7 +17,8 @@ final class ImportOldShopProductsCommand extends Command
     protected $signature = 'oldshop:import
         {--from= : Data saved by oldshop:crawl: a path in the project (resources/import-data/oldshop/thuasne.json) or under storage/app/private.}
         {--dry-run : Plan only. No database writes, no image downloads.}
-        {--no-images : Do not download images.}';
+        {--no-images : Do not download images.}
+        {--only=* : Import only the products with these external ids (e.g. neox-K-01); the rest of the file is left alone.}';
 
     protected $description = 'Import products read from the old ortezka.pl shop as drafts, at the old shop prices.';
 
@@ -38,6 +39,18 @@ final class ImportOldShopProductsCommand extends Command
 
         $data = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
         $pages = (array) ($data['products'] ?? []);
+        $only = array_values(array_filter(array_map('strval', (array) $this->option('only'))));
+
+        if ($only !== []) {
+            $pages = array_values(array_filter($pages, fn ($page): bool => in_array((string) ($page['external_id'] ?? ''), $only, true)));
+            $missing = array_diff($only, array_map(fn ($page): string => (string) $page['external_id'], $pages));
+
+            if ($missing !== []) {
+                $this->error('NOT_IN_FILE='.implode(',', $missing));
+
+                return self::FAILURE;
+            }
+        }
         $dryRun = (bool) $this->option('dry-run');
         $variants = 0;
         $unpriced = [];
