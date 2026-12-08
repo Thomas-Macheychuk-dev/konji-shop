@@ -265,7 +265,7 @@ These were unpriced one-variant products; `reh4mat:sync-size-variants --sizes=im
 
 ## BodyMap and StabiloBed accessories (December 2026)
 
-Pumps, the service valve and the M-SS mattress keep their one variant. The rest are split into the list sizes first. Covers (PV, PVN, PE, P3D, PN), the massage pad (PMN), the anti-slip pad and the Velcro option are priced per cushion model and size, so they stay unpriced; PA-VM-07 is not in the list.
+Pumps, the service valve and the M-SS mattress keep their one variant. The rest are split into the list sizes first. Covers (PV, PVN, PE, P3D, PN), the massage pad (PMN), the anti-slip pad and the Velcro option are priced per cushion model and size; `akcesmed:sync-bodymap-addons` gives them one variant per model and size from `bodymap-addons-2027.json` (Velcro at 7% of the cushion's list net). PA-VM-07 is not in the list.
 
 | Model | SKU | List net | New gross |
 |---|---|---|---|
