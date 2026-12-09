@@ -1,0 +1,4907 @@
+{
+    "source": "drluigi-2026-list",
+    "note": "DrLuigi medical footwear (DrLuigi d.o.o., Split, Croatia), added on 9 December 2026. Net prices from Krzysztof (8 December 2026, reply in \"Fwd: nove letke\"); his rule: net + 23% VAT + 25%, then the middle between that and other shops' prices. No Polish shop sells DrLuigi, so the other price is drluigi.eu (9 December 2026, EUR at 4.22 zł): slipper 32.95, clog 39, two-strap slide 49, flip-flop and velcro slide 44 EUR. PU-01-02-TP has no online price and stays at net x 1.23 x 1.25. Photos, colours and descriptions from the DrLuigi Polish leaflets (DrLuigi_A5_*_PL.pdf, 3 December 2026); colour codes: 01 white, 06 yellow, 08 orange, 10 beige, 20 brown, 30 pink, 40 violet, 45 fuchsia, 50 red, 55 baby blue, 65 navy, 70 green, 75 mint, 80 silver, 85 grey, 90 black. PU-02-20-KS in the colours Krzysztof named (white, yellow, orange, mint). Left out: PU-01-11-KS, PU-01-12-KS and PU-02-21-KS (leaflet, no price), 02-22 and 03-01 (price, no leaflet).",
+    "brand": "drluigi",
+    "products": [
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-01-01-TF",
+            "name": "Kapcie medyczne bawełniane DrLuigi PU-01-01-TF",
+            "reference": "PU-01-01-TF",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-01-01-TF), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Superlekkie kapcie medyczne z bawełny (poniżej 200 g), z odkrytą piętą. Można prać w pralce w 40°C.</p><ul><li>cholewka i wkładka ze 100% włoskiej bawełny, bardzo miękka i delikatna dla skóry</li><li>superlekkie – poniżej 200 g</li><li>amortyzująca, antypoślizgowa podeszwa, łagodzi ból i ucisk</li><li>odkryta pięta, do noszenia w domu i na zewnątrz</li><li>można prać w pralce w 40°C</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 36–46.<br><strong>Kolory:</strong> różowy, błękitny, fioletowy, fuksja, czerwony, zielony, granatowy, szary, brązowy, czarny.</p><p>Producent zaleca wybór kapci o jeden rozmiar większych niż zwykle.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Superlekkie kapcie medyczne z bawełny (poniżej 200 g), z odkrytą piętą. Można prać w pralce w 40°C. Rozmiary 36–46.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-01-01-TF/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-01-01-TF/2-kolory.jpg"
+            ],
+            "list_net": 66.03,
+            "combinations": [
+                {
+                    "id_product_attribute": "30-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-36",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-37",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-38",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-39",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-40",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-41",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-42",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-43",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-44",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-45",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-46",
+                    "price_gross": 120,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "46"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-01-02-TP",
+            "name": "Kapcie medyczne bawełniane z zakrytą piętą DrLuigi PU-01-02-TP",
+            "reference": "PU-01-02-TP",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-01-02-TP), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Zakryte kapcie medyczne z bawełny dla marznących, wrażliwych stóp i przy słabym krążeniu. Można prać w pralce w 40°C.</p><ul><li>w pełni zakryta konstrukcja ze 100% włoskiej bawełny – ciepło i ochrona dla marznących stóp</li><li>zakryta pięta pewnie trzyma stopę i ogranicza zsuwanie się kapci, co zmniejsza ryzyko potknięcia, zwłaszcza u osób starszych</li><li>superlekkie, amortyzujące i antypoślizgowe</li><li>można prać w pralce w 40°C</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 36–42.<br><strong>Kolory:</strong> różowy, błękitny, fioletowy, fuksja, czerwony, zielony, granatowy, szary, brązowy, czarny.</p><p>Producent zaleca wybór kapci o jeden rozmiar większych niż zwykle.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Zakryte kapcie medyczne z bawełny dla marznących, wrażliwych stóp i przy słabym krążeniu. Można prać w pralce w 40°C. Rozmiary 36–42.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-01-02-TP/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-01-02-TP/2-kolory.jpg"
+            ],
+            "list_net": 100.46,
+            "combinations": [
+                {
+                    "id_product_attribute": "30-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "55-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Błękitny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-36",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-37",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-38",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-39",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-40",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-41",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-42",
+                    "price_gross": 154,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "42"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-01-10-KS",
+            "name": "Chodaki medyczne skórzane DrLuigi PU-01-10-KS",
+            "reference": "PU-01-10-KS",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-01-10-KS), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Lekkie chodaki medyczne z perforowanej skóry z bawełnianą podszewką – do pracy i na co dzień.</p><ul><li>cholewka ze 100% perforowanej skóry, podszewka ze 100% włoskiej bawełny</li><li>wkładka ze 100% skóry</li><li>superlekkie, amortyzujące i antypoślizgowe, łagodzą ból i ucisk</li><li>dla osób, które w pracy długo stoją lub chodzą</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 36–46.<br><strong>Kolory:</strong> biały, różowy, fioletowy, fuksja, czerwony, zielony, granatowy, szary, beżowy, brązowy, czarny.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Lekkie chodaki medyczne z perforowanej skóry z bawełnianą podszewką – do pracy i na co dzień. Rozmiary 36–46.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-01-10-KS/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-01-10-KS/2-kolory.jpg"
+            ],
+            "list_net": 96.37,
+            "combinations": [
+                {
+                    "id_product_attribute": "01-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-36",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-37",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-38",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-39",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-40",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-41",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-42",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-43",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-44",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-45",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-46",
+                    "price_gross": 156,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "46"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-02-01-KS",
+            "name": "Klapki medyczne skórzane z dwoma paskami DrLuigi PU-02-01-KS",
+            "reference": "PU-02-01-KS",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-02-01-KS), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Skórzane klapki medyczne z dwoma regulowanymi paskami na sprzączki – lekkie i przewiewne na ciepłe dni.</p><ul><li>cholewka z naturalnej skóry, dwa paski ze sprzączkami do regulacji</li><li>wyprofilowana wkładka ze 100% skóry podpiera stopę przy każdym kroku</li><li>superlekkie, amortyzujące i antypoślizgowe</li><li>otwarty fason – stopy pozostają świeże i przewiewne</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 37–43.<br><strong>Kolory:</strong> biały, żółty, pomarańczowy, różowy, fuksja, czerwony, fioletowy, brązowy, beżowy, miętowy, granatowy, srebrny, zielony, szary, czarny.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Skórzane klapki medyczne z dwoma regulowanymi paskami na sprzączki – lekkie i przewiewne na ciepłe dni. Rozmiary 37–43.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-02-01-KS/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-02-01-KS/2-kolory.jpg"
+            ],
+            "list_net": 132.69,
+            "combinations": [
+                {
+                    "id_product_attribute": "01-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-37",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-38",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-39",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-40",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-41",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-42",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-43",
+                    "price_gross": 205,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "43"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-02-02-KS",
+            "name": "Japonki medyczne skórzane DrLuigi PU-02-02-KS",
+            "reference": "PU-02-02-KS",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-02-02-KS), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Skórzane japonki medyczne, damskie i męskie – lekkie i przewiewne na ciepłe dni.</p><ul><li>cholewka z naturalnej skóry, miękki pasek między palcami</li><li>wyprofilowana wkładka ze 100% skóry podpiera stopę przy każdym kroku</li><li>superlekkie, amortyzujące i antypoślizgowe</li><li>otwarty fason – stopy pozostają świeże i przewiewne</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 36–46.<br><strong>Kolory:</strong> biały, żółty, pomarańczowy, różowy, fuksja, czerwony, fioletowy, brązowy, beżowy, miętowy, granatowy, srebrny, zielony, szary, czarny.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Skórzane japonki medyczne, damskie i męskie – lekkie i przewiewne na ciepłe dni. Rozmiary 36–46.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-02-02-KS/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-02-02-KS/2-kolory.jpg"
+            ],
+            "list_net": 85.87,
+            "combinations": [
+                {
+                    "id_product_attribute": "01-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "30-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Różowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "45-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fuksja",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "50-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czerwony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "40-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Fioletowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "20-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Brązowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "10-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Beżowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "65-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Granatowy",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "80-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Srebrny",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "70-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Zielony",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "85-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Szary",
+                        "ROZMIAR": "46"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-43",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "43"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-44",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "44"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-45",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "45"
+                    }
+                },
+                {
+                    "id_product_attribute": "90-46",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Czarny",
+                        "ROZMIAR": "46"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "drluigi-2026-list",
+            "external_id": "drluigi-PU-02-20-KS",
+            "name": "Klapki medyczne skórzane na rzep DrLuigi PU-02-20-KS",
+            "reference": "PU-02-20-KS",
+            "brand": "DrLuigi",
+            "category": "obuwie-medyczne",
+            "vat_rate": 23,
+            "description_html": "<p>Obuwie medyczne DrLuigi® (model PU-02-20-KS), opracowane w Centrum Diagnostycznym DrLuigi® w Chorwacji. Skórzane klapki medyczne z szerokim paskiem na rzep – lekkie i przewiewne na ciepłe dni.</p><ul><li>cholewka z naturalnej skóry, szeroki pasek zapinany na rzep</li><li>wyprofilowana wkładka ze 100% skóry podpiera stopę przy każdym kroku</li><li>superlekkie, amortyzujące i antypoślizgowe</li><li>otwarty fason – stopy pozostają świeże i przewiewne</li></ul><p><strong>Zalecane</strong> przy wrażliwych stopach, problemach z krążeniem i żylakach, cukrzycy, chorobie zwyrodnieniowej i zapaleniu stawów, osteoporozie, otyłości oraz bólach pleców.</p><p><strong>Rozmiary:</strong> 36–42.<br><strong>Kolory:</strong> biały, żółty, pomarańczowy, miętowy.</p><p>Wyrób medyczny wykonany w UE. Certyfikaty ISO 13485:2016, ISO 9001:2015 i CE EN ISO 20347 (obuwie zawodowe).</p>",
+            "short_description_html": "<p>Skórzane klapki medyczne z szerokim paskiem na rzep – lekkie i przewiewne na ciepłe dni. Rozmiary 36–42.</p>",
+            "images": [
+                "resources/import-data/oldshop/images/drluigi-PU-02-20-KS/1-zdjecie.jpg",
+                "resources/import-data/oldshop/images/drluigi-PU-02-20-KS/2-kolory.jpg"
+            ],
+            "list_net": 85.87,
+            "combinations": [
+                {
+                    "id_product_attribute": "01-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "01-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Biały",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "06-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Żółty",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "08-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Pomarańczowy",
+                        "ROZMIAR": "42"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-36",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "36"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-37",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "37"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-38",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "38"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-39",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "39"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-40",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "40"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-41",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "41"
+                    }
+                },
+                {
+                    "id_product_attribute": "75-42",
+                    "price_gross": 159,
+                    "options": {
+                        "KOLOR": "Miętowy",
+                        "ROZMIAR": "42"
+                    }
+                }
+            ]
+        }
+    ]
+}
