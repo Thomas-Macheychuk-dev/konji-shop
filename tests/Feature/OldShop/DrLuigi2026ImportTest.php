@@ -23,7 +23,7 @@ beforeEach(function (): void {
 
 it('imports the DrLuigi footwear as drafts in Obuwie medyczne, one variant per colour and size', function (): void {
     $this->artisan('oldshop:import', ['--from' => DRLUIGI_FILE, '--dry-run' => true])
-        ->expectsOutputToContain('PRODUCTS=6 VARIANTS=599 UNPRICED=0')
+        ->expectsOutputToContain('PRODUCTS=6 VARIANTS=676 UNPRICED=0')
         ->expectsOutputToContain('CATEGORY obuwie-medyczne: 6')
         ->assertSuccessful();
 
@@ -51,7 +51,7 @@ it('imports the DrLuigi footwear as drafts in Obuwie medyczne, one variant per c
         ->and(Storage::disk('public')->exists($clog->images->firstWhere('is_main', true)->path))->toBeTrue();
 
     // The velcro slide comes only in the four colours Krzysztof named, sizes 36-42.
-    expect(Product::query()->where('external_id', 'drluigi-PU-02-20-KS')->sole()->variants()->count())->toBe(28);
+    expect(Product::query()->where('external_id', 'drluigi-PU-02-20-KS')->sole()->variants()->count())->toBe(105);
 });
 
 it('prices DrLuigi at the middle of net x 1.23 x 1.25 and the drluigi.eu price', function (): void {
