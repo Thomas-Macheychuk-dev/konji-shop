@@ -55,6 +55,17 @@ final class OldShopProductImporter
     ) {}
 
     /**
+     * The id a page is imported under: p<old shop id>, or the page's own id for products added by hand
+     * from a supplier list (never in the old shop).
+     *
+     * @param  array<string, mixed>  $page
+     */
+    public static function externalId(array $page): string
+    {
+        return filled($page['external_id'] ?? null) ? (string) $page['external_id'] : 'p'.(int) ($page['id_product'] ?? 0);
+    }
+
+    /**
      * What the import would write, without writing.
      *
      * @param  array<string, mixed>  $page
@@ -62,8 +73,7 @@ final class OldShopProductImporter
      */
     public function plan(array $page): array
     {
-        // Products added by hand from a supplier list (never in the old shop) carry their own external id.
-        $externalId = filled($page['external_id'] ?? null) ? (string) $page['external_id'] : 'p'.(int) $page['id_product'];
+        $externalId = self::externalId($page);
         $vat = (int) ($page['vat_rate'] ?? 23) === 8 ? VatRate::VAT_8 : VatRate::VAT_23;
         $combinations = (array) ($page['combinations'] ?? []);
         $reference = $this->normaliseSku((string) ($page['reference'] ?? '')) ?: 'OLD-'.(int) $page['id_product'];

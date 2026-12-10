@@ -299,3 +299,13 @@ function oldShopRefresh(array $data): array
         'product_prices' => '<span class="current-price"><span class="product-price current-price-value" content="'.$price.'"> '.$price.',00 zł </span></span>',
     ];
 }
+
+it('picks old shop products by their p<id> external id with --only', function (): void {
+    $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/gsc-missing-20261210.json', '--only' => ['p12948'], '--dry-run' => true])
+        ->expectsOutputToContain('PRODUCTS=1 VARIANTS=1 UNPRICED=0')
+        ->assertSuccessful();
+
+    $this->artisan('oldshop:import', ['--from' => 'resources/import-data/oldshop/gsc-missing-20261210.json', '--only' => ['p1']])
+        ->expectsOutputToContain('NOT_IN_FILE=p1')
+        ->assertFailed();
+});
