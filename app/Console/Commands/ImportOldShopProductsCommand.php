@@ -42,8 +42,8 @@ final class ImportOldShopProductsCommand extends Command
         $only = array_values(array_filter(array_map('strval', (array) $this->option('only'))));
 
         if ($only !== []) {
-            $pages = array_values(array_filter($pages, fn ($page): bool => in_array((string) ($page['external_id'] ?? ''), $only, true)));
-            $missing = array_diff($only, array_map(fn ($page): string => (string) $page['external_id'], $pages));
+            $pages = array_values(array_filter($pages, fn ($page): bool => in_array(OldShopProductImporter::externalId((array) $page), $only, true)));
+            $missing = array_diff($only, array_map(fn ($page): string => OldShopProductImporter::externalId((array) $page), $pages));
 
             if ($missing !== []) {
                 $this->error('NOT_IN_FILE='.implode(',', $missing));
