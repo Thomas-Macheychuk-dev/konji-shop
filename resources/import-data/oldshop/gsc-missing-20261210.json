@@ -3103,7 +3103,15 @@
      }
     }
    ],
-   "combinations": []
+   "combinations": [
+    {
+     "id_product_attribute": 83424,
+     "options": {
+      "ROZMIAR": "Uniwersalny"
+     },
+     "price_gross": 187
+    }
+   ]
   },
   {
    "source": "ortezka-old",
