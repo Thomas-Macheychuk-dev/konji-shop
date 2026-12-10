@@ -19,6 +19,7 @@ use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Services\Images\RemoteImageImporter;
 use App\Services\Products\ProductBrandAttribute;
+use App\Support\Catalogue\DescriptionHeadingRepair;
 use App\Support\Seo\ProductMetaDescription;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -164,7 +165,8 @@ final class OldShopProductImporter
             ->where('external_id', $plan['external_id'])
             ->first();
 
-        $description = $this->stringOrNull($page['description_html'] ?? null);
+        // The old shop often stores pasted PDF text as one heading per line; store it as paragraphs.
+        $description = DescriptionHeadingRepair::repair($this->stringOrNull($page['description_html'] ?? null))['html'];
         $short = $this->stringOrNull($page['short_description_html'] ?? null);
         $attributes = [
             'name' => $plan['name'],
