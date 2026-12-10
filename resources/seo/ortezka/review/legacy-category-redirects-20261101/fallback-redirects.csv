@@ -430,7 +430,7 @@ legacy_path,target,kind,reason
 /activ---soft-gel-150-ml-id-9826,/categories/kosmetyki-do-peruk,product,legacy product 9826 breadcrumb category 269
 /activ-bonding-szampon-200-ml-id-9823,/categories/kosmetyki-do-peruk,product,legacy product 9823 breadcrumb category 269
 /activ-cleaner-lotion-250-ml-id-9831,/categories/kosmetyki-do-peruk,product,legacy product 9831 breadcrumb category 269
-/activ-cleaner-lotion-spray-200-ml-id-9832,/categories/kosmetyki-do-peruk,product,legacy product 9832 breadcrumb category 269
+/activ-cleaner-lotion-spray-200-ml-id-9832,/products/activ-cleaner-lotion-spray-200-ml,product,legacy product 9832 manual product
 /activ-collagen-cream-szampon-200-ml-id-9820,/categories/kosmetyki-do-peruk,product,legacy product 9820 breadcrumb category 269
 /activ-hair-spray-200-ml-id-9825,/categories/kosmetyki-do-peruk,product,legacy product 9825 breadcrumb category 269
 /activ-high-gloss-spray-100-ml-id-9828,/categories/kosmetyki-do-peruk,product,legacy product 9828 breadcrumb category 269
@@ -1375,7 +1375,7 @@ legacy_path,target,kind,reason
 /biustonosz-diana-id-11175,/categories/protezy-piersi-biustonosze,product,legacy product 11175 name rule bras
 /biustonosz-julie-72757-id-11179,/categories/protezy-piersi-biustonosze,product,legacy product 11179 name rule bras
 /biustonosz-julie-id-11179,/categories/protezy-piersi-biustonosze,product,legacy product 11179 name rule bras
-/biustonosz-klaudia-id-11171,/categories/bielizna,product,legacy product 11171 breadcrumb category 282
+/biustonosz-klaudia-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
 /biustonosz-monika-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
 /biustonosz-natalia-73175-id-11170,/categories/protezy-piersi-biustonosze,product,legacy product 11170 name rule bras
 /biustonosz-natalia-id-11170,/categories/protezy-piersi-biustonosze,product,legacy product 11170 name rule bras
@@ -3387,8 +3387,8 @@ legacy_path,target,kind,reason
 /duobaby-2w1-nebulizator-z-aspiratorem-do-nosa-id-2387,/categories/tlenoterapia,product,legacy product 2387 breadcrumb category 143
 /dynabelt-pas-ledzwiowo-brzuszny-wys-16-cm-24691-id-4325,/categories/ortezy-i-stabilizatory,product,legacy product 4325 breadcrumb category 124
 /dynabelt-pas-ledzwiowo-brzuszny-wys-16-cm-id-4325,/categories/ortezy-i-stabilizatory,product,legacy product 4325 breadcrumb category 124
-/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm-24702-id-4327,/categories/ortezy-i-stabilizatory,product,legacy product 4327 breadcrumb category 124
-/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm-id-4327,/categories/ortezy-i-stabilizatory,product,legacy product 4327 breadcrumb category 124
+/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm-24702-id-4327,/products/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm,product,legacy product 4327 manual product
+/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm-id-4327,/products/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm,product,legacy product 4327 manual product
 /dynamic-gel-ms495-6-wkladki-ortopedyczne-10048-id-3717,/categories/rehabilitacja,product,legacy product 3717 breadcrumb category 6
 /dynamic-gel-ms495-6-wkladki-ortopedyczne-id-3717,/categories/rehabilitacja,product,legacy product 3717 breadcrumb category 6
 /dynamic-reliever-orteza-stawu-kolanowego-25566-id-4484,/categories/ortezy-i-stabilizatory,product,legacy product 4484 breadcrumb category 124
@@ -4282,8 +4282,8 @@ legacy_path,target,kind,reason
 /genu-immo-0-orteza-stawu-kolanowego-id-4495,/categories/ortezy-i-stabilizatory,product,legacy product 4495 breadcrumb category 124
 /genu-immo-20-orteza-stawu-kolanowego-25640-id-4496,/categories/ortezy-i-stabilizatory,product,legacy product 4496 breadcrumb category 124
 /genu-immo-20-orteza-stawu-kolanowego-id-4496,/categories/ortezy-i-stabilizatory,product,legacy product 4496 breadcrumb category 124
-/genu-ligaflex-orteza-otwarta-thuasne-25494-id-4477,/categories/ortezy-i-stabilizatory,product,legacy product 4477 breadcrumb category 124
-/genu-ligaflex-orteza-otwarta-thuasne-id-4477,/categories/ortezy-i-stabilizatory,product,legacy product 4477 breadcrumb category 124
+/genu-ligaflex-orteza-otwarta-thuasne-25494-id-4477,/products/genu-ligaflex-orteza-otwarta-thuasne,product,legacy product 4477 manual product
+/genu-ligaflex-orteza-otwarta-thuasne-id-4477,/products/genu-ligaflex-orteza-otwarta-thuasne,product,legacy product 4477 manual product
 /genu-ligaflex-orteza-zamknieta-thuasne-25482-id-4476,/categories/ortezy-i-stabilizatory,product,legacy product 4476 breadcrumb category 124
 /genu-ligaflex-orteza-zamknieta-thuasne-id-4476,/categories/ortezy-i-stabilizatory,product,legacy product 4476 breadcrumb category 124
 /genu-ligaflex-rom-orteza-otwarta-kolana-70211-id-4478,/categories/ortezy-i-stabilizatory,product,legacy product 4478 breadcrumb category 124
@@ -4477,7 +4477,7 @@ legacy_path,target,kind,reason
 /grzebien-do-peruk-czarny-bf-id-11129,/categories/peruki,product,legacy product 11129 name rule wigs
 /guma-tasma-rehabilitacyjna-fitness-do-cwiczen-83434-id-12987,/categories/sprzet-do-rehabilitacji-i-fizjoterapii,product,legacy product 12987 breadcrumb category 225
 /guma-tasma-rehabilitacyjna-fitness-do-cwiczen-id-12987,/categories/sprzet-do-rehabilitacji-i-fizjoterapii,product,legacy product 12987 breadcrumb category 225
-/h011-stolik-stolik-do-wozka-inwalidzkiego-id-10628,/categories/wyroby-pomocnicze,product,legacy product 10628 name rule bed-furniture
+/h011-stolik-stolik-do-wozka-inwalidzkiego-id-10628,/products/stolik-do-wozka-inwalidzkiego,product,legacy product 10628 manual product
 /hair-in-dopinka-z-naturalnego-wlosa-indyjskiego-72437-id-11144,/categories/peruki,product,legacy product 11144 name rule wigs
 /hair-in-dopinka-z-naturalnego-wlosa-indyjskiego-id-11144,/categories/peruki,product,legacy product 11144 name rule wigs
 /hair-tip-liquid-50-ml-ellen-wille-id-11022,/products/hair-tip-liquid-50-ml-ellen-wille,product,legacy product 11022 manual product
@@ -4775,10 +4775,10 @@ legacy_path,target,kind,reason
 /k-20-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-air-flex-id-7577,/categories/kolano,product,legacy product 7577 breadcrumb category 209
 /k-21-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44436-id-7578,/categories/kolano,product,legacy product 7578 breadcrumb category 209
 /k-21-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7578,/categories/kolano,product,legacy product 7578 breadcrumb category 209
-/k-22-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-air-flex-44443-id-7579,/categories/kolano,product,legacy product 7579 breadcrumb category 209
-/k-22-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-air-flex-id-7579,/categories/kolano,product,legacy product 7579 breadcrumb category 209
-/k-23-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44448-id-7580,/categories/kolano,product,legacy product 7580 breadcrumb category 209
-/k-23-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7580,/categories/kolano,product,legacy product 7580 breadcrumb category 209
+/k-22-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-air-flex-44443-id-7579,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-typ-otwarty-air-flex-neox-k-22,product,legacy product 7579 manual product
+/k-22-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-air-flex-id-7579,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-typ-otwarty-air-flex-neox-k-22,product,legacy product 7579 manual product
+/k-23-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44448-id-7580,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-air-flex-neox-k-23,product,legacy product 7580 manual product
+/k-23-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7580,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-air-flex-neox-k-23,product,legacy product 7580 manual product
 /k-24-dlugi-stabilizator-kolana-z-szynami-zamkniety-44451-id-7581,/categories/kolano,product,legacy product 7581 breadcrumb category 209
 /k-24-dlugi-stabilizator-kolana-z-szynami-zamkniety-id-7581,/categories/kolano,product,legacy product 7581 breadcrumb category 209
 /k-25-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44457-id-7582,/categories/kolano,product,legacy product 7582 breadcrumb category 209
@@ -5979,8 +5979,8 @@ legacy_path,target,kind,reason
 /maddy-obuwie-zdrowotne-scholl-damskie-id-4140,/categories/odziez-medyczna,product,legacy product 4140 breadcrumb category 81
 /madrid-orteza---but-terapeutyczny-id-2512,/categories/ortezy-i-stabilizatory-ortezy-konczyny-dolnej-buty-ortopedyczne,product,legacy product 2512 breadcrumb category 174
 /magnetyczna-opaska-na-glowe-62908-id-1263,/categories/ortezy-i-stabilizatory,product,legacy product 1263 breadcrumb category 118
-/magnetyczna-opaska-na-kolano-62894-id-1260,/categories/ortezy-i-stabilizatory,product,legacy product 1260 breadcrumb category 118
-/magnetyczna-opaska-na-kolano-id-1260,/categories/ortezy-i-stabilizatory,product,legacy product 1260 breadcrumb category 118
+/magnetyczna-opaska-na-kolano-62894-id-1260,/products/magnetyczna-opaska-na-kolano-wciagana,product,legacy product 1260 manual product
+/magnetyczna-opaska-na-kolano-id-1260,/products/magnetyczna-opaska-na-kolano-wciagana,product,legacy product 1260 manual product
 /magnetyczna-opaska-na-nadgarstek-62879-id-1258,/categories/ortezy-i-stabilizatory,product,legacy product 1258 breadcrumb category 118
 /magnetyczna-opaska-na-nadgarstek-id-1258,/categories/ortezy-i-stabilizatory,product,legacy product 1258 breadcrumb category 118
 /magnetyczna-poduszka-ort-butterfly-62820-id-1252,/products/magnetyczna-poduszka-ortopedyczna-ort-butterfly,product,legacy product 1252 manual product
@@ -7051,7 +7051,7 @@ legacy_path,target,kind,reason
 /neoprenowy-stabilizator-stawu-skokowego-zapinany-id-6530,/categories/ortezy-i-stabilizatory,product,legacy product 6530 breadcrumb category 124
 /neox-pas-brzuszny-p-30-21cm-44573-id-7603,/categories/kregoslup-i-tulow,product,legacy product 7603 breadcrumb category 140
 /neox-pas-brzuszny-p-30-24cm-44567-id-7602,/categories/kregoslup-i-tulow,product,legacy product 7602 breadcrumb category 140
-/neox-pas-brzuszny-p-30-30cm-44562-id-7601,/categories/kregoslup-i-tulow,product,legacy product 7601 breadcrumb category 140
+/neox-pas-brzuszny-p-30-30cm-44562-id-7601,/products/pas-brzuszny-30-cm-neox-p-30-30,product,legacy product 7601 manual product
 /neox-s-04-stabilizator-stawu-skokowego-z-usztywnieniami-44369-id-7563,/categories/kostka-i-stopa,product,legacy product 7563 breadcrumb category 211
 /netti-4u-comfort-ce-plus-wozek-inwalidzki-reczny-28950-id-5478,/categories/wozki-inwalidzkie,product,legacy product 5478 breadcrumb category 126
 /netti-4u-comfort-ce-plus-wozek-inwalidzki-reczny-id-5478,/categories/wozki-inwalidzkie,product,legacy product 5478 breadcrumb category 126
@@ -8539,7 +8539,7 @@ legacy_path,target,kind,reason
 /pas-brzuszny-p-13-id-13004,/categories/kregoslup-i-tulow,product,legacy product 13004 breadcrumb category 140
 /pas-brzuszny-p-30-21-id-7603,/categories/kregoslup-i-tulow,product,legacy product 7603 breadcrumb category 140
 /pas-brzuszny-p-30-24-id-7602,/categories/kregoslup-i-tulow,product,legacy product 7602 breadcrumb category 140
-/pas-brzuszny-p-30-30-id-7601,/categories/kregoslup-i-tulow,product,legacy product 7601 breadcrumb category 140
+/pas-brzuszny-p-30-30-id-7601,/products/pas-brzuszny-30-cm-neox-p-30-30,product,legacy product 7601 manual product
 /pas-do-podnoszenia-ciezarow-as-lk-64877-id-1599,/categories/rehabilitacja,product,legacy product 1599 breadcrumb category 6
 /pas-do-podnoszenia-ciezarow-as-lk-id-1599,/categories/rehabilitacja,product,legacy product 1599 breadcrumb category 6
 /pas-do-ponczoch-dla-produktow-niesamonosnych-bez-silikonu-72394-id-11006,/products/pas-do-ponczoch-dla-produktow-niesamonosnych-bez-silikonu,product,legacy product 11006 manual product
@@ -12863,8 +12863,8 @@ legacy_path,target,kind,reason
 /thomashilfen-twist-2239-id-507,/categories/obuwie,product,legacy product 507 breadcrumb category 9
 /thomashilfen-twist-id-507,/categories/obuwie,product,legacy product 507 breadcrumb category 9
 /thuasne-2304-orteza-rzepki-id-4494,/categories/kolano,product,legacy product 4494 breadcrumb category 264
-/thuasne-biustonosz-protetyczny-klaudia-73265-id-11171,/categories/bielizna,product,legacy product 11171 breadcrumb category 282
-/thuasne-biustonosz-protetyczny-klaudia-id-11171,/categories/bielizna,product,legacy product 11171 breadcrumb category 282
+/thuasne-biustonosz-protetyczny-klaudia-73265-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
+/thuasne-biustonosz-protetyczny-klaudia-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
 /thuasne-biustonosz-protetyczny-monika-73336-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
 /thuasne-biustonosz-protetyczny-monika-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
 /thuasne-haydn-i-mantovani-wysiegnik-z-uchwytem-dla-lozka-id-12454,/categories/lozka-rehabilitacyjne,product,legacy product 12454 breadcrumb category 67
@@ -12906,7 +12906,7 @@ legacy_path,target,kind,reason
 /timago-fs-933l-id-576,/categories/rehabilitacja,product,legacy product 576 breadcrumb category 6
 /timago-h011-71050-id-602,/categories/wozki-inwalidzkie,product,legacy product 602 breadcrumb category 126
 /timago-h011-id-602,/categories/wozki-inwalidzkie,product,legacy product 602 breadcrumb category 126
-/timago-h011-stolik-stolik-do-wozka-inwalidzkiego-id-10628,/categories/wyroby-pomocnicze,product,legacy product 10628 name rule bed-furniture
+/timago-h011-stolik-stolik-do-wozka-inwalidzkiego-id-10628,/products/stolik-do-wozka-inwalidzkiego,product,legacy product 10628 manual product
 /timago-h011b-id-601,/categories/wozki-inwalidzkie,product,legacy product 601 breadcrumb category 126
 /timago-h011elr-71059-id-603,/categories/wozki-inwalidzkie,product,legacy product 603 breadcrumb category 126
 /timago-h011elr-id-603,/categories/wozki-inwalidzkie,product,legacy product 603 breadcrumb category 126
@@ -13641,8 +13641,8 @@ legacy_path,target,kind,reason
 /venoflex-podkolanowki-damskie-fast-coton-66573-id-9948,/categories/kompresja,product,legacy product 9948 breadcrumb category 128
 /venoflex-podkolanowki-damskie-fast-coton-id-9948,/categories/kompresja,product,legacy product 9948 breadcrumb category 128
 /venoflex-podkolanowki-damskie-fast-coton-id-9949,/categories/podkolanowki-uciskowe-2-stopnia,product,legacy product 9949 breadcrumb category 136
-/venoflex-podkolanowki-damskie-fast-laine-66653-id-9950,/categories/kompresja,product,legacy product 9950 breadcrumb category 128
-/venoflex-podkolanowki-damskie-fast-laine-id-9950,/categories/kompresja,product,legacy product 9950 breadcrumb category 128
+/venoflex-podkolanowki-damskie-fast-laine-66653-id-9950,/products/venoflex-podkolanowki-damskie-fast-laine,product,legacy product 9950 manual product
+/venoflex-podkolanowki-damskie-fast-laine-id-9950,/products/venoflex-podkolanowki-damskie-fast-laine,product,legacy product 9950 manual product
 /venoflex-podkolanowki-damskie-fast-lin-66637-id-9949,/categories/podkolanowki-uciskowe-2-stopnia,product,legacy product 9949 breadcrumb category 136
 /venoflex-podkolanowki-damskie-fast-lin-id-9949,/categories/podkolanowki-uciskowe-2-stopnia,product,legacy product 9949 breadcrumb category 136
 /venoflex-podkolanowki-damskie-incognito-absolu-66685-id-9951,/categories/kompresja,product,legacy product 9951 breadcrumb category 128
