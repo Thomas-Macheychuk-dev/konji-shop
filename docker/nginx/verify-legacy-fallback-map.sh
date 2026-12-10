@@ -2,7 +2,7 @@
 set -eu
 
 MAP=/etc/nginx/conf.d/02-legacy-seo-category-fallback-map.conf
-EXPECTED_SHA=122953c2c5c432fd78b7a076bff52fa0f1d4786d4834d75c0e483de6b9cee667
+EXPECTED_SHA=f757c56925d466db1356802605e36b0cac1ca1ab8debab9edf0e212811b97b18
 EXPECTED_RULES=14946
 EXPECTED_ID_RULES=9933
 
