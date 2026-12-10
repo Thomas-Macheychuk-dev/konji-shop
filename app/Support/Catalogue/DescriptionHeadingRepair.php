@@ -17,11 +17,13 @@ use DOMText;
  * text, so the whole description shouts.
  *
  * A heading is body text when its text is longer than 100 characters, sits in
- * a list item, starts with a lowercase letter, or is the first line of a
- * sentence that continues in the next heading. Short headings such as
- * "Wskazania:" stay. Converted lines of one sentence are joined, "- " lines
- * (inside one paragraph or as separate converted lines) become a list, and empty headings and paragraphs are dropped. HTML without a
- * body-text heading is returned unchanged, byte for byte.
+ * a list item, starts with a dash or a lowercase letter, or is the first line
+ * of a sentence that continues in the next heading of the same level. Short
+ * headings such as "Wskazania:" stay, and a short heading wrapped over two
+ * lines becomes one heading. Converted lines keep their text alignment; lines
+ * of one sentence are joined, "- " lines become a list, and empty headings and
+ * paragraphs are dropped. HTML without a body-text heading is returned
+ * unchanged, byte for byte.
  */
 final class DescriptionHeadingRepair
 {
@@ -62,11 +64,15 @@ final class DescriptionHeadingRepair
             }
         }
 
+        $wrapped = self::joinWrappedHeadings($headings);
+        $headings = array_values(array_filter($headings, fn (DOMElement $heading): bool => $heading->parentNode !== null));
         $bodyText = array_values(array_filter($headings, fn (DOMElement $heading): bool => self::isBodyText($heading)));
 
-        if ($bodyText === []) {
+        if ($bodyText === [] && $wrapped === 0) {
             return $result;
         }
+
+        $result['merged'] += $wrapped;
 
         foreach ($bodyText as $heading) {
             self::convert($document, $heading);
@@ -81,7 +87,7 @@ final class DescriptionHeadingRepair
             }
         }
 
-        $result['merged'] = self::mergeBrokenLines($root);
+        $result['merged'] += self::mergeBrokenLines($root);
         $result['lists'] = self::splitLines($document, $root) + self::listBulletLines($document, $root);
         $result['removed'] += self::removeEmptyParagraphs($root);
 
@@ -134,6 +140,43 @@ final class DescriptionHeadingRepair
             && self::startsLowercase(self::text($next));
     }
 
+    /**
+     * A short heading the editor wrapped over two lines of the same level
+     * ("<h2>Podkolanówki z wełną i kaszmirem</h2><h2>idealne na jesień i zimę</h2>")
+     * becomes one heading, as long as the joined text is still heading-sized.
+     *
+     * @param  list<DOMElement>  $headings
+     */
+    private static function joinWrappedHeadings(array $headings): int
+    {
+        $joined = 0;
+
+        foreach ($headings as $heading) {
+            if ($heading->parentNode === null || self::insideListItem($heading)) {
+                continue;
+            }
+
+            while (($next = self::nextElement($heading)) !== null
+                && $next->nodeName === $heading->nodeName
+                && self::text($heading) !== ''
+                && ! self::endsSentence(self::text($heading))
+                && ! self::isBullet(self::text($next))
+                && self::startsLowercase(self::text($next))
+                && mb_strlen(self::text($heading).' '.self::text($next)) <= self::MAX_HEADING_LENGTH) {
+                $heading->appendChild($heading->ownerDocument->createTextNode(' '));
+
+                while ($next->firstChild !== null) {
+                    $heading->appendChild($next->firstChild);
+                }
+
+                self::removeWithWhitespace($next);
+                $joined++;
+            }
+        }
+
+        return $joined;
+    }
+
     private static function convert(DOMDocument $document, DOMElement $heading): void
     {
         $parent = $heading->parentNode;
@@ -156,6 +199,11 @@ final class DescriptionHeadingRepair
 
         $paragraph = $document->createElement('p');
         $paragraph->setAttribute(self::CONVERTED, '1');
+
+        // Keep centred or right-aligned text where it was; the rest of the heading's inline style is dropped.
+        if (preg_match('/text-align\s*:\s*(center|right|justify)/i', $heading->getAttribute('style'), $align) === 1) {
+            $paragraph->setAttribute('style', 'text-align: '.strtolower($align[1]).';');
+        }
 
         while ($heading->firstChild !== null) {
             $paragraph->appendChild($heading->firstChild);

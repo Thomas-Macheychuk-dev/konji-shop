@@ -77,6 +77,21 @@ it('keeps a product name heading followed by a lower-level code line', function 
     expect($repair['html'])->toBe('<h2>Ligaflex® Classic Open</h2><p><strong>nr ID: 2437 02</strong></p><p>Pełne otwarcie ułatwiające zakładanie.</p>');
 });
 
+// RelaxSan woollen knee-highs (product 9775): one short heading split over two <h2> lines.
+it('joins a short heading wrapped over two lines into one heading', function (): void {
+    $repair = DescriptionHeadingRepair::repair('<h2 style="text-align: center;"><strong>Podkolanówki uciskowe z wełną i kaszmirem</strong></h2><h2 style="text-align: center;"><strong>idealne na jesień i zimę</strong></h2><p>Tekst.</p>');
+
+    expect($repair['html'])->toBe('<h2 style="text-align: center;"><strong>Podkolanówki uciskowe z wełną i kaszmirem</strong> <strong>idealne na jesień i zimę</strong></h2><p>Tekst.</p>')
+        ->and($repair['converted'])->toBe(0)
+        ->and($repair['merged'])->toBe(1);
+});
+
+it('keeps the text alignment of a converted heading and drops its other inline style', function (): void {
+    $repair = DescriptionHeadingRepair::repair('<h2 style="text-align: center; font-size: 12pt; line-height: 100%;">Miękkie i komfortowe profilaktyczne przeciwżylakowe podkolanówki uciskowe na pierwsze objawy zmęczenia nóg</h2><p>Tekst.</p>');
+
+    expect($repair['html'])->toBe('<p style="text-align: center;">Miękkie i komfortowe profilaktyczne przeciwżylakowe podkolanówki uciskowe na pierwsze objawy zmęczenia nóg</p><p>Tekst.</p>');
+});
+
 it('returns descriptions without body-text headings unchanged, byte for byte', function (?string $html): void {
     expect(DescriptionHeadingRepair::repair($html)['html'])->toBe($html);
 })->with([
