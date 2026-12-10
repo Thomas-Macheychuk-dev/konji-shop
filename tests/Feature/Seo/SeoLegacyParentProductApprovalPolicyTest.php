@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Support\Seo\ParentProductRedirectApprovalPolicy;
-use RuntimeException;
 
 it('loads exactly the frozen 22-product parent SKU approval candidates', function (): void {
     $records = app(ParentProductRedirectApprovalPolicy::class)->reviewedRecords();

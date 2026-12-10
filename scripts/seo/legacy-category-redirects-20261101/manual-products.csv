@@ -21,6 +21,7 @@ legacy_id,legacy_name,target,basis,matched
 1103,Wock Nube Obuwie medyczne unisex,/products/obuwie-medyczne-wock-nube-01-z-pianki-eva-granatowe-unisex,product,"Obuwie medyczne Wock Nube 01 z pianki EVA granatowe, unisex"
 1240,Eldan obuwie damskie KD MED 72,/products/kd-med-72-wygodne-klapki-medyczne-dla-pielegniarek-kd-med-72,product,wygodne klapki medyczne dla pielęgniarek KD MED 72
 1252,Magnetyczna poduszka Ort Butterfly,/products/magnetyczna-poduszka-ortopedyczna-ort-butterfly,product,Magnetyczna poduszka ortopedyczna Ort Butterfly
+1260,Magnetyczna opaska na kolano,/products/magnetyczna-opaska-na-kolano-wciagana,product,Magnetyczna opaska na kolano od producenta - wciągana (Butterfly 44/S12)
 1305,Dr Sapporo SHELL Blue Memory Poduszka ortopedyczna,/products/poduszka-ortopedyczna-shell,product,Shell Poduszka ortopedyczna
 1308,Dr Sapporo NEW YORK Comfort Memory poduszka ortopedyczna,/products/poduszka-ortopedyczna-new-york,product,New York Poduszka ortopedyczna
 1379,Reh4mat ORTEZA STAWU KOLANOWEGO SPARTAN,/products/orteza-konczyny-dolnej-spartan,product,Orteza kończyny dolnej SPARTAN
@@ -90,7 +91,9 @@ legacy_id,legacy_name,target,basis,matched
 3926,Eldan Bluza medyczna Sonia krótki rękaw,/products/121-bluza-kosmetyczna-damska-z-krotkim-rekawem-sonia,product,bluza kosmetyczna damska z krótkim rękawem SONIA
 3964,Eldan Fartuch medyczny MAJA rękaw 3/4,/products/301-farmaceutyczny-fartuch-damski-z-rekawem-34-maja,product,farmaceutyczny fartuch damski z rękawem 3/4 MAJA
 4216,Apolonia FA 47.1 męski Fartuch medyczny,/products/fartuch-medyczny-meski-bialy-fa-47-dlugi-rekaw-premium,product,"Fartuch medyczny męski biały FA 47, długi rękaw, Premium"
+4327,DYNABELT Pas lędźwiowo-brzuszny Wys: 33 cm,/products/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm,product,DYNABELT Pas lędźwiowo-brzuszny Wys: 33 cm
 4441,Orteza ósemkowa obojczyka AM-TX-05,/products/orteza-tulowia-am-tx-05,product,Orteza tułowia AM-TX-05
+4477,Genu Ligaflex® orteza otwarta Thuasne,/products/genu-ligaflex-orteza-otwarta-thuasne,product,Genu Ligaflex® orteza otwarta Thuasne
 4572,Medi CTS Orteza nadgarstka z szyną na palce,/products/medi-cts-orteza-nadgarstka,product,medi CTS
 4735,Medi Epibrace stabilizator łokcia,/products/medi-epibrace-stabilizator-lokcia,product,medi Epibrace
 4740,Rhizomed® soft stabilizator kciuka MEDI,/products/rhizomed-soft-stabilizator-kciuka,product,Rhizomed soft
@@ -158,6 +161,9 @@ legacy_id,legacy_name,target,basis,matched
 7496,"Coban - bandaż samoprzylegający CIELISTY 5cmx4,5m",/products/coban-opaska-samoprzylepna,product,Bandaż samoprzylepny elastyczny Coban 3M
 7501,Poliestrowa pończocha podgipsowa 3M Stockinet w rolce 5cm,/products/poliestrowa-ponczocha-podgipsowa-3m-stockinet-w-rolce,product,do MS06 Poliestrowa pończocha podgipsowa 3M Stockinet w rolce
 7507,Syntetyczny podkład podgipsowy w rolce – WATA SYNTETYCZNA 6cm,/products/syntetyczny-podklad-podgipsowy-w-rolce-wata-syntetyczna,product,do PDG-20 Syntetyczny podkład podgipsowy w rolce – WATA SYNTETYCZNA
+7579,K-22 Stabilizator stawu kolanowego z szynami dwuosiowymi Air-FleX,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-typ-otwarty-air-flex-neox-k-22,product,Stabilizator stawu kolanowego z szynami dwuosiowymi (typ otwarty) AIR FLEX Neox K-22
+7580,K-23 Stabilizator stawu kolanowego z szynami dwuosiowymi,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-air-flex-neox-k-23,product,"Stabilizator stawu kolanowego z szynami dwuosiowymi, z regulacją kąta zgięcia (typ otwarty) AIR FLEX Neox K-23"
+7601,Neox Pas brzuszny P-30 (30cm),/products/pas-brzuszny-30-cm-neox-p-30-30,product,Pas brzuszny 30 cm Neox P-30-30
 7725,SKARPETY DEOMED BAMBOO,/products/skarpetki-dla-diabetykow-z-przedzy-bambusowej-deomed-bamboo,product,Skarpetki dla diabetyków z przędzy bambusowej DeoMed Bamboo
 7807,"Pani Teresa Medica PT0102A Uniwersalny Pas Brzuszny ""24"" Z Zapięciem",/products/uniwersalny-pas-brzuszny-24-z-zapieciem,product,Uniwersalny pas brzuszny „24” z zapięciem
 7808,Pani Teresa Medica PT0114A Pas Torako Na Klatkę Piersiową Z Jednym Otworem,/products/pas-torako-na-klatke-piersiowa-z-jednym-otworem,product,Pas Torako na klatkę piersiową z jednym otworem
@@ -193,6 +199,7 @@ legacy_id,legacy_name,target,basis,matched
 9629,AT51027/CA820G CHODZIK TRÓJKOŁOWY STALOWY,/products/chodzik-trojkolowy-stalowy-at51027,product,Chodzik trójkołowy stalowy AT51027
 9635,AT51108 (CA853L) - LASKA DLA NIEWIDOMYCH,/products/laska-dla-niewidomych-at51108,product,Laska dla niewidomych AT51108
 9724,KD MED 116 obuwie damskie Eldan,/products/kd-med-116-wygodne-skorzane-trampki-damskie-kd-med-116,product,wygodne skórzane trampki damskie KD MED 116
+9832,ACTIV Cleaner Lotion Spray 200 ml,/products/activ-cleaner-lotion-spray-200-ml,product,ACTIV - Cleaner Lotion Spray 200ml
 9879,KPU-2 INOX PU - Krzesełko prysznicowe uchylne,/categories/laweczki-nawannowe-i-stolki-prysznicowe,category,Opieka nad pacjentem > Produkty łazienkowe > ławeczki nawannowe i stołki prysznicowe
 9892,Śliniak nieprzemakalny PNSK 25x30,/categories/seni24-higiena-i-pielegnacja-specjalistyczna-produkty-higieniczne-i-ochronne-sliniaki-dla-doroslych,category,Opieka nad pacjentem > Produkty higieniczne i ochronne > Śliniaki dla dorosłych
 9893,Śliniak nieprzemakalny PNSK 47x55,/categories/seni24-higiena-i-pielegnacja-specjalistyczna-produkty-higieniczne-i-ochronne-sliniaki-dla-doroslych,category,Opieka nad pacjentem > Produkty higieniczne i ochronne > Śliniaki dla dorosłych
@@ -203,6 +210,7 @@ legacy_id,legacy_name,target,basis,matched
 9941,PODPÓRKA POD PLECY,/categories/podporki-pod-plecy-i-stoliki-przylozkowe,category,Opieka nad pacjentem > Środki pomocnicze > Podpórki pod plecy i stoliki przyłóżkowe
 9946,Chwytak LIM 65 cm,/categories/inne-podparcia-stojaki-na-kroplowke-chwytaki,category,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)"
 9947,Chwytak LIM 80 cm,/categories/inne-podparcia-stojaki-na-kroplowke-chwytaki,category,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)"
+9950,Venoflex Podkolanówki Damskie – FAST Laine,/products/venoflex-podkolanowki-damskie-fast-laine,product,Venoflex Podkolanówki Damskie – FAST Laine
 9982,Orteza palca AM-D-02,/products/orteza-palca-reki-am-d-02,product,Orteza palca ręki AM-D-02
 10062,Chwytak dla osób niepełnosprawnych RF-750/RF-751,/categories/inne-podparcia-stojaki-na-kroplowke-chwytaki,category,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)"
 10070,Kubek do picia,/categories/seni24-rehabilitacja-i-likwidacja-barier-pomoce-codzienne,category,Rehabilitacja i ćwiczenia > Rehabilitacja i likwidacja barier > Pomoce codzienne
@@ -248,6 +256,7 @@ legacy_id,legacy_name,target,basis,matched
 10505,VCTP0031 Nasadka z poręczami,/categories/nasadki-toaletowe,category,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Nasadki toaletowe
 10536,Wkłady workowe jednorazowe Flovac 2 litr,/categories/ssaki-elektryczne,category,Sprzęt diagnostyczny i medyczny > Elektromedycyna > Ssaki elektryczne
 10558,Nasadka zimowa do kul i lasek,/categories/akcesoria-do-kul-i-lasek,category,Mobilność i transport > Akcesoria do kul i lasek
+10628,Timago H011 STOLIK Stolik do wózka inwalidzkiego,/products/stolik-do-wozka-inwalidzkiego,product,TABLE - Stolik do wózka inwalidzkiego - Timago
 10630,MAJOR Wielofunkcyjny rehabilitacyjny fotelik samochodowy,/products/rehabilitacyjny-fotelik-samochodowy-major-9-36-kg,product,Rehabilitacyjny fotelik samochodowy - Major
 10631,Fotelik rehabilitacyjny CO-PILOT,/categories/foteliki-samochodowe,category,Opieka nad pacjentem > Rehabilitacja dziecięca - foteliki / wózki rehabilitacyjne > Foteliki samochodowe
 10632,HERCULES XL Rehabilitacyjny fotelik samochodowy,/categories/foteliki-samochodowe,category,Opieka nad pacjentem > Rehabilitacja dziecięca - foteliki / wózki rehabilitacyjne > Foteliki samochodowe
@@ -295,6 +304,7 @@ legacy_id,legacy_name,target,basis,matched
 11050,Peruka z włosa naturalnego Alizee M - X - 25cm kolor 10,/products/peruka-naturalna-alizee-x-25cm-8-10-16,product,Peruka naturalna słowiańska włosy dziewicze ciemny blond 25cm ALIZEE X 8/10/16
 11133,Zestaw HIT! - Szampon i Serum,/products/hit-zestaw-kosmetykow-wspomagajace-wzrost-wlosow-oraz-zapobiegajace-ich-wypadaniu,product,Zestaw HIT! (szampon+serum)
 11166,Aero Spacer - Komora inhalacyjna AS175 dla dzieci,/categories/nebulizatory-inhalatory,category,Sprzęt diagnostyczny i medyczny > Tlenoterapia > Nebulizatory (inhalatory)
+11171,Thuasne Biustonosz protetyczny KLAUDIA,/products/thuasne-biustonosz-protetyczny-klaudia,product,Thuasne Biustonosz protetyczny KLAUDIA
 11195,"Silima® Classic - asymetryczna, anatomicznie porfilowana",/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
 11196,Silima® soft & light SUPER SOFT,/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
 11198,Silima® soft & light asymetryczna,/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
