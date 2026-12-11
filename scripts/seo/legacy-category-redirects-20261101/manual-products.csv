@@ -36,6 +36,7 @@ legacy_id,legacy_name,target,basis,matched
 1388,Reh4mat ORTEZA STAWU KOLANOWEGO EB-SK/2RA,/products/orteza-stawu-kolanowego-z-szynami-2ra-i-wzmocnieniem-acl-profit-eb-sk2ra,product,Orteza kończyny dolnej EB-SK/2RA SZARY
 1393,Reh4mat ORTEZA STAWU KOLANOWEGO EB-SK/A SZARY,/products/orteza-stawu-kolanowego-z-szynami-elastycznymi-i-wzmocnieniem-acl-profit-eb-ska,product,Orteza kończyny dolnej EB-SK/A SZARY
 1412,Reh4mat ORTEZA STAWU SKOKOWEGO AFO AM-ASS-OS,/products/aparat-na-opadajaca-stope-carbon-am-ass-os,product,ORTEZA STOPY I STAWU SKOKOWEGO AM-ASS-OS
+1428,Reh4mat ORTEZA STAWU SKOKOWEGO AM-OSS-07,/products/orteza-kostki-am-oss-07,product,Orteza kostki AM-OSS-07 | Reh4Mat
 1431,Eldan obuwie damskie KD MED 27,/products/kd-med-27-zakryte-klapki-skorzane-z-regulacja-kd-med-27,product,zakryte klapki skórzane z regulacją KD MED 27
 1446,Reh4mat ORTEZA PODUDZIA AS-PU-02,/products/orteza-nogi-as-pu-02,product,Orteza kończyny dolnej AS-PU-02
 1463,Ormesa Obi wózek inwalidzki dla dzieci,/products/wozek-spacerowy-obi,product,Obi wózek inwalidzki spacerowy Ormesa
@@ -124,6 +125,9 @@ legacy_id,legacy_name,target,basis,matched
 3926,Eldan Bluza medyczna Sonia krótki rękaw,/products/121-bluza-kosmetyczna-damska-z-krotkim-rekawem-sonia,product,bluza kosmetyczna damska z krótkim rękawem SONIA
 3964,Eldan Fartuch medyczny MAJA rękaw 3/4,/products/301-farmaceutyczny-fartuch-damski-z-rekawem-34-maja,product,farmaceutyczny fartuch damski z rękawem 3/4 MAJA
 4216,Apolonia FA 47.1 męski Fartuch medyczny,/products/fartuch-medyczny-meski-bialy-fa-47-dlugi-rekaw-premium,product,"Fartuch medyczny męski biały FA 47, długi rękaw, Premium"
+4304,Ossur REBOUND FOOT-UP Orteza na opadającą stopę,/products/foot-up-orteza-na-opadajaca-stope,product,FOOT-UP® Orteza na opadającą stopę
+4314,Lombax Original wys 26 cm Pas Thuasne,/products/lombax-original-wys-26-cm-pas-thuasne,product,Lombax Original wys 26 cm Pas Thuasne
+4316,Lomba Fix Orteza lędźwiowo- krzyżowa Thuasne,/products/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne,product,Lomba Fix Orteza lędźwiowo- krzyżowa Thuasne
 4327,DYNABELT Pas lędźwiowo-brzuszny Wys: 33 cm,/products/dynabelt-pas-ledzwiowo-brzuszny-wys-33-cm,product,DYNABELT Pas lędźwiowo-brzuszny Wys: 33 cm
 4359,OSSUR UNLOADER ONE Z TARCZĄ SMARTDOS Orteza kolana,/products/ossur-unloader-one-z-tarcza-smartdos-orteza-kolana,product,OSSUR UNLOADER ONE Z TARCZĄ SMARTDOS Orteza kolana
 4361,Kołnierz MIAMI J,/products/kolnierz-miami-j,product,Kołnierz MIAMI J
@@ -134,7 +138,11 @@ legacy_id,legacy_name,target,basis,matched
 4419,Emo Lumback Flex FJ100 Pas krzyżowo-lędźwiowy,/products/emo-lumback-flex-fj100-pas-krzyzowo-ledzwiowy,product,Emo Lumback Flex FJ100 Pas krzyżowo-lędźwiowy
 4441,Orteza ósemkowa obojczyka AM-TX-05,/products/orteza-tulowia-am-tx-05,product,Orteza tułowia AM-TX-05
 4449,Sok Tahitian Noni 1 litr,/products/sok-tahitian-noni-1-litr,product,Sok Tahitian Noni 1 litr
+4475,Genu Dynastab orteza stawu kolanowego Thuasne,/products/genu-dynastab-orteza-stawu-kolanowego-thuasne,product,Genu Dynastab orteza stawu kolanowego Thuasne
 4477,Genu Ligaflex® orteza otwarta Thuasne,/products/genu-ligaflex-orteza-otwarta-thuasne,product,Genu Ligaflex® orteza otwarta Thuasne
+4478,Genu Ligaflex® ROM orteza otwarta kolana,/products/genu-ligaflex-rom-orteza-otwarta-kolana,product,Genu Ligaflex® ROM orteza otwarta kolana
+4491,Silistab® Genu orteza rzepki otwarta Thuasne,/products/silistab-genu-orteza-rzepki-otwarta-thuasne,product,Silistab® Genu orteza rzepki otwarta Thuasne
+4509,Silistab® Achillo orteza stawu skokowego,/products/silistab-achillo-orteza-stawu-skokowego,product,Silistab® Achillo orteza stawu skokowego
 4567,Spinomed Orteza korekcyjna pleców MEDI,/products/spinomed-orteza-korekcyjna-plecow-medi,product,Spinomed Orteza korekcyjna pleców MEDI
 4572,Medi CTS Orteza nadgarstka z szyną na palce,/products/medi-cts-orteza-nadgarstka,product,medi CTS
 4579,Compact Pro Post Op Knee ORTEZA POOPERACYJNA,/products/compact-pro-post-op-knee-orteza-pooperacyjna,product,Compact Pro Post Op Knee ORTEZA POOPERACYJNA
@@ -233,9 +241,17 @@ legacy_id,legacy_name,target,basis,matched
 7496,"Coban - bandaż samoprzylegający CIELISTY 5cmx4,5m",/products/coban-opaska-samoprzylepna,product,Bandaż samoprzylepny elastyczny Coban 3M
 7501,Poliestrowa pończocha podgipsowa 3M Stockinet w rolce 5cm,/products/poliestrowa-ponczocha-podgipsowa-3m-stockinet-w-rolce,product,do MS06 Poliestrowa pończocha podgipsowa 3M Stockinet w rolce
 7507,Syntetyczny podkład podgipsowy w rolce – WATA SYNTETYCZNA 6cm,/products/syntetyczny-podklad-podgipsowy-w-rolce-wata-syntetyczna,product,do PDG-20 Syntetyczny podkład podgipsowy w rolce – WATA SYNTETYCZNA
+7563,Neox S-04 Stabilizator stawu skokowego z usztywnieniami,/products/stabilizator-stawu-skokowego-z-usztywnieniami-neox-s-04,product,Stabilizator stawu skokowego z usztywnieniami Neox S-04
+7569,K-06 Stabilizator stawu kolanowego z szynami dwuosiowymi,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-neox-k-06,product,Stabilizator stawu kolanowego z szynami dwuosiowymi z regulacją kąta zgięcia (typ otwarty) Neox K-06
+7573,K-08 Stabilizator kolana z szynami elastycznymi,/products/stabilizator-stawu-kolanowego-z-szynami-elastycznymi-neox-k-08,product,Stabilizator stawu kolanowego z szynami elastycznymi Neox K-08
 7579,K-22 Stabilizator stawu kolanowego z szynami dwuosiowymi Air-FleX,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-typ-otwarty-air-flex-neox-k-22,product,Stabilizator stawu kolanowego z szynami dwuosiowymi (typ otwarty) AIR FLEX Neox K-22
 7580,K-23 Stabilizator stawu kolanowego z szynami dwuosiowymi,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-air-flex-neox-k-23,product,"Stabilizator stawu kolanowego z szynami dwuosiowymi, z regulacją kąta zgięcia (typ otwarty) AIR FLEX Neox K-23"
+7592,P-04 Pas lędźwiowy neoprenowy – wygrzewający,/products/pas-ledzwiowy-neoprenowy-wygrzewajacy-neox-p-04,product,Pas lędźwiowy neoprenowy wygrzewający Neox P-04
+7595,P-07 Pas lędźwiowo – krzyżowy roboczy,/products/pas-ledzwiowo-krzyzowy-roboczy-neox-p-07,product,Pas lędźwiowo-krzyżowy roboczy Neox P-07
+7599,P-11 Wysoka sznurówka półsztywna z podpaszkami,/products/wysoka-sznurowka-polsztywna-z-podpaszkami-neox-p-11,product,Wysoka sznurówka półsztywna z podpaszkami Neox P-11
+7600,P-20 Prostotrzymacz,/products/prostotrzymacz-ortopedyczny-neox-p-20,product,Prostotrzymacz ortopedyczny Neox P-20
 7601,Neox Pas brzuszny P-30 (30cm),/products/pas-brzuszny-30-cm-neox-p-30-30,product,Pas brzuszny 30 cm Neox P-30-30
+7608,N-05 Szyna na dłoń i przedramię,/products/szyna-na-dlon-i-przedramie-neox-n-05,product,Szyna na dłoń i przedramię Neox N-05
 7725,SKARPETY DEOMED BAMBOO,/products/skarpetki-dla-diabetykow-z-przedzy-bambusowej-deomed-bamboo,product,Skarpetki dla diabetyków z przędzy bambusowej DeoMed Bamboo
 7795,Orteza przedramienia AM-OSN-L-04,/products/orteza-przedramienia-am-osn-l-04,product,Orteza przedramienia AM-OSN-L-04
 7798,FIX-KG-14 PEDIATRYCZNA ORTEZA PALCÓW,/products/fix-kg-14-pediatryczna-orteza-palcow,product,FIX-KG-14 PEDIATRYCZNA ORTEZA PALCÓW
@@ -249,6 +265,7 @@ legacy_id,legacy_name,target,basis,matched
 7983,Nebulizator Med2000 model Cx1 Minimed,/products/nebulizator-med2000-model-cx1-minimed,product,Nebulizator Med2000 model Cx1 Minimed
 8088,SCROTUMFIX Suspensorium,/products/scrotumfix-suspensorium,product,SCROTUMFIX Suspensorium
 8117,ORTIMO DORSO Orteza nocna na opadającą stopę,/products/ortimo-dorso-orteza-nocna-na-opadajaca-stope,product,ORTIMO DORSO Orteza nocna na opadającą stopę
+8251,Stołek kąpielowy z przyssawkami do wanny,/products/stolek-kapielowy-z-przyssawkami-do-wanny,product,Stołek kąpielowy z przyssawkami do wanny
 8384,Łatwoślizg SLID PLUS z uchwytami na obwodzie,/products/herdegen-latwoslizg-podklad-nylonowy-pokryty-silikonem-z-uchwytami-na-obwodzie-slid-plus-9aaf1c7bc3b0,product,Łatwoślizg - podkład nylonowy pokryty silikonem z uchwytami na obwodzie (SLID PLUS)
 8438,Laska – parasolka,/products/laska-parasolka,product,Laska – parasolka
 8442,"Lampka bezpieczeństwa do kul, lasek i podpórek SILVERLUX",/products/lampka-bezpieczenstwa-do-kul-lasek-i-podporek-silverlux,product,"Lampka bezpieczeństwa do kul, lasek i podpórek SILVERLUX"
@@ -286,6 +303,7 @@ legacy_id,legacy_name,target,basis,matched
 9564,AT04601 Pas brzuszny,/products/pas-brzuszny-at04601,product,Pas brzuszny AT04601
 9629,AT51027/CA820G CHODZIK TRÓJKOŁOWY STALOWY,/products/chodzik-trojkolowy-stalowy-at51027,product,Chodzik trójkołowy stalowy AT51027
 9635,AT51108 (CA853L) - LASKA DLA NIEWIDOMYCH,/products/laska-dla-niewidomych-at51108,product,Laska dla niewidomych AT51108
+9721,Thuasne ROM-R Orteza pozabiegowa z ograniczeniem kąta zgięcia,/products/thuasne-rom-r-orteza-pozabiegowa-z-ograniczeniem-kata-zgiecia,product,Thuasne ROM-R Orteza pozabiegowa z ograniczeniem kąta zgięcia
 9724,KD MED 116 obuwie damskie Eldan,/products/kd-med-116-wygodne-skorzane-trampki-damskie-kd-med-116,product,wygodne skórzane trampki damskie KD MED 116
 9832,ACTIV Cleaner Lotion Spray 200 ml,/products/activ-cleaner-lotion-spray-200-ml,product,ACTIV - Cleaner Lotion Spray 200ml
 9876,Scalamobil iq S30 Schodołaz,/products/scalamobil-iq-s30-schodolaz,product,Scalamobil iq S30 Schodołaz
@@ -301,6 +319,7 @@ legacy_id,legacy_name,target,basis,matched
 9947,Chwytak LIM 80 cm,/categories/inne-podparcia-stojaki-na-kroplowke-chwytaki,category,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)"
 9950,Venoflex Podkolanówki Damskie – FAST Laine,/products/venoflex-podkolanowki-damskie-fast-laine,product,Venoflex Podkolanówki Damskie – FAST Laine
 9982,Orteza palca AM-D-02,/products/orteza-palca-reki-am-d-02,product,Orteza palca ręki AM-D-02
+10002,"Herdegen ADVANCE Kula inwalidzkia komfortowa,miękki uchwyt kolor",/products/herdegen-francuska-kula-lokciowa-advance-komfort-200-913-6f2cc7305259,product,Francuska kula łokciowa Advance komfort (200 913) | Herdegen
 10062,Chwytak dla osób niepełnosprawnych RF-750/RF-751,/categories/inne-podparcia-stojaki-na-kroplowke-chwytaki,category,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)"
 10070,Kubek do picia,/categories/seni24-rehabilitacja-i-likwidacja-barier-pomoce-codzienne,category,Rehabilitacja i ćwiczenia > Rehabilitacja i likwidacja barier > Pomoce codzienne
 10071,Ławeczka do wanny RF-851,/categories/laweczki-nawannowe-i-stolki-prysznicowe,category,Opieka nad pacjentem > Produkty łazienkowe > ławeczki nawannowe i stołki prysznicowe
@@ -401,6 +420,9 @@ legacy_id,legacy_name,target,basis,matched
 11133,Zestaw HIT! - Szampon i Serum,/products/hit-zestaw-kosmetykow-wspomagajace-wzrost-wlosow-oraz-zapobiegajace-ich-wypadaniu,product,Zestaw HIT! (szampon+serum)
 11166,Aero Spacer - Komora inhalacyjna AS175 dla dzieci,/categories/nebulizatory-inhalatory,category,Sprzęt diagnostyczny i medyczny > Tlenoterapia > Nebulizatory (inhalatory)
 11171,Thuasne Biustonosz protetyczny KLAUDIA,/products/thuasne-biustonosz-protetyczny-klaudia,product,Thuasne Biustonosz protetyczny KLAUDIA
+11172,Thuasne Biustonosz protetyczny MONIKA,/products/thuasne-biustonosz-protetyczny-monika,product,Thuasne Biustonosz protetyczny MONIKA
+11173,BIUSTONOSZ CARA,/products/biustonosz-cara,product,BIUSTONOSZ CARA
+11194,"Proteza piersi Silima® Classic - symetryczna, anatomicznie porfilowana",/products/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana,product,"Proteza piersi Silima® Classic - symetryczna, anatomicznie porfilowana"
 11195,"Silima® Classic - asymetryczna, anatomicznie porfilowana",/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
 11196,Silima® soft & light SUPER SOFT,/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
 11198,Silima® soft & light asymetryczna,/categories/protezy,category,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > PROTEZY
@@ -476,6 +498,7 @@ legacy_id,legacy_name,target,basis,matched
 12989,Mankiet obciążający H01,/categories/sprzet-rehabilitacyjny-akcesoria-do-rehabilitacji,category,Rehabilitacja i ćwiczenia > Sprzęt rehabilitacyjny > AKCESORIA DO REHABILITACJI
 12990,Mankiet obciążający H02,/categories/sprzet-rehabilitacyjny-akcesoria-do-rehabilitacji,category,Rehabilitacja i ćwiczenia > Sprzęt rehabilitacyjny > AKCESORIA DO REHABILITACJI
 12991,Mankiet obciążający H03,/categories/sprzet-rehabilitacyjny-akcesoria-do-rehabilitacji,category,Rehabilitacja i ćwiczenia > Sprzęt rehabilitacyjny > AKCESORIA DO REHABILITACJI
+13003,Pas lędźwiowo – krzyżowy P-12,/products/pas-ledzwiowo-krzyzowy-neox-p-12,product,Pas lędźwiowo-krzyżowy Neox P-12
 13017,Podstawa jezdna Kimba Home,/categories/rehabilitacja-dziecieca-foteliki-wozki-rehabilitacyjne,category,Opieka nad pacjentem > Rehabilitacja dziecięca - foteliki / wózki rehabilitacyjne
 13018,Avantgarde 4 DV,/categories/wozki-aktywne,category,Mobilność i transport > Wózki inwalidzkie > wózki aktywne
 13025,Osłona na palce MedSurgPro,/products/kapa-okrywajaca-na-palce-medsurge,product,Osłona na palce do buta MedSurg Pro

@@ -1369,14 +1369,14 @@ legacy_path,target,kind,reason
 /birillo-fotelik-rehabilitacyjny-id-2824,/categories/rehabilitacja,product,legacy product 2824 breadcrumb category 6
 /biustonosz-annabelle-72828-id-11180,/categories/protezy-piersi-biustonosze,product,legacy product 11180 name rule bras
 /biustonosz-annabelle-id-11180,/categories/protezy-piersi-biustonosze,product,legacy product 11180 name rule bras
-/biustonosz-cara-72997-id-11173,/categories/protezy-piersi-biustonosze,product,legacy product 11173 name rule bras
-/biustonosz-cara-id-11173,/categories/protezy-piersi-biustonosze,product,legacy product 11173 name rule bras
+/biustonosz-cara-72997-id-11173,/products/biustonosz-cara,product,legacy product 11173 manual product
+/biustonosz-cara-id-11173,/products/biustonosz-cara,product,legacy product 11173 manual product
 /biustonosz-diana-72668-id-11175,/categories/protezy-piersi-biustonosze,product,legacy product 11175 name rule bras
 /biustonosz-diana-id-11175,/categories/protezy-piersi-biustonosze,product,legacy product 11175 name rule bras
 /biustonosz-julie-72757-id-11179,/categories/protezy-piersi-biustonosze,product,legacy product 11179 name rule bras
 /biustonosz-julie-id-11179,/categories/protezy-piersi-biustonosze,product,legacy product 11179 name rule bras
 /biustonosz-klaudia-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
-/biustonosz-monika-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
+/biustonosz-monika-id-11172,/products/thuasne-biustonosz-protetyczny-monika,product,legacy product 11172 manual product
 /biustonosz-natalia-73175-id-11170,/categories/protezy-piersi-biustonosze,product,legacy product 11170 name rule bras
 /biustonosz-natalia-id-11170,/categories/protezy-piersi-biustonosze,product,legacy product 11170 name rule bras
 /biustonosz-sylvie-72910-id-11189,/categories/protezy-piersi-biustonosze,product,legacy product 11189 name rule bras
@@ -4276,8 +4276,8 @@ legacy_path,target,kind,reason
 /genesis-rotor-konczyn-dolnych-i-gornych-id-2988,/categories/sprzet-do-rehabilitacji-i-fizjoterapii,product,legacy product 2988 breadcrumb category 225
 /genu-control-orteza-kolana-thuasne-7857-01-25524-id-4480,/categories/kolano,product,legacy product 4480 breadcrumb category 209
 /genu-control-orteza-kolana-thuasne-7857-01-id-4480,/categories/kolano,product,legacy product 4480 breadcrumb category 209
-/genu-dynastab-orteza-stawu-kolanowego-thuasne-25481-id-4475,/categories/ortezy-i-stabilizatory,product,legacy product 4475 breadcrumb category 124
-/genu-dynastab-orteza-stawu-kolanowego-thuasne-id-4475,/categories/ortezy-i-stabilizatory,product,legacy product 4475 breadcrumb category 124
+/genu-dynastab-orteza-stawu-kolanowego-thuasne-25481-id-4475,/products/genu-dynastab-orteza-stawu-kolanowego-thuasne,product,legacy product 4475 manual product
+/genu-dynastab-orteza-stawu-kolanowego-thuasne-id-4475,/products/genu-dynastab-orteza-stawu-kolanowego-thuasne,product,legacy product 4475 manual product
 /genu-immo-0-orteza-stawu-kolanowego-25633-id-4495,/categories/ortezy-i-stabilizatory,product,legacy product 4495 breadcrumb category 124
 /genu-immo-0-orteza-stawu-kolanowego-id-4495,/categories/ortezy-i-stabilizatory,product,legacy product 4495 breadcrumb category 124
 /genu-immo-20-orteza-stawu-kolanowego-25640-id-4496,/categories/ortezy-i-stabilizatory,product,legacy product 4496 breadcrumb category 124
@@ -4286,8 +4286,8 @@ legacy_path,target,kind,reason
 /genu-ligaflex-orteza-otwarta-thuasne-id-4477,/products/genu-ligaflex-orteza-otwarta-thuasne,product,legacy product 4477 manual product
 /genu-ligaflex-orteza-zamknieta-thuasne-25482-id-4476,/categories/ortezy-i-stabilizatory,product,legacy product 4476 breadcrumb category 124
 /genu-ligaflex-orteza-zamknieta-thuasne-id-4476,/categories/ortezy-i-stabilizatory,product,legacy product 4476 breadcrumb category 124
-/genu-ligaflex-rom-orteza-otwarta-kolana-70211-id-4478,/categories/ortezy-i-stabilizatory,product,legacy product 4478 breadcrumb category 124
-/genu-ligaflex-rom-orteza-otwarta-kolana-id-4478,/categories/ortezy-i-stabilizatory,product,legacy product 4478 breadcrumb category 124
+/genu-ligaflex-rom-orteza-otwarta-kolana-70211-id-4478,/products/genu-ligaflex-rom-orteza-otwarta-kolana,product,legacy product 4478 manual product
+/genu-ligaflex-rom-orteza-otwarta-kolana-id-4478,/products/genu-ligaflex-rom-orteza-otwarta-kolana,product,legacy product 4478 manual product
 /genu-ligaflex-rom-orteza-zamknieta-kolana-25523-id-4479,/categories/ortezy-i-stabilizatory,product,legacy product 4479 breadcrumb category 124
 /genu-ligaflex-rom-orteza-zamknieta-kolana-id-4479,/categories/ortezy-i-stabilizatory,product,legacy product 4479 breadcrumb category 124
 /genu-pro-comfort-orteza-rzepki-thuasne-25621-id-4493,/categories/ortezy-i-stabilizatory,product,legacy product 4493 breadcrumb category 124
@@ -4535,8 +4535,8 @@ legacy_path,target,kind,reason
 /hercules-xl-rehabilitacyjny-fotelik-samochodowy-82203-id-10632,/categories/foteliki-samochodowe,product,legacy product 10632 manual category
 /hercules-xl-rehabilitacyjny-fotelik-samochodowy-id-10632,/categories/foteliki-samochodowe,product,legacy product 10632 manual category
 /herdegen-570806-rama-asekuracyjna-do-sedesu-z-4-podporami-id-2348,/categories/sprzet-pomocniczy-i-sanitarny,product,legacy product 2348 breadcrumb category 147
-/herdegen-advance-kula-inwalidzkia-komfortowamiekki-uchwyt-kolor-86945-id-10002,/categories/kule-laski-trojnogi-i-czwornogi,product,legacy product 10002 breadcrumb category 39
-/herdegen-advance-kula-inwalidzkia-komfortowamiekki-uchwyt-kolor-id-10002,/categories/kule-laski-trojnogi-i-czwornogi,product,legacy product 10002 breadcrumb category 39
+/herdegen-advance-kula-inwalidzkia-komfortowamiekki-uchwyt-kolor-86945-id-10002,/products/herdegen-francuska-kula-lokciowa-advance-komfort-200-913-6f2cc7305259,product,legacy product 10002 manual product
+/herdegen-advance-kula-inwalidzkia-komfortowamiekki-uchwyt-kolor-id-10002,/products/herdegen-francuska-kula-lokciowa-advance-komfort-200-913-6f2cc7305259,product,legacy product 10002 manual product
 /herdegen-clipper-i-nasadka-toaletowa-id-1286,/categories/sprzet-pomocniczy-i-sanitarny,product,legacy product 1286 breadcrumb category 147
 /herdegen-clipper-ii-nasadka-toaletowa-id-1287,/categories/sprzet-pomocniczy-i-sanitarny,product,legacy product 1287 breadcrumb category 147
 /herdegen-clipper-iii-nasadka-toaletowa-klapa-id-1288,/categories/sprzet-pomocniczy-i-sanitarny,product,legacy product 1288 breadcrumb category 147
@@ -4756,12 +4756,12 @@ legacy_path,target,kind,reason
 /k-04-stabilizator-kolana-z-szynami-z-regulacja-zamkniety-id-7567,/categories/kolano,product,legacy product 7567 breadcrumb category 209
 /k-05-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44394-id-7568,/categories/kolano,product,legacy product 7568 breadcrumb category 209
 /k-05-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7568,/categories/kolano,product,legacy product 7568 breadcrumb category 209
-/k-06-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44400-id-7569,/categories/kolano,product,legacy product 7569 breadcrumb category 209
-/k-06-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7569,/categories/kolano,product,legacy product 7569 breadcrumb category 209
+/k-06-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44400-id-7569,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-neox-k-06,product,legacy product 7569 manual product
+/k-06-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7569,/products/stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-z-regulacja-kata-zgiecia-typ-otwarty-neox-k-06,product,legacy product 7569 manual product
 /k-07-lekki-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44402-id-7570,/categories/kolano,product,legacy product 7570 breadcrumb category 209
 /k-07-lekki-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7570,/categories/kolano,product,legacy product 7570 breadcrumb category 209
-/k-08-stabilizator-kolana-z-szynami-elastycznymi-44414-id-7573,/categories/kolano,product,legacy product 7573 breadcrumb category 209
-/k-08-stabilizator-kolana-z-szynami-elastycznymi-id-7573,/categories/kolano,product,legacy product 7573 breadcrumb category 209
+/k-08-stabilizator-kolana-z-szynami-elastycznymi-44414-id-7573,/products/stabilizator-stawu-kolanowego-z-szynami-elastycznymi-neox-k-08,product,legacy product 7573 manual product
+/k-08-stabilizator-kolana-z-szynami-elastycznymi-id-7573,/products/stabilizator-stawu-kolanowego-z-szynami-elastycznymi-neox-k-08,product,legacy product 7573 manual product
 /k-09-stabilizator-stawu-kolanowego-ze-stabilizacja-rzepki-id-7571,/categories/kolano,product,legacy product 7571 breadcrumb category 264
 /k-10-dlugi-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-44406-id-7572,/categories/kolano,product,legacy product 7572 breadcrumb category 209
 /k-10-dlugi-stabilizator-stawu-kolanowego-z-szynami-dwuosiowymi-id-7572,/categories/kolano,product,legacy product 7572 breadcrumb category 209
@@ -5505,7 +5505,7 @@ legacy_path,target,kind,reason
 /kula-inwalidzka-progress-i-id-5327,/categories/rehabilitacja,product,legacy product 5327 breadcrumb category 6
 /kula-inwalidzka-progress-ii-zamknieta-i-ruchoma-obejma-lokciowa-id-8422,/categories/rehabilitacja,product,legacy product 8422 breadcrumb category 6
 /kula-inwalidzka-tiki-dla-dzieci-pomaranczowo-granatowa-id-8424,/categories/rehabilitacja,product,legacy product 8424 breadcrumb category 6
-/kula-inwalidzkia-advance-komfortowa-miekki-uchwyt-id-10002,/categories/kule-laski-trojnogi-i-czwornogi,product,legacy product 10002 breadcrumb category 39
+/kula-inwalidzkia-advance-komfortowa-miekki-uchwyt-id-10002,/products/herdegen-francuska-kula-lokciowa-advance-komfort-200-913-6f2cc7305259,product,legacy product 10002 manual product
 /kula-lokciowa-id-2638,/categories/rehabilitacja,product,legacy product 2638 breadcrumb category 6
 /kula-lokciowa-id-2639,/categories/rehabilitacja,product,legacy product 2639 breadcrumb category 6
 /kula-lokciowa-z-podwojna-regulacja-rf-210-id-10035,/categories/kule-laski-trojnogi-i-czwornogi,product,legacy product 10035 breadcrumb category 39
@@ -5825,8 +5825,8 @@ legacy_path,target,kind,reason
 /lomba-cross-activity-pas-wys-21cm-pas-thuasne-id-4311,/categories/ortezy-i-stabilizatory,product,legacy product 4311 breadcrumb category 124
 /lomba-cross-orteza-ledzwiowa-stabilizujaca-48081-id-8215,/categories/ortezy-i-stabilizatory,product,legacy product 8215 breadcrumb category 124
 /lomba-cross-orteza-ledzwiowa-stabilizujaca-id-8215,/categories/ortezy-i-stabilizatory,product,legacy product 8215 breadcrumb category 124
-/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne-24641-id-4316,/categories/ortezy-i-stabilizatory,product,legacy product 4316 breadcrumb category 124
-/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne-id-4316,/categories/ortezy-i-stabilizatory,product,legacy product 4316 breadcrumb category 124
+/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne-24641-id-4316,/products/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne,product,legacy product 4316 manual product
+/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne-id-4316,/products/lomba-fix-orteza-ledzwiowo-krzyzowa-thuasne,product,legacy product 4316 manual product
 /lomba-stab-wysokosc-21-cm-thuasne-7099-id-2708,/categories/rehabilitacja,product,legacy product 2708 breadcrumb category 6
 /lomba-stab-wysokosc-21-cm-thuasne-id-2708,/categories/rehabilitacja,product,legacy product 2708 breadcrumb category 6
 /lomba-stab-wysokosc-26-cm-thuasne-id-2709,/categories/kregoslup-i-tulow,product,legacy product 2709 breadcrumb category 140
@@ -5853,8 +5853,8 @@ legacy_path,target,kind,reason
 /lombax-activity-orteza-ledzwiowo-krzyzowa-id-4315,/categories/ortezy-i-stabilizatory,product,legacy product 4315 breadcrumb category 124
 /lombax-original-wys-21-cm-pas-thuasne-24630-id-4313,/categories/ortezy-i-stabilizatory,product,legacy product 4313 breadcrumb category 124
 /lombax-original-wys-21-cm-pas-thuasne-id-4313,/categories/ortezy-i-stabilizatory,product,legacy product 4313 breadcrumb category 124
-/lombax-original-wys-26-cm-pas-thuasne-24631-id-4314,/categories/ortezy-i-stabilizatory,product,legacy product 4314 breadcrumb category 124
-/lombax-original-wys-26-cm-pas-thuasne-id-4314,/categories/ortezy-i-stabilizatory,product,legacy product 4314 breadcrumb category 124
+/lombax-original-wys-26-cm-pas-thuasne-24631-id-4314,/products/lombax-original-wys-26-cm-pas-thuasne,product,legacy product 4314 manual product
+/lombax-original-wys-26-cm-pas-thuasne-id-4314,/products/lombax-original-wys-26-cm-pas-thuasne,product,legacy product 4314 manual product
 /london-b-257-turban-dla-osob-po-chemioterapii-id-8814,/categories/turbany,product,legacy product 8814 breadcrumb category 241
 /london-orteza-odciazajaca-przodostopie-id-2511,/products/fiorgentz-london-but-odciazajacy-przodostopie,product,legacy product 2511 manual product
 /lotion-do-ciala-seni-care-500ml-id-2075,/categories/seni24-higiena-i-pielegnacja-specjalistyczna,product,legacy product 2075 breadcrumb category 71
@@ -6965,7 +6965,7 @@ legacy_path,target,kind,reason
 /n-03-stabilizator-nadgarstka-z-szynami-id-7606,/categories/nadgarstek-i-dlon,product,legacy product 7606 breadcrumb category 215
 /n-04-stabilizator-nadgarstka-i-kciuka-z-szynami-44587-id-7607,/categories/nadgarstek-i-dlon,product,legacy product 7607 breadcrumb category 215
 /n-04-stabilizator-nadgarstka-i-kciuka-z-szynami-id-7607,/categories/nadgarstek-i-dlon,product,legacy product 7607 breadcrumb category 215
-/n-05-szyna-na-dlon-i-przedramie-id-7608,/categories/nadgarstek-i-dlon,product,legacy product 7608 breadcrumb category 212
+/n-05-szyna-na-dlon-i-przedramie-id-7608,/products/szyna-na-dlon-i-przedramie-neox-n-05,product,legacy product 7608 manual product
 /n-06-stabilizator-nadgarstka-z-szynami-44589-id-7609,/categories/nadgarstek-i-dlon,product,legacy product 7609 breadcrumb category 215
 /n-06-stabilizator-nadgarstka-z-szynami-id-7609,/categories/nadgarstek-i-dlon,product,legacy product 7609 breadcrumb category 215
 /n-07-stabilizator-nadgarstka-i-kciuka-74031-id-7610,/categories/nadgarstek-i-dlon,product,legacy product 7610 breadcrumb category 215
@@ -7052,7 +7052,7 @@ legacy_path,target,kind,reason
 /neox-pas-brzuszny-p-30-21cm-44573-id-7603,/categories/kregoslup-i-tulow,product,legacy product 7603 breadcrumb category 140
 /neox-pas-brzuszny-p-30-24cm-44567-id-7602,/categories/kregoslup-i-tulow,product,legacy product 7602 breadcrumb category 140
 /neox-pas-brzuszny-p-30-30cm-44562-id-7601,/products/pas-brzuszny-30-cm-neox-p-30-30,product,legacy product 7601 manual product
-/neox-s-04-stabilizator-stawu-skokowego-z-usztywnieniami-44369-id-7563,/categories/kostka-i-stopa,product,legacy product 7563 breadcrumb category 211
+/neox-s-04-stabilizator-stawu-skokowego-z-usztywnieniami-44369-id-7563,/products/stabilizator-stawu-skokowego-z-usztywnieniami-neox-s-04,product,legacy product 7563 manual product
 /netti-4u-comfort-ce-plus-wozek-inwalidzki-reczny-28950-id-5478,/categories/wozki-inwalidzkie,product,legacy product 5478 breadcrumb category 126
 /netti-4u-comfort-ce-plus-wozek-inwalidzki-reczny-id-5478,/categories/wozki-inwalidzkie,product,legacy product 5478 breadcrumb category 126
 /neurotemblak-t-03-id-7626,/categories/bark-i-ramie,product,legacy product 7626 breadcrumb category 219
@@ -8221,7 +8221,7 @@ legacy_path,target,kind,reason
 /ossur-php-pa-patriot-adult-collar-kolnierz-ortopedyczny-id-4365,/categories/szyja,product,legacy product 4365 breadcrumb category 139
 /ossur-php-pp-patriot-pediatric-collar-kolnierz-ortopedyczny-dla-dzieci-id-4364,/categories/szyja,product,legacy product 4364 breadcrumb category 139
 /ossur-rebound-diabetic-walker-but-typu-walker-25073-id-4383,/categories/kostka-i-stopa,product,legacy product 4383 breadcrumb category 221
-/ossur-rebound-foot-up-orteza-na-opadajaca-stope-24566-id-4304,/categories/kostka-i-stopa,product,legacy product 4304 breadcrumb category 223
+/ossur-rebound-foot-up-orteza-na-opadajaca-stope-24566-id-4304,/products/foot-up-orteza-na-opadajaca-stope,product,legacy product 4304 manual product
 /ossur-unloader-one-z-tarcza-smartdos-orteza-kolana-24858-id-4359,/products/ossur-unloader-one-z-tarcza-smartdos-orteza-kolana,product,legacy product 4359 manual product
 /ostofix-pas-stomijny-wysokosc-27cm-47597-id-8086,/categories/kregoslup-i-tulow,product,legacy product 8086 breadcrumb category 140
 /ostofix-pas-stomijny-wysokosc-27cm-id-8086,/categories/kregoslup-i-tulow,product,legacy product 8086 breadcrumb category 140
@@ -8313,24 +8313,24 @@ legacy_path,target,kind,reason
 /p-02-pas-ledzwiowo-krzyzowy-id-7590,/categories/kregoslup-i-tulow,product,legacy product 7590 breadcrumb category 140
 /p-03-wysoka-sznurowka-polsztywna-44503-id-7591,/categories/kregoslup-i-tulow,product,legacy product 7591 breadcrumb category 140
 /p-03-wysoka-sznurowka-polsztywna-id-7591,/categories/kregoslup-i-tulow,product,legacy product 7591 breadcrumb category 140
-/p-04-pas-ledzwiowy-neoprenowy-wygrzewajacy-44506-id-7592,/categories/kregoslup-i-tulow,product,legacy product 7592 breadcrumb category 140
-/p-04-pas-ledzwiowy-neoprenowy-wygrzewajacy-id-7592,/categories/kregoslup-i-tulow,product,legacy product 7592 breadcrumb category 140
+/p-04-pas-ledzwiowy-neoprenowy-wygrzewajacy-44506-id-7592,/products/pas-ledzwiowy-neoprenowy-wygrzewajacy-neox-p-04,product,legacy product 7592 manual product
+/p-04-pas-ledzwiowy-neoprenowy-wygrzewajacy-id-7592,/products/pas-ledzwiowy-neoprenowy-wygrzewajacy-neox-p-04,product,legacy product 7592 manual product
 /p-05-pas-ledzwiowy-neoprenowy-poporodowy-44513-id-7593,/categories/kregoslup-i-tulow,product,legacy product 7593 breadcrumb category 140
 /p-05-pas-ledzwiowy-neoprenowy-poporodowy-id-7593,/categories/kregoslup-i-tulow,product,legacy product 7593 breadcrumb category 140
 /p-06-pas-ledzwiowy-neoprenowy-poporodowy-44516-id-7594,/categories/kregoslup-i-tulow,product,legacy product 7594 breadcrumb category 140
 /p-06-pas-ledzwiowy-neoprenowy-poporodowy-id-7594,/categories/kregoslup-i-tulow,product,legacy product 7594 breadcrumb category 140
-/p-07-pas-ledzwiowo-krzyzowy-roboczy-44527-id-7595,/categories/kregoslup-i-tulow,product,legacy product 7595 breadcrumb category 140
-/p-07-pas-ledzwiowo-krzyzowy-roboczy-id-7595,/categories/kregoslup-i-tulow,product,legacy product 7595 breadcrumb category 140
+/p-07-pas-ledzwiowo-krzyzowy-roboczy-44527-id-7595,/products/pas-ledzwiowo-krzyzowy-roboczy-neox-p-07,product,legacy product 7595 manual product
+/p-07-pas-ledzwiowo-krzyzowy-roboczy-id-7595,/products/pas-ledzwiowo-krzyzowy-roboczy-neox-p-07,product,legacy product 7595 manual product
 /p-08-pas-ledzwiowo-krzyzowy-cross-44532-id-7596,/categories/kregoslup-i-tulow,product,legacy product 7596 breadcrumb category 140
 /p-08-pas-ledzwiowo-krzyzowy-cross-id-7596,/categories/kregoslup-i-tulow,product,legacy product 7596 breadcrumb category 140
 /p-09-wysoka-sznurowka-polsztywna-cross-44539-id-7597,/categories/kregoslup-i-tulow,product,legacy product 7597 breadcrumb category 140
 /p-09-wysoka-sznurowka-polsztywna-cross-id-7597,/categories/kregoslup-i-tulow,product,legacy product 7597 breadcrumb category 140
 /p-10-wysoka-sznurowka-polsztywna-z-podpaszkami-44542-id-7598,/categories/kregoslup-i-tulow,product,legacy product 7598 breadcrumb category 140
 /p-10-wysoka-sznurowka-polsztywna-z-podpaszkami-id-7598,/categories/kregoslup-i-tulow,product,legacy product 7598 breadcrumb category 140
-/p-11-wysoka-sznurowka-polsztywna-z-podpaszkami-44547-id-7599,/categories/kregoslup-i-tulow,product,legacy product 7599 breadcrumb category 140
-/p-11-wysoka-sznurowka-polsztywna-z-podpaszkami-id-7599,/categories/kregoslup-i-tulow,product,legacy product 7599 breadcrumb category 140
-/p-20-prostotrzymacz-44555-id-7600,/categories/kregoslup-i-tulow,product,legacy product 7600 breadcrumb category 237
-/p-20-prostotrzymacz-id-7600,/categories/kregoslup-i-tulow,product,legacy product 7600 breadcrumb category 237
+/p-11-wysoka-sznurowka-polsztywna-z-podpaszkami-44547-id-7599,/products/wysoka-sznurowka-polsztywna-z-podpaszkami-neox-p-11,product,legacy product 7599 manual product
+/p-11-wysoka-sznurowka-polsztywna-z-podpaszkami-id-7599,/products/wysoka-sznurowka-polsztywna-z-podpaszkami-neox-p-11,product,legacy product 7599 manual product
+/p-20-prostotrzymacz-44555-id-7600,/products/prostotrzymacz-ortopedyczny-neox-p-20,product,legacy product 7600 manual product
+/p-20-prostotrzymacz-id-7600,/products/prostotrzymacz-ortopedyczny-neox-p-20,product,legacy product 7600 manual product
 /p-pof-but-pooperacyjny-z-podeszwa-miekka-61269-id-9708,/categories/rehabilitacja,product,legacy product 9708 breadcrumb category 6
 /p-pof-but-pooperacyjny-z-podeszwa-miekka-id-9708,/categories/rehabilitacja,product,legacy product 9708 breadcrumb category 6
 /p-por-but-pooperacyjny-z-podeszwa-twarda-61277-id-9709,/categories/rehabilitacja,product,legacy product 9709 breadcrumb category 6
@@ -8559,8 +8559,8 @@ legacy_path,target,kind,reason
 /pas-ledzwiowo-krzyzowy-orteza-lumback-fj203-id-4423,/categories/ortezy-i-stabilizatory,product,legacy product 4423 breadcrumb category 124
 /pas-ledzwiowo-krzyzowy-orteza-lumback-fj204-25246-id-4424,/categories/ortezy-i-stabilizatory,product,legacy product 4424 breadcrumb category 124
 /pas-ledzwiowo-krzyzowy-orteza-lumback-fj204-id-4424,/categories/ortezy-i-stabilizatory,product,legacy product 4424 breadcrumb category 124
-/pas-ledzwiowo-krzyzowy-p-12-83460-id-13003,/categories/kregoslup-i-tulow,product,legacy product 13003 breadcrumb category 140
-/pas-ledzwiowo-krzyzowy-p-12-id-13003,/categories/kregoslup-i-tulow,product,legacy product 13003 breadcrumb category 140
+/pas-ledzwiowo-krzyzowy-p-12-83460-id-13003,/products/pas-ledzwiowo-krzyzowy-neox-p-12,product,legacy product 13003 manual product
+/pas-ledzwiowo-krzyzowy-p-12-id-13003,/products/pas-ledzwiowo-krzyzowy-neox-p-12,product,legacy product 13003 manual product
 /pas-ledzwiowo-krzyzowy-porostrap-60754-id-9483,/categories/ortezy-i-stabilizatory,product,legacy product 9483 breadcrumb category 124
 /pas-ledzwiowo-krzyzowy-porostrap-id-9483,/categories/ortezy-i-stabilizatory,product,legacy product 9483 breadcrumb category 124
 /pas-ledzwiowo-krzyzowy-z-4-wzmocnieniami-37802-id-6555,/categories/ortezy-i-stabilizatory,product,legacy product 6555 breadcrumb category 124
@@ -10150,8 +10150,8 @@ legacy_path,target,kind,reason
 /protecttoe-spreader-wkladki-silikonowe-id-4813,/categories/rehabilitacja,product,legacy product 4813 breadcrumb category 6
 /protectwalker-boot-orteza-z-regulacja-27234-id-4788,/categories/ortezy-i-stabilizatory,product,legacy product 4788 breadcrumb category 124
 /protectwalker-boot-orteza-z-regulacja-id-4788,/categories/ortezy-i-stabilizatory,product,legacy product 4788 breadcrumb category 124
-/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana-73627-id-11194,/categories/protezy-piersi-biustonosze,product,legacy product 11194 name rule bras
-/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana-id-11194,/categories/protezy-piersi-biustonosze,product,legacy product 11194 name rule bras
+/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana-73627-id-11194,/products/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana,product,legacy product 11194 manual product
+/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana-id-11194,/products/proteza-piersi-silima-classic-symetryczna-anatomicznie-porfilowana,product,legacy product 11194 manual product
 /proteza-piersi-silima-direct-przylepna-lekka-73407-id-11200,/categories/protezy-piersi-biustonosze,product,legacy product 11200 name rule bras
 /proteza-piersi-silima-direct-przylepna-lekka-id-11200,/categories/protezy-piersi-biustonosze,product,legacy product 11200 name rule bras
 /proteza-piersi-silima-softform-tymczasowa-pooperacyjna-73396-id-11201,/categories/protezy-piersi-biustonosze,product,legacy product 11201 name rule bras
@@ -10437,7 +10437,7 @@ legacy_path,target,kind,reason
 /rebound-diabetic-walker-but-typu-walker-id-4383,/categories/kostka-i-stopa,product,legacy product 4383 breadcrumb category 221
 /rebound-dual-orteza-kolana-25007-id-4377,/categories/kolano,product,legacy product 4377 breadcrumb category 209
 /rebound-dual-orteza-kolana-id-4377,/categories/kolano,product,legacy product 4377 breadcrumb category 209
-/rebound-foot-up-orteza-na-opadajaca-stope-id-4304,/categories/kostka-i-stopa,product,legacy product 4304 breadcrumb category 223
+/rebound-foot-up-orteza-na-opadajaca-stope-id-4304,/products/foot-up-orteza-na-opadajaca-stope,product,legacy product 4304 manual product
 /rebound-hip-orteza-stawu-biodrowego-24984-id-4374,/categories/biodro-udo-i-podudzie,product,legacy product 4374 breadcrumb category 207
 /rebound-hip-orteza-stawu-biodrowego-id-4374,/categories/biodro-udo-i-podudzie,product,legacy product 4374 breadcrumb category 207
 /rebound-knee-brace-orteza-stawu-kolanowego-25040-id-4381,/categories/kolano,product,legacy product 4381 breadcrumb category 209
@@ -10656,8 +10656,8 @@ legacy_path,target,kind,reason
 /reh4mat-orteza-stawu-skokowego-am-oss-05-cca-63338-id-1416,/categories/rehabilitacja,product,legacy product 1416 breadcrumb category 6
 /reh4mat-orteza-stawu-skokowego-am-oss-05-cca-id-1416,/categories/rehabilitacja,product,legacy product 1416 breadcrumb category 6
 /reh4mat-orteza-stawu-skokowego-am-oss-05-id-1415,/categories/rehabilitacja,product,legacy product 1415 breadcrumb category 6
-/reh4mat-orteza-stawu-skokowego-am-oss-07-63393-id-1428,/categories/rehabilitacja,product,legacy product 1428 breadcrumb category 6
-/reh4mat-orteza-stawu-skokowego-am-oss-07-id-1428,/categories/rehabilitacja,product,legacy product 1428 breadcrumb category 6
+/reh4mat-orteza-stawu-skokowego-am-oss-07-63393-id-1428,/products/orteza-kostki-am-oss-07,product,legacy product 1428 manual product
+/reh4mat-orteza-stawu-skokowego-am-oss-07-id-1428,/products/orteza-kostki-am-oss-07,product,legacy product 1428 manual product
 /reh4mat-orteza-stawu-skokowego-am-oss-08-63403-id-1429,/categories/rehabilitacja,product,legacy product 1429 breadcrumb category 6
 /reh4mat-orteza-stawu-skokowego-am-oss-08-id-1429,/categories/rehabilitacja,product,legacy product 1429 breadcrumb category 6
 /reh4mat-orteza-stawu-skokowego-am-oss-09-63411-id-1430,/categories/rehabilitacja,product,legacy product 1430 breadcrumb category 6
@@ -11039,7 +11039,7 @@ legacy_path,target,kind,reason
 /s-02-stabilizator-stawu-skokowego-z-regulacja-id-7561,/categories/kostka-i-stopa,product,legacy product 7561 breadcrumb category 211
 /s-03-stabilizator-stawu-skokowego-z-szynami-elastycznymi-44368-id-7562,/categories/kostka-i-stopa,product,legacy product 7562 breadcrumb category 211
 /s-03-stabilizator-stawu-skokowego-z-szynami-elastycznymi-id-7562,/categories/kostka-i-stopa,product,legacy product 7562 breadcrumb category 211
-/s-04-stabilizator-stawu-skokowego-z-usztywnieniami-id-7563,/categories/kostka-i-stopa,product,legacy product 7563 breadcrumb category 211
+/s-04-stabilizator-stawu-skokowego-z-usztywnieniami-id-7563,/products/stabilizator-stawu-skokowego-z-usztywnieniami-neox-s-04,product,legacy product 7563 manual product
 /s-max-schodolaz-kroczacy-z-plozami-7203-id-2784,/categories/rehabilitacja,product,legacy product 2784 breadcrumb category 6
 /s-max-schodolaz-kroczacy-z-plozami-id-2784,/categories/rehabilitacja,product,legacy product 2784 breadcrumb category 6
 /s-move-orteza-stawu-kolanowego-otwarta-51861-id-9143,/categories/ortezy-i-stabilizatory,product,legacy product 9143 breadcrumb category 124
@@ -11695,12 +11695,12 @@ legacy_path,target,kind,reason
 /silima-soft-light-super-soft-73550-id-11196,/categories/protezy,product,legacy product 11196 manual category
 /silima-soft-light-super-soft-id-11196,/categories/protezy,product,legacy product 11196 manual category
 /silima-soft-light-symetryczna-id-11197,/categories/protezy-piersi-biustonosze,product,legacy product 11197 breadcrumb category 279
-/silistab-achillo-orteza-stawu-skokowego-25697-id-4509,/categories/ortezy-i-stabilizatory,product,legacy product 4509 breadcrumb category 124
-/silistab-achillo-orteza-stawu-skokowego-id-4509,/categories/ortezy-i-stabilizatory,product,legacy product 4509 breadcrumb category 124
+/silistab-achillo-orteza-stawu-skokowego-25697-id-4509,/products/silistab-achillo-orteza-stawu-skokowego,product,legacy product 4509 manual product
+/silistab-achillo-orteza-stawu-skokowego-id-4509,/products/silistab-achillo-orteza-stawu-skokowego,product,legacy product 4509 manual product
 /silistab-epi-orteza-stawu-lokciowego-thuasne-24812-id-4352,/categories/ortezy-i-stabilizatory,product,legacy product 4352 breadcrumb category 124
 /silistab-epi-orteza-stawu-lokciowego-thuasne-id-4352,/categories/ortezy-i-stabilizatory,product,legacy product 4352 breadcrumb category 124
-/silistab-genu-orteza-rzepki-otwarta-thuasne-25609-id-4491,/categories/ortezy-i-stabilizatory,product,legacy product 4491 breadcrumb category 124
-/silistab-genu-orteza-rzepki-otwarta-thuasne-id-4491,/categories/ortezy-i-stabilizatory,product,legacy product 4491 breadcrumb category 124
+/silistab-genu-orteza-rzepki-otwarta-thuasne-25609-id-4491,/products/silistab-genu-orteza-rzepki-otwarta-thuasne,product,legacy product 4491 manual product
+/silistab-genu-orteza-rzepki-otwarta-thuasne-id-4491,/products/silistab-genu-orteza-rzepki-otwarta-thuasne,product,legacy product 4491 manual product
 /silistab-genu-orteza-rzepki-zamknieta-thuasne-25619-id-4492,/categories/ortezy-i-stabilizatory,product,legacy product 4492 breadcrumb category 124
 /silistab-genu-orteza-rzepki-zamknieta-thuasne-id-4492,/categories/ortezy-i-stabilizatory,product,legacy product 4492 breadcrumb category 124
 /silistab-malleo-orteza-stawu-skokowego-25694-id-4508,/categories/ortezy-i-stabilizatory,product,legacy product 4508 breadcrumb category 124
@@ -12292,7 +12292,7 @@ legacy_path,target,kind,reason
 /stoleczek-rehabilitacyjny-prysznicowy-id-2976,/categories/produkty-lazienkowe,product,legacy product 2976 breadcrumb category 160
 /stolek-inwalidzki-prysznicowy-sz-id-2747,/categories/sprzet-toaletowy,product,legacy product 2747 breadcrumb category 168
 /stolek-inwalidzki-prysznicowy-z-oparciem-so-id-2746,/categories/sprzet-toaletowy,product,legacy product 2746 breadcrumb category 168
-/stolek-kapielowy-z-przyssawkami-do-wanny-id-8251,/categories/produkty-lazienkowe,product,legacy product 8251 breadcrumb category 160
+/stolek-kapielowy-z-przyssawkami-do-wanny-id-8251,/products/stolek-kapielowy-z-przyssawkami-do-wanny,product,legacy product 8251 manual product
 /stolek-pod-prysznic-id-8246,/categories/produkty-lazienkowe,product,legacy product 8246 breadcrumb category 160
 /stolik-do-wozkow-comfort-id-11214,/categories/wyroby-pomocnicze,product,legacy product 11214 name rule bed-furniture
 /stolik-medyczny-kidoo-29036-id-5566,/categories/lozka-rehabilitacyjne,product,legacy product 5566 breadcrumb category 125
@@ -12865,8 +12865,8 @@ legacy_path,target,kind,reason
 /thuasne-2304-orteza-rzepki-id-4494,/categories/kolano,product,legacy product 4494 breadcrumb category 264
 /thuasne-biustonosz-protetyczny-klaudia-73265-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
 /thuasne-biustonosz-protetyczny-klaudia-id-11171,/products/thuasne-biustonosz-protetyczny-klaudia,product,legacy product 11171 manual product
-/thuasne-biustonosz-protetyczny-monika-73336-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
-/thuasne-biustonosz-protetyczny-monika-id-11172,/categories/bielizna,product,legacy product 11172 breadcrumb category 282
+/thuasne-biustonosz-protetyczny-monika-73336-id-11172,/products/thuasne-biustonosz-protetyczny-monika,product,legacy product 11172 manual product
+/thuasne-biustonosz-protetyczny-monika-id-11172,/products/thuasne-biustonosz-protetyczny-monika,product,legacy product 11172 manual product
 /thuasne-haydn-i-mantovani-wysiegnik-z-uchwytem-dla-lozka-id-12454,/products/thuasne-haydn-i-mantovani-wysiegnik-z-uchwytem-dla-lozka,product,legacy product 12454 manual product
 /thuasne-ligaflex-immo-0-orteza-unieruchamiajaca-stawu-kolanowego-79037-id-4500,/categories/kolano,product,legacy product 4500 breadcrumb category 209
 /thuasne-ligaflex-immo-20-orteza-unieruchamiajaca-stawu-kolanowego-66538-id-8230,/categories/kolano,product,legacy product 8230 breadcrumb category 209
@@ -12879,7 +12879,7 @@ legacy_path,target,kind,reason
 /thuasne-ortel-2730-pas-przepuklinowy-jednostronny-24680-id-4322,/categories/kregoslup-i-tulow,product,legacy product 4322 breadcrumb category 185
 /thuasne-rebel-reliever-oa-orteza-stawu-kolanowego-25554-id-4483,/categories/kolano,product,legacy product 4483 breadcrumb category 209
 /thuasne-rolltrio-podporka-trojkolowa-id-2702,/categories/podporki-i-balkoniki,product,legacy product 2702 breadcrumb category 127
-/thuasne-rom-r-orteza-pozabiegowa-z-ograniczeniem-kata-zgiecia-id-9721,/categories/ortezy-i-stabilizatory,product,legacy product 9721 breadcrumb category 124
+/thuasne-rom-r-orteza-pozabiegowa-z-ograniczeniem-kata-zgiecia-id-9721,/products/thuasne-rom-r-orteza-pozabiegowa-z-ograniczeniem-kata-zgiecia,product,legacy product 9721 manual product
 /thuasne-silima-soft-light-symetryczna-proteza-pieresi-73526-id-11197,/categories/protezy-piersi-biustonosze,product,legacy product 11197 breadcrumb category 279
 /thuasne-silima-soft-light-symetryczna-proteza-pieresi-id-11197,/categories/protezy-piersi-biustonosze,product,legacy product 11197 breadcrumb category 279
 /thuasne-w3000002001-jednorodny-materac-gofrowy-id-8281,/categories/materace-przeciwodlezynowe,product,legacy product 8281 breadcrumb category 41
