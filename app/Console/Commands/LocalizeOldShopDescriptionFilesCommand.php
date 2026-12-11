@@ -16,7 +16,7 @@ use Throwable;
 /**
  * Product descriptions copied from the old ortezka.pl shop still load their size tables, technical drawings and
  * logos from it (https://ortezka.pl/img/cms/..., https://www.ortezka.pl/dane/editor/images/...), and some link a
- * PDF there. Once ortezka.pl serves the new shop those addresses stop working. This copies each file to the
+ * PDF manual or a spreadsheet form there. Once ortezka.pl serves the new shop those addresses stop working. This copies each file to the
  * public disk (CloudFront in production) and points the description's src/href at the copy.
  *
  * The preview downloads nothing. With --write a file that cannot be fetched keeps its old address and is reported.
@@ -31,6 +31,15 @@ final class LocalizeOldShopDescriptionFilesCommand extends Command
     private const PATTERN = '~\b(src|href)\s*=\s*(["\'])(https?://(?:www\.)?ortezka\.pl/(?:img|dane)/[^"\']+)\2~i';
 
     private const HOSTS = ['ortezka.pl', 'www.ortezka.pl'];
+
+    /** Documents copied as they are, by extension, with the bytes their files start with (old Office files share one header). */
+    private const DOCUMENTS = [
+        'pdf' => '%PDF',
+        'xls' => "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1",
+        'doc' => "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1",
+        'xlsx' => "PK\x03\x04",
+        'docx' => "PK\x03\x04",
+    ];
 
     private const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
@@ -163,8 +172,9 @@ final class LocalizeOldShopDescriptionFilesCommand extends Command
         $url = (string) preg_replace('~^http://~i', 'https://', html_entity_decode($address, ENT_QUOTES | ENT_HTML5));
 
         try {
-            $path = str_ends_with(strtolower((string) parse_url($url, PHP_URL_PATH)), '.pdf')
-                ? $this->copyPdf($url)
+            $extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
+            $path = isset(self::DOCUMENTS[$extension])
+                ? $this->copyDocument($url, $extension)
                 : $this->imageImporter->import($url, self::DIRECTORY, 'public', self::HOSTS, requestOptions: [
                     'retry_attempts' => 3,
                     'retry_delay_ms' => 5000,
@@ -179,16 +189,16 @@ final class LocalizeOldShopDescriptionFilesCommand extends Command
         }
     }
 
-    private function copyPdf(string $url): string
+    private function copyDocument(string $url, string $extension): string
     {
         $response = Http::timeout(30)->retry(3, 5000, throw: false)->withHeaders(['User-Agent' => self::USER_AGENT])->get($url);
         $contents = $response->body();
 
-        if (! $response->successful() || ! str_starts_with($contents, '%PDF') || strlen($contents) > 20 * 1024 * 1024) {
-            throw new RuntimeException('Not a PDF under 20 MB (HTTP '.$response->status().')');
+        if (! $response->successful() || ! str_starts_with($contents, self::DOCUMENTS[$extension]) || strlen($contents) > 20 * 1024 * 1024) {
+            throw new RuntimeException('Not a .'.$extension.' file under 20 MB (HTTP '.$response->status().')');
         }
 
-        $path = self::DIRECTORY.'/'.hash('sha256', $contents).'.pdf';
+        $path = self::DIRECTORY.'/'.hash('sha256', $contents).'.'.$extension;
 
         if (! Storage::disk('public')->exists($path)) {
             Storage::disk('public')->put($path, $contents);
