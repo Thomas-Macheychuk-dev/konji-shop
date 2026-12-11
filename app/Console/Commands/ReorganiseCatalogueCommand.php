@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Services\Storefront\StorefrontCache;
 use App\Support\Catalogue\OrthosisBodyPart;
+use App\Support\Catalogue\OrthosisSubcategory;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,8 @@ final class ReorganiseCatalogueCommand extends Command
         $existingTargets = Category::withTrashed()->whereIn('slug', [...$targetSlugs, self::PARTY_WIGS['slug']])->get()->keyBy('slug');
         $toArchive = Category::query()
             ->whereKey($orthosisTree)
-            ->whereNotIn('slug', $targetSlugs)
+            // The product-type subcategories inside the groups (catalogue:seo-subcategories) stay too.
+            ->whereNotIn('slug', [...$targetSlugs, ...OrthosisSubcategory::slugs()])
             ->where('status', CategoryStatus::ACTIVE->value)
             ->pluck('id')
             ->all();

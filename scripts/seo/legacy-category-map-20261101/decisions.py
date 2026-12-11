@@ -6,11 +6,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DECISIONS = ROOT / 'decisions.csv'
+ADDED = ROOT / 'added-categories.csv'
 VALID = {'map', 'parent', 'gone'}
 
 
 def load():
     sources = json.loads((ROOT / 'sources.json').read_text(encoding='utf-8'))
+    # Categories created after the sources.json snapshot by a reviewed catalogue command.
+    added = list(csv.DictReader(open(ADDED, encoding='utf-8')))
+    known = {c['slug'] for c in sources['konji']}
+    sources['konji'] += [{'id': None, 'parent_id': None, 'name': a['name'], 'slug': a['slug']} for a in added if a['slug'] not in known]
     rows = list(csv.DictReader(open(DECISIONS, encoding='utf-8')))
     return sources, rows
 

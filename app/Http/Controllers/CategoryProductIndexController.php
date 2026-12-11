@@ -54,6 +54,9 @@ final class CategoryProductIndexController extends Controller
         'skarpety-uciskowe-2-stopnia' => 'kompresja-podkolanowki-uciskowe',
         'skarpety-uciskowe-3-stopnia' => 'kompresja-podkolanowki-uciskowe',
         'skarpety-uciskowe-damskie' => 'kompresja-podkolanowki-uciskowe',
+        // Archived supplier categories whose product type has its own subcategory again (catalogue:seo-subcategories).
+        'korektory-wad-postawy' => 'korektory-postawy',
+        'temblaki-na-reke' => 'temblaki',
     ];
 
     public function __construct(
@@ -67,9 +70,10 @@ final class CategoryProductIndexController extends Controller
         if ($category->status === CategoryStatus::ARCHIVED && isset(self::CATEGORY_ALIASES[$category->slug])) {
             $targetSlug = self::CATEGORY_ALIASES[$category->slug];
 
-            abort_unless(Category::query()->where('slug', $targetSlug)->where('status', CategoryStatus::ACTIVE->value)->exists(), 404);
-
-            return redirect()->route('categories.show', $targetSlug, 301);
+            // Without an active target the archived category falls back to the redirects below.
+            if (Category::query()->where('slug', $targetSlug)->where('status', CategoryStatus::ACTIVE->value)->exists()) {
+                return redirect()->route('categories.show', $targetSlug, 301);
+            }
         }
 
         if (! $category->status->isActive()) {
