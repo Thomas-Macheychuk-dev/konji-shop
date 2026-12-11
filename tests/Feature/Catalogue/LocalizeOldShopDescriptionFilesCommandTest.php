@@ -122,3 +122,29 @@ it('keeps the old address of a file it cannot fetch and can roll back', function
 
     expect($product->fresh()->description)->toBe($original);
 });
+
+it('copies spreadsheet forms and refuses a file that is not what its extension says', function (): void {
+    $xls = "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1 Kidwalk form";
+    Http::fake([
+        'https://www.ortezka.pl/dane/full/dodatki/Kidwalk.xls' => Http::response($xls, 200, ['Content-Type' => 'application/vnd.ms-excel']),
+        'https://www.ortezka.pl/dane/full/dodatki/zamowienie.docx' => Http::response('<html>Not found</html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+    // Shape of the Kidwalk walker description: a link to the order form.
+    $product = oldShopFilesProduct(
+        '<a href="https://www.ortezka.pl/dane/full/dodatki/Kidwalk.xls">Formularz</a>'
+        .'<a href="https://www.ortezka.pl/dane/full/dodatki/zamowienie.docx">Zamówienie</a>',
+    );
+
+    $this->artisan('catalogue:localize-oldshop-description-files', ['--write' => true, '--delay-ms' => 0])
+        ->expectsOutputToContain('COPIED=1')
+        ->expectsOutputToContain('FAILED=1')
+        ->expectsOutputToContain('NOT_COPIED https://www.ortezka.pl/dane/full/dodatki/zamowienie.docx')
+        ->assertSuccessful();
+
+    $path = 'products/ortezka-old/description/'.hash('sha256', $xls).'.xls';
+
+    expect(Storage::disk('public')->get($path))->toBe($xls)
+        ->and($product->fresh()->description)
+        ->toContain('<a href="'.Storage::disk('public')->url($path).'">Formularz</a>')
+        ->toContain('href="https://www.ortezka.pl/dane/full/dodatki/zamowienie.docx"');
+});
