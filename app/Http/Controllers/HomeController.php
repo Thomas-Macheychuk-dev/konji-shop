@@ -73,8 +73,11 @@ class HomeController extends Controller
 
         $seoTitle = $searchQuery !== ''
             ? 'Wyniki wyszukiwania dla „'.$searchQuery.'”'
-            : 'Ortezy, stabilizatory i odzież medyczna';
-        $seoDescription = 'Kupuj odzież medyczną, stabilizatory, ortezy i produkty do regeneracji z dostawą na terenie Polski.';
+            : 'Sklep medyczny Poznań – sprzęt rehabilitacyjny, ortezy, wypożyczalnia';
+        $storeName = trim((string) config('legal.seller.store_name'));
+        $seoDescription = 'Sklep medyczny'.($storeName !== '' ? ' '.$storeName : '').' w Poznaniu i online: '
+            .'sprzęt rehabilitacyjny, ortezy, stabilizatory i pieluchomajtki. '
+            .'Wypożyczalnia sprzętu medycznego i refundacja NFZ.';
         $canonicalUrl = route('home');
 
         return view('pages.home', [
@@ -88,6 +91,8 @@ class HomeController extends Controller
             'searchSuggestion' => $searchSuggestion,
             'searchIsFiltered' => $this->listing->hasActiveFilters($searchFilters) || $searchFilters['sort'] !== 'trafnosc',
             'duplicateNames' => $searchQuery === '' ? [] : $this->listing->duplicateNames($searchResults->items()),
+            'storeName' => $storeName,
+            'seller' => config('legal.seller'),
             'seoTitle' => $seoTitle,
             'seoDescription' => $seoDescription,
             'canonicalUrl' => $canonicalUrl,
