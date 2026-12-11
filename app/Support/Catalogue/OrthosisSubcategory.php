@@ -31,7 +31,8 @@ final class OrthosisSubcategory
         'pasy-ciazowe' => [
             'name' => 'Pasy ciążowe i poporodowe',
             'group' => 'kregoslup-i-tulow',
-            'include' => '/ciąż|poporod|maternity|lombamum/iu',
+            // Reh4Mat calls its pregnancy belts "Orteza tułowia AM-PC" / "AM-PC-01"; the name says nothing else.
+            'include' => '/ciąż|poporod|maternity|lombamum|\bam-pc(?:-01)?\b/iu',
         ],
         'pasy-przepuklinowe' => [
             'name' => 'Pasy przepuklinowe',
@@ -58,8 +59,8 @@ final class OrthosisSubcategory
             'name' => 'Ortezy palców',
             'group' => 'nadgarstek-i-dlon',
             'include' => '/palc|palec|palca|finger|paliczk|digimax|digiband/iu',
-            // Wrist orthoses that also hold the fingers, and toe products filed under the hand.
-            'exclude' => '/nadgarst|paluch|separator/iu',
+            // Wrist orthoses that also hold the fingers, toe products filed under the hand, and finger sleeves.
+            'exclude' => '/nadgarst|paluch|separator|ochraniacz|frotk/iu',
         ],
         'ortezy-kciuka' => [
             'name' => 'Ortezy kciuka',

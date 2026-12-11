@@ -4,6 +4,7 @@ use App\Enums\CategoryStatus;
 use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\Catalogue\OrthosisSubcategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -154,3 +155,17 @@ it('sends an aliased archived category to its body-part group while the subcateg
 
     $this->get('/categories/korektory-wad-postawy')->assertRedirect('/categories/kregoslup-i-tulow');
 });
+
+it('places the products the production preview showed at the edges', function (string $group, string $name, array $expected): void {
+    expect(OrthosisSubcategory::matches($group, $name))->toBe($expected);
+})->with([
+    'Reh4Mat pregnancy belt' => ['kregoslup-i-tulow', 'Orteza tułowia AM-PC', ['pasy-ciazowe']],
+    'Reh4Mat pregnancy belt 01' => ['kregoslup-i-tulow', 'Orteza tułowia AM-PC-01', ['pasy-ciazowe']],
+    'Reh4Mat hernia belt' => ['kregoslup-i-tulow', 'Pas przepuklinowy AM-PPB-01', ['pasy-przepuklinowe']],
+    'post-partum hernia belt' => ['kregoslup-i-tulow', 'Pas Brzuszny Pooperacyjny Poporodowy Przepuklina', ['pasy-ciazowe', 'pasy-przepuklinowe']],
+    'finger sleeves' => ['nadgarstek-i-dlon', '10x Opaska Frotka Osłonka Rękaw Ochraniacze Na Palce Elastyczne', []],
+    'finger splint' => ['nadgarstek-i-dlon', 'Orteza palca ręki APARAT STACKA', ['ortezy-palcow']],
+    'wrist and thumb' => ['nadgarstek-i-dlon', 'Stabilizator nadgarstka i kciuka Neox N-02', ['ortezy-kciuka']],
+    'Desault vest' => ['bark-i-ramie', 'Kamizelka ortopedyczna obojczykowo-barkowa – typu Dessault', []],
+    'drop foot' => ['kostka-i-stopa', 'Ottobock WALK ON REACTION 28U24 Orteza na goleń stopę', ['ortezy-na-opadajaca-stope']],
+]);
