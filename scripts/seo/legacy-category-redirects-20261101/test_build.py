@@ -72,7 +72,7 @@ class LegacyFallbackMapTest(unittest.TestCase):
         self.assertFalse(archived & {v for v, _, _ in self.entries.values()})
         self.assertFalse(archived & {t for t, _ in self.products.values()})
         self.assertFalse(archived & {t for t, _ in self.categories.values()})
-        self.assertEqual(self.categories['237'][0], '/categories/kregoslup-i-tulow')
+        self.assertEqual(self.categories['237'][0], '/categories/korektory-postawy')
 
     def test_brand_pages_go_to_active_categories(self):
         pages = {p: v for p, (v, k, _) in self.entries.items() if k == 'page'}

@@ -206,9 +206,9 @@ Przed wyborem zapoznaj się ze sposobem mocowania i zakresem regulacji. Pielęgn
 Dobierając model, zwróć uwagę na rozmiar obszaru, który ma obejmować, oraz jego dopasowanie do własnych włosów. Akcesoria do mocowania i pielęgnacji wybieraj według zgodności z konstrukcją oraz materiałem wskazanym przez producenta.',
     ],
     'turbany-i-chusty' => [
-        'name' => 'Turbany i chusty',
-        'meta' => 'Turbany i chusty: porównaj fasony, kolory, skład materiału i sposób zakładania. Sprawdź wymiary oraz zasady prania produktu.',
-        'description' => 'Turbany i chusty różnią się krojem, sposobem wiązania lub zakładania oraz składem materiału. W karcie modelu sprawdzisz dostępne kolory i informacje o rozmiarze.
+        'name' => 'Turbany i chusty po chemioterapii',
+        'meta' => 'Turbany i chusty po chemioterapii: miękkie, wygodne nakrycia głowy przy utracie włosów. Porównaj fasony, kolory, skład materiału i zakładanie.',
+        'description' => 'Turbany i chusty po chemioterapii to miękkie nakrycia głowy dla osób, które straciły włosy w czasie leczenia. Różnią się krojem, sposobem wiązania lub zakładania oraz składem materiału. W karcie modelu sprawdzisz dostępne kolory i informacje o rozmiarze.
 
 Porównaj wykończenie, elastyczność opisaną przez producenta i zasady prania. Sprawdź również, czy oferta obejmuje sam turban lub chustę, czy zestaw z dodatkowymi elementami. Wymiary i sposób regulacji mogą różnić się między seriami.',
     ],
@@ -5247,11 +5247,39 @@ Porównaj wysokość pasa, stopień usztywnienia (fiszbiny, panele), sposób doc
 W przypadku gorsetu obejmującego większą część pleców porównaj jego wysokość, regulację szelek lub taśm oraz tabelę rozmiarów. Opis produktu i instrukcja wyjaśniają, jak go założyć i dopasować.',
     ],
     'pasy-przepuklinowe' => [
-        'name' => 'PASY PRZEPUKLINOWE',
-        'meta' => 'Pasy przepuklinowe: pas pachwinowy pooperacyjny, pas obustronny z pelotami oraz suspensorium mosznowe. Porównaj stronę, liczbę pelot i rozmiar.',
-        'description' => 'Kategoria PASY PRZEPUKLINOWE zawiera trzy produkty: pas przepuklinowy pachwinowy opisany jako pooperacyjny, obustronny pas przepuklinowy z pelotami oraz suspensorium mosznowe.
+        'name' => 'Pasy przepuklinowe',
+        'meta' => 'Pasy przepuklinowe pachwinowe i brzuszne, jedno- i obustronne, z pelotami, oraz majtki przepuklinowe. Porównaj stronę, liczbę pelot i rozmiar.',
+        'description' => 'Pasy przepuklinowe uciskają miejsce przepukliny pachwinowej lub brzusznej, najczęściej za pomocą peloty. W tej kategorii znajdziesz pasy jednostronne i obustronne, pasy brzuszne do stosowania przy przepuklinie oraz majtki przepuklinowe.
 
 Przy wyborze zwróć uwagę, czy pas jest jedno- czy obustronny, ile ma pelot i jak się je mocuje. Obwód potrzebny do doboru rozmiaru oraz zasady zakładania sprawdzisz w karcie produktu i instrukcji producenta.',
+    ],
+    'korektory-postawy' => [
+        'name' => 'Korektory postawy',
+        'meta' => 'Korektory postawy i prostotrzymacze dla dorosłych i dzieci: pajączki, koszulki korygujące, ortezy na plecy. Porównaj rozmiar i regulację.',
+        'description' => 'Korektor postawy przypomina o wyprostowanych plecach i ściąga barki do tyłu, gdy ciało zaczyna się garbić. W tej kategorii znajdziesz klasyczne prostotrzymacze i pajączki, koszulki korygujące postawę oraz ortezy kręgosłupa piersiowego, także w rozmiarach dziecięcych.
+
+Porównując modele, sprawdź rozmiar dobierany według obwodu klatki piersiowej, sposób regulacji pasów, materiał i to, czy korektor ma usztywnienia na plecach. Wskazówki dotyczące zakładania i czasu noszenia znajdziesz w karcie produktu i instrukcji producenta.',
+    ],
+    'ortezy-na-opadajaca-stope' => [
+        'name' => 'Ortezy na opadającą stopę',
+        'meta' => 'Ortezy na opadającą stopę (AFO) dla dorosłych i dzieci: szyny podnoszące stopę, ortezy dzienne i nocne. Porównaj konstrukcję i rozmiar.',
+        'description' => 'Orteza na opadającą stopę podtrzymuje stopę w zgięciu grzbietowym, aby nie opadała i nie zahaczała palcami o podłoże podczas chodzenia. W tej kategorii znajdziesz ortezy typu AFO, szyny i opaski podnoszące stopę, modele noszone w bucie oraz ortezy nocne.
+
+Porównując modele, sprawdź konstrukcję (sztywna, elastyczna, z włókna węglowego), to, czy orteza mieści się w bucie, stronę ciała i rozmiar. Szczegóły doboru oraz instrukcję zakładania zawiera karta produktu.',
+    ],
+    'ortezy-palcow' => [
+        'name' => 'Ortezy palców',
+        'meta' => 'Ortezy i szyny na palce dłoni: stabilizatory palca, szyny aluminiowe i termoplastyczne, ortezy na kilka palców. Porównaj rozmiar i sztywność.',
+        'description' => 'Ortezy palców unieruchamiają lub stabilizują palce dłoni, na przykład po urazie lub przy palcu młotkowatym. W tej kategorii znajdziesz szyny na palec, stabilizatory jedno- i dwupalcowe oraz ortezy obejmujące kilka palców, także w rozmiarach dziecięcych.
+
+Porównując modele, sprawdź, który staw palca obejmuje orteza, z czego jest wykonana (aluminium, tworzywo termoplastyczne, materiał miękki) i jak dobrać rozmiar. Szczegóły zawiera karta produktu i instrukcja producenta.',
+    ],
+    'ortezy-kciuka' => [
+        'name' => 'Ortezy kciuka',
+        'meta' => 'Ortezy i stabilizatory kciuka: na staw siodełkowy (CMC), z szyną, miękkie i sztywne. Porównaj zakres unieruchomienia, stronę i rozmiar.',
+        'description' => 'Ortezy kciuka stabilizują kciuk i jego staw siodełkowy (CMC), na przykład przy zmianach zwyrodnieniowych lub po urazie. W tej kategorii znajdziesz stabilizatory miękkie, ortezy z szyną oraz modele obejmujące również nadgarstek.
+
+Porównując modele, sprawdź, które stawy obejmuje orteza, czy ma usztywnienie, na którą rękę jest przeznaczona i jak dobrać rozmiar. Szczegóły zawiera karta produktu i instrukcja producenta.',
     ],
     'ortezy-i-stabilizatory-pasy-ortopedyczne-pasy-zebrowe' => [
         'name' => 'PASY ŻEBROWE',
@@ -5408,11 +5436,11 @@ Porównaj, czy wyrób jest rękawem obejmującym cały staw, czy opaską poniże
 Podstawowym kryterium wyboru jest wersja damska lub męska, a następnie rozmiar dobrany według obwodu klatki piersiowej. Szerokość pasa, rodzaj zapięcia i zasady zakładania sprawdzisz w karcie produktu oraz instrukcji producenta.',
     ],
     'walkery' => [
-        'name' => 'Walkery',
-        'meta' => 'Walkery: buty marszowe Sky-Walker, orteza Pro-Walker Low, ortezy stopowo-goleniowe AIR WALKER (DUO, DUOSHELL, BASIC) i Walker Dual Comfort.',
-        'description' => 'Kategoria Walkery obejmuje buty marszowe ze stabilizacją pneumatyczną Sky-Walker i Sky-Walker Low, dwukomorową krótką ortezę Pro-Walker Low oraz ortezy stopowo-goleniowe AIR WALKER w wersjach DUO, DUOSHELL, BASIC i standardowej – długie i krótkie – a także niską ortezę Walker Dual Comfort.
+        'name' => 'Walkery (buty typu walker)',
+        'meta' => 'Walkery, czyli buty ortopedyczne typu walker: krótkie i długie, sztywne i pneumatyczne, z regulacją kąta. Porównaj wysokość, komory i rozmiar.',
+        'description' => 'Walker to orteza stopowo-goleniowa w formie buta, która unieruchamia stopę i staw skokowy, a jednocześnie pozwala chodzić. W tej kategorii są walkery krótkie i długie, modele sztywne i pneumatyczne z komorami powietrznymi oraz buty z regulacją kąta zgięcia.
 
-Najważniejsze parametry do porównania to wysokość cholewki (LONG lub SHORT, Low), liczba komór powietrznych, rozmiar dobierany według długości stopy i system zapięć. Szczegółowe dane oraz instrukcję zakładania zawiera karta produktu.',
+Porównując walkery, sprawdź wysokość cholewki, liczbę komór powietrznych, możliwość regulacji kąta, rozmiar dobierany według długości stopy i system zapięć. Szczegółowe dane oraz instrukcję zakładania zawiera karta produktu.',
     ],
     'stabilizacja' => [
         'name' => 'Stabilizacja',
@@ -5674,11 +5702,11 @@ Porównując ortezy lędźwiowo-krzyżowe, zwróć uwagę na wysokość, liczbę
 Oznaczenia modeli wskazują różne wersje, dlatego porównaj w kartach wysokość pasa, rodzaj materiału i sposób zapinania. Obwód do pomiaru oraz wskazania, dla których producent przewidział dany model, opisuje instrukcja.',
     ],
     'pasy-ciazowe' => [
-        'name' => 'Pasy ciążowe',
-        'meta' => 'Pasy ciążowe w kategorii Tułów: ortezy tułowia AM-PC i AM-PC-01, pas ciążowy AM-PCS-01 oraz uniwersalny pas ciążowy OT-20. Porównaj regulację.',
-        'description' => 'Podkategoria Pasy ciążowe zawiera cztery produkty: ortezy tułowia AM-PC i AM-PC-01, pas ciążowy AM-PCS-01 oraz uniwersalny pas ciążowy OT-20.
+        'name' => 'Pasy ciążowe i poporodowe',
+        'meta' => 'Pasy ciążowe podtrzymujące brzuch i odciążające kręgosłup oraz pasy poporodowe. Porównaj szerokość, regulację obwodu i sposób zapinania.',
+        'description' => 'Pas ciążowy podtrzymuje brzuch i odciąża odcinek lędźwiowy kręgosłupa w czasie ciąży. Pas poporodowy stabilizuje brzuch i miednicę po porodzie. W tej kategorii znajdziesz oba rodzaje, w modelach uniwersalnych i w rozmiarach.
 
-Przy pasach ciążowych porównaj szerokość, zakres regulacji obwodu i sposób zapinania, a także to, czy model jest uniwersalny, czy ma rozmiary. Wskazówki dotyczące doboru i noszenia znajdziesz w karcie produktu oraz instrukcji.',
+Porównując pasy, sprawdź szerokość, zakres regulacji obwodu, sposób zapinania i materiał. Wskazówki dotyczące doboru rozmiaru i noszenia znajdziesz w karcie produktu oraz instrukcji producenta.',
     ],
     'pasy-piersiowe' => [
         'name' => 'Pasy piersiowe',
@@ -5864,10 +5892,10 @@ Przy wyborze opaski na łokieć sprawdź obwody wskazane w tabeli rozmiarów i p
     ],
     'temblaki' => [
         'name' => 'Temblaki',
-        'meta' => 'Temblaki kończyny górnej Pani Teresa® Medica: siatkowy, ze stabilizacją, Siła Kolorów, temblaki dla dzieci oraz kamizelka typu Dessault.',
-        'description' => 'W linii Pani Teresa® Medica ta podkategoria obejmuje temblaki kończyny górnej – klasyczny, siatkowy, ze stabilizacją i w wersji Siła Kolorów – a także temblaki dla dzieci z serii limitowanej w rozmiarach XXS, XS i S oraz kamizelkę ortopedyczną obojczykowo-barkową typu Dessault.
+        'meta' => 'Temblaki na rękę dla dorosłych i dzieci: siatkowe, klasyczne, ze stabilizacją barku i neurotemblaki. Porównaj rozmiar, materiał i regulację pasa.',
+        'description' => 'Temblak podtrzymuje przedramię i odciąża bark, łokieć oraz nadgarstek. W tej kategorii znajdziesz temblaki klasyczne i siatkowe, modele ze stabilizacją barku, neurotemblaki oraz temblaki dla dzieci, także w kolorowych wzorach.
 
-Porównując temblaki, sprawdź rozmiar, długość części na przedramię, materiał (np. siatka), kolor lub wzór oraz sposób regulacji pasa. Przy produktach dziecięcych zwróć uwagę na oznaczenie rozmiaru. Szczegóły zawiera karta i instrukcja.',
+Porównując modele, sprawdź rozmiar dobierany według długości przedramienia, materiał, sposób regulacji pasa na szyję i to, czy temblak ma dodatkowy pas stabilizujący. Szczegóły doboru i zakładania znajdziesz w karcie produktu i instrukcji producenta.',
     ],
     'pani-teresa-medica-young' => [
         'name' => 'Pani Teresa® Medica Young',

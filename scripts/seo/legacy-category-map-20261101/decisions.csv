@@ -101,7 +101,7 @@ legacy_id,legacy_path,legacy_name,legacy_parents,decision,approved_target_slug,r
 140,/ortezy-tulowia-cat-140,Ortezy tułowia,Ortezy i stabilizatory,map,kregoslup,,claude-draft
 141,/konczyna-gorna-cat-141,Kończyna górna,Ortezy i stabilizatory,map,konczyna-gorna,,claude-draft
 142,/konczyna-dolna-cat-142,Kończyna dolna,Ortezy i stabilizatory,map,konczyna-dolna,,claude-draft
-143,/inhalatory-i-nebulizatory-cat-143,Inhalatory i nebulizatory,,map,tlenoterapia,NEBULIZATORY I INHALATORY has 1 product; Tlenoterapia contains the inhalers.,claude-draft
+143,/inhalatory-i-nebulizatory-cat-143,Inhalatory i nebulizatory,,map,nebulizatory-i-inhalatory,NEBULIZATORY I INHALATORY sells exactly this; Tlenoterapia is broader.,claude-draft
 144,/dzieciece-terapeutyczne-cat-144,Dziecięce terapeutyczne,Łóżka rehabilitacyjne,parent,,,claude-draft
 145,/szafki-i-stoliki-cat-145,Szafki i stoliki,Łóżka rehabilitacyjne,map,wyroby-pomocnicze,Bedside cabinets and hospital furniture; Stoliki has only 2 products.,claude-draft
 146,/wozki-elektryczne-cat-146,Wózki elektryczne,Wózki inwalidzkie,map,wozki-z-napedem-elektrycznym,,claude-draft
@@ -140,7 +140,7 @@ legacy_id,legacy_path,legacy_name,legacy_parents,decision,approved_target_slug,r
 182,/podklady-anatomiczne-cat-182,Podkłady anatomiczne,Pieluchy i pieluchomajtki,map,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel,Seni podkłady branch has 1 product; Podkłady i pościel has 63.,claude-draft
 183,/fotele-geriatryczne-cat-183,Fotele Geriatryczne,Pomoc codzienna,map,sprzet-pomocniczy-fotele-geriatryczne,,claude-draft
 184,/stretchery-cat-184,Stretchery,Rehabilitacja i ortopedia,map,sprzet-do-rehabilitacji-i-fizjoterapii,,claude-draft
-185,/pasy-przepuklinowe-cat-185,Pasy przepuklinowe,Ortezy i stabilizatory,map,pasy-przepuklinowe,,claude-draft
+185,/pasy-przepuklinowe-cat-185,Pasy przepuklinowe,Ortezy i stabilizatory,map,pasy-przepuklinowe,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 186,/tasmy-do-fizjoterapii-cat-186,Taśmy do fizjoterapii,Rehabilitacja i ortopedia,map,tasmy-do-fizjoterapii,,claude-draft
 187,/oklady-zimno-cieple-cat-187,Okłady zimno-ciepłe,Rehabilitacja i ortopedia,map,oklady-zimno-cieple,,claude-draft
 188,/stetoskopy-cat-188,Stetoskopy,Urządzenia medyczne,parent,,No stethoscope category in the new shop.,claude-draft
@@ -169,13 +169,13 @@ legacy_id,legacy_path,legacy_name,legacy_parents,decision,approved_target_slug,r
 214,/ortezy-stawu-barkowego-cat-214,Ortezy stawu barkowego,Ortezy i stabilizatory > Kończyna górna,map,ortezy-barku-i-obojczyka,,claude-draft
 215,/ortezy-nadgarstka-cat-215,Ortezy nadgarstka,Ortezy i stabilizatory > Kończyna górna,map,ortezy-nadgarstka-i-przedramienia,,claude-draft
 216,/ortezy-przedramienia-cat-216,Ortezy przedramienia,Ortezy i stabilizatory > Kończyna górna,map,ortezy-nadgarstka-i-przedramienia,,claude-draft
-217,/ortezy-palca-cat-217,Ortezy palca,Ortezy i stabilizatory > Kończyna górna,map,ortezy-dloni,,claude-draft
-218,/ortezy-kciuka-cat-218,Ortezy kciuka,Ortezy i stabilizatory > Kończyna górna,map,ortezy-dloni,,claude-draft
-219,/temblaki-cat-219,Temblaki,Ortezy i stabilizatory,map,temblaki-na-reke,,claude-draft
+217,/ortezy-palca-cat-217,Ortezy palca,Ortezy i stabilizatory > Kończyna górna,map,ortezy-palcow,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
+218,/ortezy-kciuka-cat-218,Ortezy kciuka,Ortezy i stabilizatory > Kończyna górna,map,ortezy-kciuka,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
+219,/temblaki-cat-219,Temblaki,Ortezy i stabilizatory,map,temblaki,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 220,/aparaty-na-haluksy-cat-220,Aparaty na haluksy,Ortezy i stabilizatory > Kończyna dolna,map,aparaty-na-haluksy,,claude-draft
-221,/buty-typu-walker-cat-221,Buty typu Walker,Ortezy i stabilizatory > Kończyna dolna,map,walkery,,claude-draft
+221,/buty-typu-walker-cat-221,Buty typu Walker,Ortezy i stabilizatory > Kończyna dolna,map,walkery,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 222,/ortezy-na-stope-i-golen-cat-222,Ortezy na stopę i goleń,Ortezy i stabilizatory > Kończyna dolna,map,ortezy-podudzia,,claude-draft
-223,/ortezy-na-opadajaca-stope-cat-223,Ortezy na opadającą stopę,Ortezy i stabilizatory > Kończyna dolna,map,ortezy-stawu-skokowego-i-stopy,,claude-draft
+223,/ortezy-na-opadajaca-stope-cat-223,Ortezy na opadającą stopę,Ortezy i stabilizatory > Kończyna dolna,map,ortezy-na-opadajaca-stope,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 224,/skalpele-chirurgiczne-cat-224,Skalpele chirurgiczne,Urządzenia medyczne,map,seni24-iniekcja-narzedzia-i-akcesoria-medyczne-narzedzia-chirurgiczne-i-zabiegowe,,claude-draft
 225,/sprzet-do-cwiczen-cat-225,Sprzęt do ćwiczeń,Rehabilitacja i ortopedia,map,sprzet-do-rehabilitacji-i-fizjoterapii,,claude-draft
 226,/wagi-medyczne-cat-226,Wagi medyczne,Urządzenia medyczne,parent,,,claude-draft
@@ -185,14 +185,14 @@ legacy_id,legacy_path,legacy_name,legacy_parents,decision,approved_target_slug,r
 230,/laryngoskopy-cat-230,Laryngoskopy,Urządzenia medyczne,parent,,,claude-draft
 231,/zakiety-medyczne-cat-231,Żakiety medyczne,Odzież medyczna > Damska,map,zakiety-medyczne,,claude-draft
 232,/marynarki-medyczne-cat-232,Marynarki medyczne,Odzież medyczna > Męska,map,marynarki-medyczne-meskie,,claude-draft
-233,/pasy-ciazowe-cat-233,Pasy ciążowe,Ortezy i stabilizatory,map,pasy-ciazowe,,claude-draft
+233,/pasy-ciazowe-cat-233,Pasy ciążowe,Ortezy i stabilizatory,map,pasy-ciazowe,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 235,/terapia-zimnem-i-cieplem-cat-235,Terapia zimnem i ciepłem,,map,oklady-zimno-cieple,,claude-draft
 236,/materace-przeciwodlezynowe-cat-236,Materace przeciwodleżynowe,Materace i poduszki,map,materace-przeciwodlezynowe,,claude-draft
-237,/korektory-postawy-cat-237,Korektory Postawy,Ortezy i stabilizatory,map,korektory-wad-postawy,,claude-draft
+237,/korektory-postawy-cat-237,Korektory Postawy,Ortezy i stabilizatory,map,korektory-postawy,"Own subcategory again (catalogue:seo-subcategories, 2026-12-11).",claude-draft
 238,/walki-rehabilitacyjne-cat-238,Wałki rehabilitacyjne,Rehabilitacja i ortopedia > Sprzęt do ćwiczeń,map,walki-rehabilitacyjne,,claude-draft
 240,/chusty-i-turbany-po-chemioterapii-cat-240,Chusty i turbany po chemioterapii,,map,turbany-i-chusty,,claude-draft
-241,/turbany-po-chemioterapii-cat-241,Turbany po chemioterapii,Chusty i turbany po chemioterapii,map,turbany,,claude-draft
-242,/chusty-po-chemioterapii-cat-242,Chusty po chemioterapii,Chusty i turbany po chemioterapii,map,chusty,,claude-draft
+241,/turbany-po-chemioterapii-cat-241,Turbany po chemioterapii,Chusty i turbany po chemioterapii,map,turbany-i-chusty,Turbany i chusty po chemioterapii holds the chemotherapy turbans; Turbany is the wig supplier's 559 fashion turbans.,claude-draft
+242,/chusty-po-chemioterapii-cat-242,Chusty po chemioterapii,Chusty i turbany po chemioterapii,map,turbany-i-chusty,Turbany i chusty po chemioterapii holds the chemotherapy scarves; Chusty is the MISU line.,claude-draft
 243,/na-dzien-babci-i-dziadka-cat-243,Na dzień babci i dziadka,,gone,,Seasonal gift page with no products.,claude-draft
 244,/prezenty-na-dzien-kobiet-cat-244,Prezenty na Dzień Kobiet,,gone,,Seasonal gift page with no products.,claude-draft
 245,/zaopatrzenie-stopy-cukrzycowej-cat-245,Zaopatrzenie stopy cukrzycowej,,map,zaopatrzenie-stopy-cukrzycowej,,claude-draft
