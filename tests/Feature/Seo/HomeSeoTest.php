@@ -34,7 +34,7 @@ it('renders homepage SEO metadata, structured data and category links', function
         ->assertOk()
         ->assertSee('<title>Sklep medyczny Poznań – sprzęt rehabilitacyjny, ortezy, wypożyczalnia - Konji Shop</title>', false)
         ->assertSee('<meta property="og:image" content="'.asset('images/ortezka-logo-v4.png').'">', false)
-        ->assertSee('<meta name="description" content="Sklep medyczny Meta-Med w Poznaniu i online: sprzęt rehabilitacyjny, ortezy, stabilizatory i pieluchomajtki. Wypożyczalnia sprzętu medycznego i refundacja NFZ.">', false)
+        ->assertSee('<meta name="description" content="Sklep medyczny w Poznaniu i online: sprzęt rehabilitacyjny, ortezy, stabilizatory i pieluchomajtki. Wypożyczalnia sprzętu medycznego i refundacja NFZ.">', false)
         ->assertSee('<link rel="canonical" href="'.$homeUrl.'">', false)
         ->assertSee('"@type": "WebSite"', false)
         ->assertSee('"@type": "Organization"', false)
@@ -60,29 +60,16 @@ it('links the legal company to the storefront brand and logo in organization sch
 });
 
 it('keeps the local shop topics the old homepage ranked for', function (): void {
-    Config::set('legal.seller.store_name', 'Meta-Med');
-
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('<h1', false)
         ->assertSee('Sklep medyczny w Poznaniu i online')
-        ->assertSee('Sklep medyczny Meta-Med w Poznaniu')
-        ->assertSee('Stacjonarnie zapraszamy do sklepu medycznego Meta-Med')
+        ->assertSee('Sklep medyczny w Poznaniu</h2>', false)
+        ->assertSee('Stacjonarnie zapraszamy do naszego sklepu medycznego')
         ->assertSee(route('rental.index'), false)
         ->assertSee(route('legal.nfz'), false)
         ->assertSee(route('categories.show', 'higiena-i-nietrzymanie-moczu'), false)
-        ->assertSee('pieluchomajtki');
-});
-
-it('leaves the walk-in shop name out when it is not configured', function (): void {
-    Config::set('legal.seller.store_name', '');
-
-    $this->get(route('home'))
-        ->assertOk()
-        ->assertSee('<meta name="description" content="Sklep medyczny w Poznaniu i online:', false)
-        ->assertSee('Sklep medyczny w Poznaniu</h2>', false)
-        ->assertDontSee('Meta-Med')
-        ->assertDontSee('Stacjonarnie zapraszamy');
+        ->assertSee('pieluchomajtki')
+        ->assertDontSee('Meta-Med');
 });
 
 it('keeps the local copy off search result pages', function (): void {

@@ -34,8 +34,6 @@ return [
     'seller' => [
         'shop_name' => env('SHOP_NAME', 'ORTEZKA.PL'),
         'company_name' => env('SHOP_COMPANY_NAME', 'MAX-CORP sp. z o.o.'),
-        // Name of the walk-in shop at the street address; the old homepage ranked for it. Empty hides it.
-        'store_name' => env('SHOP_STORE_NAME', 'Meta-Med'),
         'identity_address' => env('SHOP_SELLER_IDENTITY_ADDRESS', ''),
         'representative' => env('SHOP_REPRESENTATIVE', ''),
         'street' => env('SHOP_STREET', 'Bolesława Prusa 20'),
