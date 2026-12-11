@@ -32,9 +32,9 @@ it('renders homepage SEO metadata, structured data and category links', function
     $this
         ->get($homeUrl)
         ->assertOk()
-        ->assertSee('<title>Ortezy, stabilizatory i odzież medyczna - Konji Shop</title>', false)
+        ->assertSee('<title>Sklep medyczny Poznań – sprzęt rehabilitacyjny, ortezy, wypożyczalnia - Konji Shop</title>', false)
         ->assertSee('<meta property="og:image" content="'.asset('images/ortezka-logo-v4.png').'">', false)
-        ->assertSee('<meta name="description" content="Kupuj odzież medyczną, stabilizatory, ortezy i produkty do regeneracji z dostawą na terenie Polski.">', false)
+        ->assertSee('<meta name="description" content="Sklep medyczny w Poznaniu i online: sprzęt rehabilitacyjny, ortezy, stabilizatory i pieluchomajtki. Wypożyczalnia sprzętu medycznego i refundacja NFZ.">', false)
         ->assertSee('<link rel="canonical" href="'.$homeUrl.'">', false)
         ->assertSee('"@type": "WebSite"', false)
         ->assertSee('"@type": "Organization"', false)
@@ -57,4 +57,23 @@ it('links the legal company to the storefront brand and logo in organization sch
     expect($organization['@type'])->toBe('Organization')
         ->and($organization['alternateName'])->toBe('Ortezka.pl')
         ->and($organization['logo'])->toBe(asset('images/ortezka-logo-v4.png'));
+});
+
+it('keeps the local shop topics the old homepage ranked for', function (): void {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Sklep medyczny w Poznaniu i online')
+        ->assertSee('Sklep medyczny w Poznaniu</h2>', false)
+        ->assertSee('Stacjonarnie zapraszamy do naszego sklepu medycznego')
+        ->assertSee(route('rental.index'), false)
+        ->assertSee(route('legal.nfz'), false)
+        ->assertSee(route('categories.show', 'higiena-i-nietrzymanie-moczu'), false)
+        ->assertSee('pieluchomajtki')
+        ->assertDontSee('Meta-Med');
+});
+
+it('keeps the local copy off search result pages', function (): void {
+    $this->get(route('home', ['q' => 'orteza']))
+        ->assertOk()
+        ->assertDontSee('Stacjonarnie zapraszamy');
 });

@@ -107,11 +107,11 @@
                         </span>
 
                         <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-                            Komfort i stabilizacja na każdy dzień
+                            Sklep medyczny w Poznaniu i online
                         </h1>
 
                         <p class="mt-6 max-w-2xl text-base leading-7 text-blue-50/90 sm:text-lg sm:leading-8">
-                            Ortezy, stabilizatory, odzież medyczna i produkty rehabilitacyjne dobrane z myślą o bezpieczeństwie, mobilności i wygodzie użytkowania.
+                            Sprzęt rehabilitacyjny, ortezy i stabilizatory, odzież medyczna i artykuły higieniczne z dostawą w całej Polsce. W Poznaniu prowadzimy też wypożyczalnię sprzętu medycznego.
                         </p>
 
                         <div class="mt-8 flex flex-wrap gap-3">
@@ -345,6 +345,35 @@
                             <h3 class="mt-5 text-xl font-bold tracking-tight text-slate-900">{{ $title }}</h3>
                             <p class="mt-3 text-sm leading-6 text-slate-600">{{ $description }}</p>
                         </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <section class="border-t border-slate-200 bg-slate-50">
+            <div class="mx-auto max-w-[1480px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+                <div class="max-w-3xl">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#1674c4]">Poznań i cała Polska</p>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Sklep medyczny w Poznaniu</h2>
+                    <p class="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+                        Ortezka.pl to internetowy sklep medyczny {{ $seller['company_name'] }}. Wysyłamy w całej Polsce sprzęt rehabilitacyjny, ortezy i stabilizatory, wyroby kompresyjne, odzież medyczną oraz artykuły na nietrzymanie moczu, w tym pieluchomajtki.
+                        Stacjonarnie zapraszamy do naszego sklepu medycznego przy ul. {{ $seller['street'] }} w Poznaniu.
+                    </p>
+                    <p class="mt-3 text-sm font-semibold text-slate-700">
+                        {{ $seller['street'] }}, {{ $seller['postcode'] }} {{ $seller['city'] }} · tel. <a href="tel:{{ preg_replace('/[^0-9+]/', '', $seller['phone']) }}" class="text-[#1674c4] hover:underline">{{ $seller['phone'] }}</a>
+                    </p>
+                </div>
+
+                <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ([
+                        [route('rental.index'), 'Wypożyczalnia sprzętu medycznego', 'Łóżka rehabilitacyjne, koncentratory tlenu, wózki inwalidzkie i inny sprzęt do wypożyczenia w Poznaniu i okolicach.'],
+                        [route('legal.nfz'), 'Refundacja NFZ', 'Realizujemy zlecenia NFZ na wyroby medyczne. Sprawdź, jak zrealizować zlecenie w naszym sklepie.'],
+                        [route('categories.show', 'mobilnosc-i-transport'), 'Wózki, balkoniki i kule', 'Wózki inwalidzkie, balkoniki, kule i podnośniki dla osób po urazach, operacjach i dla seniorów.'],
+                        [route('categories.show', 'higiena-i-nietrzymanie-moczu'), 'Pieluchomajtki i nietrzymanie moczu', 'Pieluchomajtki, majtki chłonne, podkłady i środki do pielęgnacji skóry dla dorosłych.'],
+                    ] as [$href, $title, $description])
+                        <a href="{{ $href }}" class="group rounded-[24px] border border-slate-200 bg-white p-6 transition hover:border-blue-200 hover:bg-blue-50/50">
+                            <h3 class="text-lg font-bold tracking-tight text-slate-900 group-hover:text-[#0b3b70]">{{ $title }}</h3>
+                            <p class="mt-3 text-sm leading-6 text-slate-600">{{ $description }}</p>
+                        </a>
                     @endforeach
                 </div>
             </div>
