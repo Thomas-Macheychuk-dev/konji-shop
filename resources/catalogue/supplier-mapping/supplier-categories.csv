@@ -1,0 +1,89 @@
+supplier_category,supplier_path,products,target_category,target_path,move_products
+corradomed,Corradomed,106,sprzet-sanitarny,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny,no
+corradomed-drazki,Corradomed > Drążki,4,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-drazki-bez-podwieszenia,Corradomed > Drążki > Bez podwieszenia,2,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-drazki-z-podwieszeniem,Corradomed > Drążki > Z podwieszeniem,2,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-krzeselka,Corradomed > Krzesełka,13,krzesla-pod-prysznic,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > KRZESŁA POD PRYSZNIC,yes
+corradomed-krzeselka-stale,Corradomed > Krzesełka > Stałe,2,krzesla-pod-prysznic,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > KRZESŁA POD PRYSZNIC,yes
+corradomed-krzeselka-taboret,Corradomed > Krzesełka > Taboret,1,krzesla-pod-prysznic,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > KRZESŁA POD PRYSZNIC,yes
+corradomed-krzeselka-uchylne,Corradomed > Krzesełka > Uchylne,10,krzesla-pod-prysznic,Opieka nad pacjentem > SPRZĘT POMOCNICZY DLA OSÓB STARSZYCH > KRZESŁA POD PRYSZNIC,yes
+corradomed-lustra,Corradomed > Lustra,4,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-lustra-boczne-ramy,Corradomed > Lustra > Boczne ramy,2,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-lustra-w-pelnej-ramie,Corradomed > Lustra > W pełnej ramie,2,akcesoria-sanitarne,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Akcesoria sanitarne,yes
+corradomed-meble-medyczne,Corradomed > Meble medyczne,10,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-kozetka,Corradomed > Meble medyczne > Kozetka,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-krzeslo-lekarskie,Corradomed > Meble medyczne > Krzesło lekarskie,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-parawan,Corradomed > Meble medyczne > Parawan,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-pobor-krwi,Corradomed > Meble medyczne > Pobór krwi,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-przewijak,Corradomed > Meble medyczne > Przewijak,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-schodki,Corradomed > Meble medyczne > Schodki,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-stojak-na-kroplowki,Corradomed > Meble medyczne > Stojak na kroplówki,1,inne-podparcia-stojaki-na-kroplowke-chwytaki,"Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Wyroby pomocnicze > Inne (podparcia, stojaki na kroplówkę, chwytaki)",yes
+corradomed-meble-medyczne-stolik-pod-aparature,Corradomed > Meble medyczne > Stolik pod aparaturę,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-stoliki-zabiegowe,Corradomed > Meble medyczne > Stoliki zabiegowe,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-meble-medyczne-taboret-lekarski,Corradomed > Meble medyczne > Taboret lekarski,1,meble-medyczne,NEW Sprzęt diagnostyczny i medyczny > Meble medyczne,yes
+corradomed-siedziska,Corradomed > Siedziska,3,lawki-nawannowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Ławki nawannowe,yes
+corradomed-siedziska-bez-oparcia,Corradomed > Siedziska > Bez oparcia,1,lawki-nawannowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Ławki nawannowe,yes
+corradomed-siedziska-z-oparciem,Corradomed > Siedziska > Z oparciem,1,lawki-nawannowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Ławki nawannowe,yes
+corradomed-siedziska-laweczka,Corradomed > Siedziska > Ławeczka,1,lawki-nawannowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Ławki nawannowe,yes
+corradomed-uchwyty,Corradomed > Uchwyty,72,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-do-wc,Corradomed > Uchwyty > Do WC,13,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-katowe,Corradomed > Uchwyty > Kątowe,10,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-proste,Corradomed > Uchwyty > Proste,5,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-prysznicowe,Corradomed > Uchwyty > Prysznicowe,9,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-uchylne,Corradomed > Uchwyty > Uchylne,9,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-umywalkowe-stale,Corradomed > Uchwyty > Umywalkowe stałe,14,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+corradomed-uchwyty-wannowe,Corradomed > Uchwyty > Wannowe,12,uchwyty-lazienkowe,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Uchwyty łazienkowe,yes
+sanipur,Sanipur,413,dom-i-dziecko,NEW Dom i dziecko,no
+sanipur-dla-domu,Sanipur > Dla Domu,136,dom-i-dziecko,NEW Dom i dziecko,no
+sanipur-dla-domu-koce,Sanipur > Dla Domu > Koce,10,koce-i-narzuty,NEW Dom i dziecko > Koce i narzuty,yes
+sanipur-dla-domu-koce-klasyczne-koce,Sanipur > Dla Domu > Koce > Klasyczne koce,9,koce-i-narzuty,NEW Dom i dziecko > Koce i narzuty,yes
+sanipur-dla-domu-koce-koce-z-rekawami,Sanipur > Dla Domu > Koce > Koce z rękawami,1,koce-i-narzuty,NEW Dom i dziecko > Koce i narzuty,yes
+sanipur-dla-domu-podklady-higieniczne,Sanipur > Dla Domu > Podkłady higieniczne,3,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel-podklady-i-przescieradla-ochronne,Higiena i nietrzymanie moczu > Podkłady i pościel > Podkłady i prześcieradła ochronne,yes
+sanipur-dla-domu-podklady-higieniczne-podklady-higieniczne-nieprzemakalne,Sanipur > Dla Domu > Podkłady higieniczne > Podkłady higieniczne nieprzemakalne,2,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel-podklady-i-przescieradla-ochronne,Higiena i nietrzymanie moczu > Podkłady i pościel > Podkłady i prześcieradła ochronne,yes
+sanipur-dla-domu-poduszki-ortopedyczne,Sanipur > Dla Domu > Poduszki ortopedyczne,2,poduszki-ortopedyczne,Rehabilitacja i ćwiczenia > Poduszki ortopedyczne,yes
+sanipur-dla-domu-poszewki-na-poduszki,Sanipur > Dla Domu > Poszewki na poduszki,10,poszewki-na-poduszki,NEW Dom i dziecko > Poszewki na poduszki,yes
+sanipur-dla-domu-poszewki-na-poduszki-poszewki-frotte,Sanipur > Dla Domu > Poszewki na poduszki > Poszewki Frotte,1,poszewki-na-poduszki,NEW Dom i dziecko > Poszewki na poduszki,yes
+sanipur-dla-domu-poszewki-na-poduszki-poszewki-jersey,Sanipur > Dla Domu > Poszewki na poduszki > Poszewki Jersey,1,poszewki-na-poduszki,NEW Dom i dziecko > Poszewki na poduszki,yes
+sanipur-dla-domu-poszewki-na-poduszki-poszewki-dekoracyjne,Sanipur > Dla Domu > Poszewki na poduszki > Poszewki dekoracyjne,7,poszewki-na-poduszki,NEW Dom i dziecko > Poszewki na poduszki,yes
+sanipur-dla-domu-poszewki-na-poduszki-poszewki-satynowe,Sanipur > Dla Domu > Poszewki na poduszki > Poszewki satynowe,1,poszewki-na-poduszki,NEW Dom i dziecko > Poszewki na poduszki,yes
+sanipur-dla-domu-posciele,Sanipur > Dla Domu > Pościele,44,posciel,NEW Dom i dziecko > Pościel,yes
+sanipur-dla-domu-posciele-posciel,Sanipur > Dla Domu > Pościele > Pościel,43,posciel,NEW Dom i dziecko > Pościel,yes
+sanipur-dla-domu-posciele-posciel-flanelowa,Sanipur > Dla Domu > Pościele > Pościel flanelowa,1,posciel,NEW Dom i dziecko > Pościel,yes
+sanipur-dla-domu-przescieradla,Sanipur > Dla Domu > Prześcieradła,20,przescieradla,NEW Dom i dziecko > Prześcieradła,yes
+sanipur-dla-dziecka,Sanipur > Dla dziecka,135,dla-dziecka,NEW Dom i dziecko > Dla dziecka,no
+sanipur-dla-dziecka-artykuly-tekstylne-dla-dzieci,Sanipur > Dla dziecka > Artykuły tekstylne dla dzieci,49,okrycia-kapielowe-i-pieluszki,NEW Dom i dziecko > Dla dziecka > Okrycia kąpielowe i pieluszki,yes
+sanipur-dla-dziecka-artykuly-tekstylne-dla-dzieci-akcesoria-do-wozka-dzieciecego,Sanipur > Dla dziecka > Artykuły tekstylne dla dzieci > Akcesoria do wózka dziecięcego,11,akcesoria-do-wozka-i-spiworki,NEW Dom i dziecko > Dla dziecka > Akcesoria do wózka i śpiworki,yes
+sanipur-dla-dziecka-artykuly-tekstylne-dla-dzieci-akcesoria-turystyczne-dla-dzieci,Sanipur > Dla dziecka > Artykuły tekstylne dla dzieci > Akcesoria turystyczne dla dzieci,1,dla-dziecka,NEW Dom i dziecko > Dla dziecka,yes
+sanipur-dla-dziecka-artykuly-tekstylne-dla-dzieci-hamaki-do-wanienki,Sanipur > Dla dziecka > Artykuły tekstylne dla dzieci > Hamaki do wanienki,1,okrycia-kapielowe-i-pieluszki,NEW Dom i dziecko > Dla dziecka > Okrycia kąpielowe i pieluszki,yes
+sanipur-dla-dziecka-artykuly-tekstylne-dla-dzieci-kocyki,Sanipur > Dla dziecka > Artykuły tekstylne dla dzieci > Kocyki,35,kocyki-i-otulacze,NEW Dom i dziecko > Dla dziecka > Kocyki i otulacze,yes
+sanipur-dla-dziecka-materace-dzieciece,Sanipur > Dla dziecka > Materace dziecięce,7,materace-i-gniazda-niemowlece,NEW Dom i dziecko > Dla dziecka > Materace i gniazda niemowlęce,yes
+sanipur-dla-dziecka-materace-dzieciece-gniazda-niemowlece,Sanipur > Dla dziecka > Materace dziecięce > Gniazda niemowlęce,3,materace-i-gniazda-niemowlece,NEW Dom i dziecko > Dla dziecka > Materace i gniazda niemowlęce,yes
+sanipur-dla-dziecka-materace-dzieciece-materace-do-lozeczka-dzieciecego,Sanipur > Dla dziecka > Materace dziecięce > Materace do łóżeczka dziecięcego,1,materace-i-gniazda-niemowlece,NEW Dom i dziecko > Dla dziecka > Materace i gniazda niemowlęce,yes
+sanipur-dla-dziecka-materace-dzieciece-materace-wedlug-stopnia-twardosci,Sanipur > Dla dziecka > Materace dziecięce > Materace według stopnia twardości,2,materace-i-gniazda-niemowlece,NEW Dom i dziecko > Dla dziecka > Materace i gniazda niemowlęce,yes
+sanipur-dla-dziecka-ochraniacze-na-materac,Sanipur > Dla dziecka > Ochraniacze na materac,1,przescieradla-dzieciece,NEW Dom i dziecko > Dla dziecka > Prześcieradła dziecięce,yes
+sanipur-dla-dziecka-ochraniacze-na-materac-ochraniacze-nieprzemakalne-i-oddychajace,Sanipur > Dla dziecka > Ochraniacze na materac > Ochraniacze nieprzemakalne i oddychające,1,przescieradla-dzieciece,NEW Dom i dziecko > Dla dziecka > Prześcieradła dziecięce,yes
+sanipur-dla-dziecka-poduszki-dla-dzieci,Sanipur > Dla dziecka > Poduszki dla dzieci,27,poduszki-dla-mamy-i-niemowlat,NEW Dom i dziecko > Dla dziecka > Poduszki dla mamy i niemowląt,yes
+sanipur-dla-dziecka-poduszki-dla-dzieci-poduszki-dla-mamy,Sanipur > Dla dziecka > Poduszki dla dzieci > Poduszki dla mamy,22,poduszki-dla-mamy-i-niemowlat,NEW Dom i dziecko > Dla dziecka > Poduszki dla mamy i niemowląt,yes
+sanipur-dla-dziecka-poduszki-dla-dzieci-poduszki-dla-niemowlat,Sanipur > Dla dziecka > Poduszki dla dzieci > Poduszki dla niemowląt,5,poduszki-dla-mamy-i-niemowlat,NEW Dom i dziecko > Dla dziecka > Poduszki dla mamy i niemowląt,yes
+sanipur-dla-dziecka-przescieradla-dzieciece,Sanipur > Dla dziecka > Prześcieradła dziecięce,7,przescieradla-dzieciece,NEW Dom i dziecko > Dla dziecka > Prześcieradła dziecięce,yes
+sanipur-kolekcje,Sanipur > Kolekcje,1,posciel,NEW Dom i dziecko > Pościel,yes
+sanipur-kolekcje-kolekcja-prestige,Sanipur > Kolekcje > Kolekcja Prestige,1,posciel,NEW Dom i dziecko > Pościel,yes
+sanipur-medyczne,Sanipur > Medyczne,101,opieka-nad-pacjentem,Opieka nad pacjentem,no
+sanipur-medyczne-akcesoria-rehabilitacyjne,Sanipur > Medyczne > Akcesoria rehabilitacyjne,25,poduszki-ortopedyczne,Rehabilitacja i ćwiczenia > Poduszki ortopedyczne,yes
+sanipur-medyczne-akcesoria-rehabilitacyjne-krazki-przeciwodlezynowe,Sanipur > Medyczne > Akcesoria rehabilitacyjne > Krążki przeciwodleżynowe,1,seni24-rehabilitacja-i-likwidacja-barier-produkty-przeciwodlezynowe-krazki-i-poduszki-przeciwodlezynowe,Opieka nad pacjentem > Produkty przeciwodleżynowe > Krążki i poduszki przeciwodleżynowe,yes
+sanipur-medyczne-akcesoria-rehabilitacyjne-ksztaltki-rehabilitacyjne,Sanipur > Medyczne > Akcesoria rehabilitacyjne > Kształtki rehabilitacyjne,9,akcesoria-do-pozycjonowania,Opieka nad pacjentem > Akcesoria do pozycjonowania,yes
+sanipur-medyczne-akcesoria-rehabilitacyjne-poduszki-ortopedyczne-sanipur,Sanipur > Medyczne > Akcesoria rehabilitacyjne > Poduszki ortopedyczne Sanipur,13,poduszki-ortopedyczne,Rehabilitacja i ćwiczenia > Poduszki ortopedyczne,yes
+sanipur-medyczne-materace-medyczne,Sanipur > Medyczne > Materace medyczne,21,materace-do-rehabilitacji,Rehabilitacja i ćwiczenia > Materace przeciwodleżynowe i rehabilitacyjne > Materace do rehabilitacji,yes
+sanipur-medyczne-materace-medyczne-materace-przeciwodlezynowe,Sanipur > Medyczne > Materace medyczne > Materace przeciwodleżynowe,8,materace-przeciwodlezynowe,Opieka nad pacjentem > Materace przeciwodleżynowe,yes
+sanipur-medyczne-materace-medyczne-materace-rehabilitacyjne,Sanipur > Medyczne > Materace medyczne > Materace rehabilitacyjne,12,materace-do-rehabilitacji,Rehabilitacja i ćwiczenia > Materace przeciwodleżynowe i rehabilitacyjne > Materace do rehabilitacji,yes
+sanipur-medyczne-posciel-nieprzemakalna,Sanipur > Medyczne > Pościel nieprzemakalna,10,posciel-nieprzemakalna,Opieka nad pacjentem > Sprzęt pomocniczy i sanitarny > Sprzęt sanitarny > Pościel nieprzemakalna,yes
+sanipur-medyczne-przescieradla-i-podklady-higieniczne,Sanipur > Medyczne > Prześcieradła i podkłady higieniczne,10,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel-podklady-i-przescieradla-ochronne,Higiena i nietrzymanie moczu > Podkłady i pościel > Podkłady i prześcieradła ochronne,yes
+sanipur-medyczne-przescieradla-i-podklady-higieniczne-podklady-higieniczne,Sanipur > Medyczne > Prześcieradła i podkłady higieniczne > Podkłady higieniczne,5,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel-podklady-i-przescieradla-ochronne,Higiena i nietrzymanie moczu > Podkłady i pościel > Podkłady i prześcieradła ochronne,yes
+sanipur-medyczne-przescieradla-i-podklady-higieniczne-przescieradla-nieprzemakalne,Sanipur > Medyczne > Prześcieradła i podkłady higieniczne > Prześcieradła nieprzemakalne,5,seni24-higiena-i-pielegnacja-specjalistyczna-podklady-i-posciel-podklady-i-przescieradla-ochronne,Higiena i nietrzymanie moczu > Podkłady i pościel > Podkłady i prześcieradła ochronne,yes
+sanipur-medyczne-sliniaki-i-reczniki,Sanipur > Medyczne > Śliniaki i ręczniki,8,seni24-higiena-i-pielegnacja-specjalistyczna-produkty-higieniczne-i-ochronne-sliniaki-dla-doroslych,Opieka nad pacjentem > Produkty higieniczne i ochronne > Śliniaki dla dorosłych,yes
+sanipur-medyczne-sliniaki-i-reczniki-sliniaki-dla-doroslych,Sanipur > Medyczne > Śliniaki i ręczniki > Śliniaki dla dorosłych,8,seni24-higiena-i-pielegnacja-specjalistyczna-produkty-higieniczne-i-ochronne-sliniaki-dla-doroslych,Opieka nad pacjentem > Produkty higieniczne i ochronne > Śliniaki dla dorosłych,yes
+sanipur-pozostale,Sanipur > Pozostałe,13,dom-i-dziecko,NEW Dom i dziecko,no
+sanipur-posciel-dla-dzieci,Sanipur > Pościel dla dzieci,18,posciel-dla-dzieci,NEW Dom i dziecko > Dla dziecka > Pościel i ochraniacze do łóżeczka,yes
+sanipur-przescieradla-dzieciece-jednobarwne,Sanipur > Prześcieradła dziecięce jednobarwne,8,przescieradla-dzieciece,NEW Dom i dziecko > Dla dziecka > Prześcieradła dziecięce,yes
+sanipur-przescieradla-dzieciece-wzorzyste,Sanipur > Prześcieradła dziecięce wzorzyste,1,przescieradla-dzieciece,NEW Dom i dziecko > Dla dziecka > Prześcieradła dziecięce,yes
+seni24,Seni24,48,higiena-i-nietrzymanie-moczu,Higiena i nietrzymanie moczu,no

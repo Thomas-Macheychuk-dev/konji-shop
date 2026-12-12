@@ -1,0 +1,17 @@
+slug,name,parent_slug
+meble-medyczne,Meble medyczne,sprzet-medyczny
+dom-i-dziecko,Dom i dziecko,
+posciel,Pościel,dom-i-dziecko
+koce-i-narzuty,Koce i narzuty,dom-i-dziecko
+poszewki-na-poduszki,Poszewki na poduszki,dom-i-dziecko
+przescieradla,Prześcieradła,dom-i-dziecko
+koldry-poduszki-i-nakladki-na-materac,"Kołdry, poduszki i nakładki na materac",dom-i-dziecko
+reczniki-i-tekstylia-domowe,Ręczniki i tekstylia domowe,dom-i-dziecko
+dla-dziecka,Dla dziecka,dom-i-dziecko
+posciel-dla-dzieci,Pościel i ochraniacze do łóżeczka,dla-dziecka
+przescieradla-dzieciece,Prześcieradła dziecięce,dla-dziecka
+kocyki-i-otulacze,Kocyki i otulacze,dla-dziecka
+okrycia-kapielowe-i-pieluszki,Okrycia kąpielowe i pieluszki,dla-dziecka
+poduszki-dla-mamy-i-niemowlat,Poduszki dla mamy i niemowląt,dla-dziecka
+materace-i-gniazda-niemowlece,Materace i gniazda niemowlęce,dla-dziecka
+akcesoria-do-wozka-i-spiworki,Akcesoria do wózka i śpiworki,dla-dziecka
