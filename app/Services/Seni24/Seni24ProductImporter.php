@@ -326,8 +326,15 @@ final class Seni24ProductImporter
 
         $category = Category::withTrashed()->where('slug', $baseSlug)->first();
 
+        // A category moved under one of the shop's departments (e.g. "Nietrzymanie moczu" into "Higiena i
+        // nietrzymanie moczu") is still this Seni24 category. Reuse it where it now is: creating a "-2"
+        // copy under the old parent made a new duplicate on every import run.
         if ($category !== null && $category->parent_id !== $parent?->id) {
-            $category = null;
+            if ($category->trashed()) {
+                $category->restore();
+            }
+
+            return $category;
         }
 
         $attributes = [
