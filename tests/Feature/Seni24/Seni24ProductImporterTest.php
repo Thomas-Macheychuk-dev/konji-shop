@@ -332,3 +332,24 @@ it('does not copy the seni24 sales line into the short or meta description', fun
         ->and($product->getRawOriginal('seo_description'))->not->toContain('Darmowa dostawa')
         ->and($product->getRawOriginal('seo_description'))->toContain('Kubek z ustnikiem ułatwia picie');
 });
+
+it('keeps using a Seni24 category that was moved under a shop department instead of copying it', function (): void {
+    $importer = app(Seni24ProductImporter::class);
+    $fixture = seni24PricedFixture();
+
+    $product = $importer->import($fixture, null, false)['product'];
+    $leaf = $product->fresh('categories')->categories->firstWhere('pivot.is_primary', true);
+    expect($leaf?->parent_id)->not->toBeNull();
+
+    $department = Category::query()->create(['name' => 'Higiena i nietrzymanie moczu', 'slug' => 'higiena-i-nietrzymanie-moczu', 'status' => 'active']);
+    $leaf->update(['parent_id' => $department->id]);
+    $categoriesBefore = Category::withTrashed()->count();
+
+    $importer->import($fixture, null, false);
+    $importer->import($fixture, null, false);
+
+    expect(Category::withTrashed()->count())->toBe($categoriesBefore)
+        ->and(Category::query()->where('slug', 'like', $leaf->slug.'-%')->exists())->toBeFalse()
+        ->and($leaf->fresh()->parent_id)->toBe($department->id)
+        ->and($product->fresh('categories')->categories->firstWhere('pivot.is_primary', true)?->id)->toBe($leaf->id);
+});

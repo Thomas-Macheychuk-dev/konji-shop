@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Services\Storefront\ActiveCategorySubtree;
 use App\Services\Storefront\ProductListing;
 use App\Services\Storefront\StorefrontCache;
+use App\Support\Catalogue\DuplicateCategory;
 use App\Support\Catalogue\OrthosisBodyPart;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -74,6 +75,11 @@ final class CategoryProductIndexController extends Controller
             if (Category::query()->where('slug', $targetSlug)->where('status', CategoryStatus::ACTIVE->value)->exists()) {
                 return redirect()->route('categories.show', $targetSlug, 301);
             }
+        }
+
+        if (! $category->status->isActive() && ($original = DuplicateCategory::originalOf($category)) !== null) {
+            // A numbered copy folded by catalogue:fold-duplicate-categories goes to the category it repeated.
+            return redirect()->route('categories.show', $original->slug, 301);
         }
 
         if (! $category->status->isActive()) {
