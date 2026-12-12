@@ -72,6 +72,8 @@ use App\Http\Controllers\CartItemUpdateController;
 use App\Http\Controllers\CartShowController;
 use App\Http\Controllers\CartSummaryController;
 use App\Http\Controllers\CategoryIndexController;
+use App\Http\Controllers\BrandIndexController;
+use App\Http\Controllers\BrandShowController;
 use App\Http\Controllers\CategoryProductIndexController;
 use App\Http\Controllers\Checkout\CheckoutShippingQuoteController;
 use App\Http\Controllers\Checkout\InPostParcelLockerSearchController;
@@ -110,6 +112,12 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::get('/categories', CategoryIndexController::class)
     ->name('categories.index');
+
+Route::get('/marki', BrandIndexController::class)
+    ->name('brands.index');
+Route::get('/marki/{brand}', BrandShowController::class)
+    ->where('brand', '[a-z0-9-]{1,100}')
+    ->name('brands.show');
 Route::get('/categories/{category:slug}', CategoryProductIndexController::class)
     ->name('categories.show');
 

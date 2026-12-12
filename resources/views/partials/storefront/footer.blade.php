@@ -82,6 +82,7 @@
                     @empty
                         <a href="{{ route('home') }}#categories" class="text-blue-100/70 transition hover:text-white">Przeglądaj ofertę</a>
                     @endforelse
+                    <a href="{{ route('brands.index') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Marki i producenci</a>
                 </nav>
             </div>
 

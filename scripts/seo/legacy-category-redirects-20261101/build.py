@@ -21,7 +21,10 @@ MANUAL_PATHS = ROOT / 'manual-paths.csv'
 # Categories archived after the decisions were made (catalogue:reorganise, 2026-11-05) and the page they now
 # redirect to; targets are rewritten so a legacy URL reaches the final page in one hop.
 ARCHIVED_TARGETS = ROOT / 'archived-category-targets.csv'
-MANUAL_TARGET = re.compile(r'^/(products|categories)/[a-z0-9-]+$')
+# Brand pages (/marki/{slug}) that old /brand/N-name URLs may target, each checked on staging to list at least
+# Brands::MIN_INDEXED_PRODUCTS products, so the redirect never lands on a noindex page.
+BRAND_PAGES = ROOT / 'brand-pages.csv'
+MANUAL_TARGET = re.compile(r'^/(products|categories|marki)/[a-z0-9-]+$')
 GONE = '410'
 LEGACY_PRODUCT = re.compile(r'^/[^/]+-id-(\d+)$')
 LEGACY_CATEGORY = re.compile(r'^/[^/]+-cat-(\d+)$')
@@ -130,8 +133,11 @@ def build():
         target = f'/categories/{r["target_slug"]}' if r['target_slug'] else GONE
         add(r['path'], target, 'category', f'legacy category {lid}' + (f' via {r["via"]}' if r['via'] else ''))
 
+    brand_pages = {r['slug'] for r in csv.DictReader(BRAND_PAGES.read_text(encoding='utf-8').splitlines())}
     for row in csv.DictReader(MANUAL_PATHS.read_text(encoding='utf-8').splitlines()):
-        if not MANUAL_TARGET.match(row['target']) or (row['target'].startswith('/categories/') and row['target'][12:] not in active):
+        if (not MANUAL_TARGET.match(row['target'])
+                or (row['target'].startswith('/categories/') and row['target'][12:] not in active)
+                or (row['target'].startswith('/marki/') and row['target'][7:] not in brand_pages)):
             raise ValueError(f'manual target {row["target"]} for {row["legacy_path"]} is not valid')
         add(row['legacy_path'], row['target'], 'page', row['reason'])
 
