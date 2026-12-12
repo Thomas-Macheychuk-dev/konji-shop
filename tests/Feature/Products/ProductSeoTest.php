@@ -385,7 +385,10 @@ it('leaves GTIN out when it is ambiguous or invalid', function (): void {
         ->and(ProductIdentifiers::gtin('<p>EAN 5901234123457, EAN 4006381333931</p>', 1))->toBeNull()
         ->and(ProductIdentifiers::gtin('<p>Kod EAN5903</p>', 1))->toBeNull()
         ->and(ProductIdentifiers::brandName('Antar Spółka Jawna'))->toBe('Antar')
-        ->and(ProductIdentifiers::brandName('Medi GmbH'))->toBe('Medi');
+        ->and(ProductIdentifiers::brandName('Medi GmbH'))->toBe('Medi')
+        ->and(ProductIdentifiers::brandName('Pani Teresa Medica Sa'))->toBe('Pani Teresa Medica')
+        ->and(ProductIdentifiers::brandName('TZMO SA'))->toBe('TZMO')
+        ->and(ProductIdentifiers::brandName('Sanitas'))->toBe('Sanitas');
 });
 
 it('prefers the default variant GTIN for products with several variants', function (): void {

@@ -215,7 +215,7 @@ final class Brands
     private static function displayName(string $value): ?string
     {
         // Notified-body notes and sub-brand remarks that some imports append to the manufacturer.
-        $value = (string) preg_replace(['/\s*numer jednostki notyfikowanej.*$/iu', '/\s*\((?:marka|brand)\b[^)]*\)/iu', '/\s+S\.?A\.?$/u'], '', $value);
+        $value = (string) preg_replace(['/\s*numer jednostki notyfikowanej.*$/iu', '/\s*\((?:marka|brand)\b[^)]*\)/iu'], '', $value);
         $name = ProductIdentifiers::brandName($value);
 
         if ($name === null || mb_strtoupper($name) !== $name || preg_match_all('/\p{L}/u', $name) <= 4) {
