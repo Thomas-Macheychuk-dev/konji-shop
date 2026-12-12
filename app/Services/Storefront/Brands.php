@@ -17,7 +17,10 @@ use Illuminate\Support\Facades\DB;
  * never a brand. Brands with fewer than MIN_INDEXED_PRODUCTS active products still get a page, kept out
  * of the index, the sitemap and the brand list, so a near-empty page does not compete in search.
  *
- * @phpstan-type Brand array{slug: string, name: string, count: int}
+ * Supplier imports spell one brand several ways ("TZMO", "TZMO S.A. Numer jednostki notyfikowanej N/D"); spellings that
+ * clean up to the same name are one brand, named and addressed by its most used slug. The other slugs redirect to it.
+ *
+ * @phpstan-type Brand array{slug: string, name: string, count: int, slugs: list<string>}
  */
 final class Brands
 {
@@ -33,7 +36,7 @@ final class Brands
     {
         return $this->cache->rememberVersioned(
             StorefrontCache::NAMESPACE_CATALOGUE,
-            'brands.v1',
+            'brands.v2',
             fn (): array => $this->load(),
             $this->cache->categoryPageTtlSeconds(),
         );
@@ -45,10 +48,16 @@ final class Brands
         return array_filter($this->all(), static fn (array $brand): bool => self::isIndexed($brand));
     }
 
-    /** @return Brand|null */
+    /** @return Brand|null The brand this slug belongs to; its own slug may differ when $slug is another spelling. */
     public function find(string $slug): ?array
     {
-        return $this->all()[$slug] ?? null;
+        foreach ($this->all() as $brand) {
+            if (in_array($slug, $brand['slugs'], true)) {
+                return $brand;
+            }
+        }
+
+        return null;
     }
 
     /** @param Brand $brand */
@@ -60,14 +69,15 @@ final class Brands
     /**
      * Active categories holding the brand's products as their main category, most products first.
      *
+     * @param  Brand  $brand
      * @return list<array{slug: string, name: string, root: string, count: int}>
      */
-    public function categories(string $slug): array
+    public function categories(array $brand): array
     {
         return $this->cache->rememberVersioned(
             StorefrontCache::NAMESPACE_CATALOGUE,
-            'brands.categories.v1.'.$slug,
-            fn (): array => $this->loadCategories($slug),
+            'brands.categories.v2.'.$brand['slug'],
+            fn (): array => $this->loadCategories($brand['slugs']),
             $this->cache->categoryPageTtlSeconds(),
         );
     }
@@ -80,35 +90,52 @@ final class Brands
             [$this->shopSettings->shopName(), $this->shopSettings->companyName(), (string) config('app.name')],
         ));
 
-        $counts = $this->brandProducts()
-            ->groupBy('attribute_values.slug')
-            ->select('attribute_values.slug', DB::raw('COUNT(DISTINCT product_attribute_value.product_id) AS products_count'))
-            ->pluck('products_count', 'slug');
-
-        // The spelling used by the most products names the brand ("Tynor", not "TYNOR").
-        $names = [];
-        $spellings = $this->brandProducts()
-            ->groupBy('attribute_values.slug', 'attribute_values.value')
-            ->select('attribute_values.slug', 'attribute_values.value', DB::raw('COUNT(DISTINCT product_attribute_value.product_id) AS products_count'))
-            ->orderByDesc('products_count')
-            ->orderBy('attribute_values.value')
+        $rows = $this->brandProducts()
+            ->select('attribute_values.slug', 'attribute_values.value', 'product_attribute_value.product_id')
             ->get();
 
-        foreach ($spellings as $row) {
-            $names[(string) $row->slug] ??= self::displayName((string) $row->value);
+        /** @var array<string, array<int, true>> $products */
+        $products = [];
+        /** @var array<string, array<string, int>> $spellings */
+        $spellings = [];
+
+        foreach ($rows as $row) {
+            $slug = (string) $row->slug;
+
+            if (preg_match('/^[a-z0-9-]{1,100}$/', $slug) !== 1) {
+                continue;
+            }
+
+            $products[$slug][(int) $row->product_id] = true;
+            $spellings[$slug][(string) $row->value] = ($spellings[$slug][(string) $row->value] ?? 0) + 1;
+        }
+
+        // Slugs grouped by the cleaned-up name of their most used spelling ("Tynor", not "TYNOR").
+        $groups = [];
+
+        foreach ($spellings as $slug => $values) {
+            arsort($values);
+            $name = self::displayName((string) array_key_first($values));
+
+            if ($name === null || in_array(self::key($name), $notBrands, true)) {
+                continue;
+            }
+
+            $groups[self::key($name)][] = ['slug' => (string) $slug, 'name' => $name, 'count' => count($products[$slug])];
         }
 
         $brands = [];
 
-        foreach ($counts as $slug => $count) {
-            $slug = (string) $slug;
-            $name = $names[$slug] ?? null;
+        foreach ($groups as $members) {
+            usort($members, static fn (array $a, array $b): int => [$b['count'], $a['slug']] <=> [$a['count'], $b['slug']]);
+            $slugs = array_column($members, 'slug');
+            $ids = [];
 
-            if ($name === null || preg_match('/^[a-z0-9-]{1,100}$/', $slug) !== 1 || in_array(self::key($name), $notBrands, true)) {
-                continue;
+            foreach ($slugs as $slug) {
+                $ids += $products[$slug];
             }
 
-            $brands[$slug] = ['slug' => $slug, 'name' => $name, 'count' => (int) $count];
+            $brands[$members[0]['slug']] = ['slug' => $members[0]['slug'], 'name' => $members[0]['name'], 'count' => count($ids), 'slugs' => $slugs];
         }
 
         uasort($brands, static fn (array $a, array $b): int => strcoll(mb_strtolower($a['name']), mb_strtolower($b['name'])) ?: strcmp($a['slug'], $b['slug']));
@@ -116,11 +143,14 @@ final class Brands
         return $brands;
     }
 
-    /** @return list<array{slug: string, name: string, root: string, count: int}> */
-    private function loadCategories(string $slug): array
+    /**
+     * @param  list<string>  $slugs
+     * @return list<array{slug: string, name: string, root: string, count: int}>
+     */
+    private function loadCategories(array $slugs): array
     {
         $productIds = $this->brandProducts()
-            ->where('attribute_values.slug', $slug)
+            ->whereIn('attribute_values.slug', $slugs)
             ->select('product_attribute_value.product_id');
 
         $counts = DB::table('category_product')
@@ -184,6 +214,8 @@ final class Brands
      */
     private static function displayName(string $value): ?string
     {
+        // Notified-body notes and sub-brand remarks that some imports append to the manufacturer.
+        $value = (string) preg_replace(['/\s*numer jednostki notyfikowanej.*$/iu', '/\s*\((?:marka|brand)\b[^)]*\)/iu', '/\s+S\.?A\.?$/u'], '', $value);
         $name = ProductIdentifiers::brandName($value);
 
         if ($name === null || mb_strtoupper($name) !== $name || preg_match_all('/\p{L}/u', $name) <= 4) {
