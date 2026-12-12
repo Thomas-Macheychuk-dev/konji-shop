@@ -133,3 +133,37 @@ it('lists indexable brands on the brand index and in the sitemap, never the shop
 it('links the brand index from the footer', function (): void {
     $this->get('/')->assertOk()->assertSee(route('brands.index'), false);
 });
+
+it('merges spellings of one brand into one page and redirects the others to it', function (): void {
+    foreach (range(1, 3) as $number) {
+        brandPageProduct('Pieluchomajtki Seni '.$number, 'TZMO');
+    }
+    brandPageProduct('Podkłady Seni', 'TZMO S.A. Numer jednostki notyfikowanej N/D');
+    brandPageProduct('Majtki Seni', 'TZMO S.A. (marka Seni)', ['attribute' => 'marka']);
+    foreach (range(1, 3) as $number) {
+        brandPageProduct('Pończochy '.$number, 'Pani Teresa Medica SA');
+    }
+
+    $this->get('/marki')
+        ->assertOk()
+        ->assertSee(route('brands.show', 'tzmo'), false)
+        ->assertDontSee('notyfikowanej')
+        ->assertDontSee('(marka Seni)')
+        ->assertSee('Pani Teresa Medica<', false);
+
+    $this->get('/marki/tzmo-sa-numer-jednostki-notyfikowanej-nd')->assertRedirect(route('brands.show', 'tzmo'))->assertStatus(301);
+
+    expect($this->get('/marki/tzmo')->assertOk()->viewData('products')->total())->toBe(5);
+});
+
+it('never cuts a long brand title mid-word', function (): void {
+    foreach (range(1, 3) as $number) {
+        brandPageProduct('Peruka '.$number, 'Rokoko Hair Company', ['category' => 'peruki-damskie', 'category_name' => 'Peruki damskie']);
+        brandPageProduct('Opaska '.$number, 'Rokoko Hair Company', ['category' => 'opaski-na-wlosy-karnawalowe-i-imprezowe', 'category_name' => 'Opaski']);
+    }
+    Category::query()->where('slug', 'ortezy-i-stabilizatory')->update(['name' => 'Peruki imprezowe i karnawałowe na każdą okazję']);
+
+    $this->get('/marki/rokoko-hair-company')
+        ->assertOk()
+        ->assertSee('<title>Rokoko Hair Company – Peruki imprezowe i karnawałowe na każdą okazję - ', false);
+});

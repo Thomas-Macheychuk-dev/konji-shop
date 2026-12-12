@@ -9,6 +9,7 @@ use App\Services\Storefront\ProductListing;
 use App\Services\Storefront\StorefrontCache;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 
 /**
@@ -23,10 +24,15 @@ final class BrandShowController extends Controller
         private readonly ProductListing $listing,
     ) {}
 
-    public function __invoke(string $brand): View
+    public function __invoke(string $brand): View|RedirectResponse
     {
         $found = $this->brands->find($brand);
         abort_if($found === null, 404);
+
+        // Another spelling of the brand ("tzmo-sa") has one page, under the brand's own slug.
+        if ($found['slug'] !== $brand) {
+            return redirect()->route('brands.show', $found['slug'], 301);
+        }
 
         // "?page=abc" or "?page=0" is not a page of this listing.
         abort_if(request()->has('page') && preg_match('/^[1-9]\d{0,5}$/', (string) request()->query('page')) !== 1, 404);
@@ -36,9 +42,9 @@ final class BrandShowController extends Controller
         // Every product here is the brand's, so a brand filter has nothing to choose.
         $filters['brands'] = [];
         $isFiltered = $this->listing->hasActiveFilters($filters) || $filters['sort'] !== array_key_first(ProductListing::SORTS);
-        $ofBrand = fn (): Builder => $this->listing->query()->whereHas('attributeValues', function (Builder $values) use ($brand): void {
+        $ofBrand = fn (): Builder => $this->listing->query()->whereHas('attributeValues', function (Builder $values) use ($found): void {
             $values
-                ->where('attribute_values.slug', $brand)
+                ->whereIn('attribute_values.slug', $found['slugs'])
                 ->whereHas('attribute', fn (Builder $attribute) => $attribute->whereIn('slug', ProductListing::BRAND_ATTRIBUTE_SLUGS));
         });
 
@@ -62,13 +68,13 @@ final class BrandShowController extends Controller
         $brandUrl = route('brands.show', $brand);
         $products->withPath($brandUrl)->appends($this->listing->queryParameters($filters, array_key_first(ProductListing::SORTS)));
 
-        $categories = $this->brands->categories($brand);
+        $categories = $this->brands->categories($found);
         $roots = array_values(array_unique(array_column($categories, 'root')));
         $name = $found['name'];
         $countText = $found['count'].' '.trans_choice('produkt|produkty|produktów', $found['count']);
         $topCategories = array_slice(array_column($categories, 'name'), 0, 3);
 
-        $seoTitle = $this->limitText($name.' – '.($roots === [] ? 'produkty marki' : implode(', ', array_slice($roots, 0, 2))), 70);
+        $seoTitle = $this->title($name, $roots);
         $intro = $name.' w Ortezka.pl: '.$countText.' marki'
             .($topCategories === [] ? '' : ', m.in. '.implode(', ', array_map(mb_strtolower(...), $topCategories)))
             .'. Sprawdź ceny, rozmiary i dostępność.';
@@ -107,6 +113,25 @@ final class BrandShowController extends Controller
                 ],
             ]],
         ]);
+    }
+
+    /**
+     * "{Brand} – {root}, {root}", with as many of the brand's top-level categories as fit in 70 characters,
+     * so a long name is never cut mid-word.
+     *
+     * @param  list<string>  $roots
+     */
+    private function title(string $name, array $roots): string
+    {
+        $title = $name.' – '.($roots === [] ? 'produkty marki' : array_shift($roots));
+
+        foreach (array_slice($roots, 0, 1) as $root) {
+            if (mb_strlen($title.', '.$root) <= 70) {
+                $title .= ', '.$root;
+            }
+        }
+
+        return $title;
     }
 
     private function limitText(string $text, int $limit): string
