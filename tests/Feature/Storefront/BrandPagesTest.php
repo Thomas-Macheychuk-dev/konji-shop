@@ -141,7 +141,7 @@ it('merges spellings of one brand into one page and redirects the others to it',
     brandPageProduct('Podkłady Seni', 'TZMO S.A. Numer jednostki notyfikowanej N/D');
     brandPageProduct('Majtki Seni', 'TZMO S.A. (marka Seni)', ['attribute' => 'marka']);
     foreach (range(1, 3) as $number) {
-        brandPageProduct('Pończochy '.$number, 'Pani Teresa Medica SA');
+        brandPageProduct('Pończochy '.$number, 'Pani Teresa Medica Sa');
     }
 
     $this->get('/marki')

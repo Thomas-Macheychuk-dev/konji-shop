@@ -23,7 +23,7 @@ final class ProductIdentifiers
     /**
      * Legal-form suffixes ("Antar Spółka Jawna", "Reha Fund sp. z o. o.") are not part of the brand.
      */
-    private const LEGAL_SUFFIX = '/[\s,]+(sp\.?\s*z\s*o\.?\s*o\.?|spółka\s+(jawna|z\s+ograniczoną\s+odpowiedzialnością|komandytowa|akcyjna|cywilna)|sp\.?\s*j\.?|sp\.?\s*k\.?|s\.\s*a\.?|s\.?c\.?|gmbh|s\.?r\.?l\.?|ltd\.?|inc\.?|b\.?v\.?|n\.?v\.?)\s*$/iu';
+    private const LEGAL_SUFFIX = '/[\s,]+(sp\.?\s*z\s*o\.?\s*o\.?|spółka\s+(jawna|z\s+ograniczoną\s+odpowiedzialnością|komandytowa|akcyjna|cywilna)|sp\.?\s*j\.?|sp\.?\s*k\.?|s\.?\s*a\.?|s\.?c\.?|gmbh|s\.?r\.?l\.?|ltd\.?|inc\.?|b\.?v\.?|n\.?v\.?)\s*$/iu';
 
     /**
      * An EAN/GTIN label followed by its digits, in a table or in running text ("Kod EAN: 5903…").
