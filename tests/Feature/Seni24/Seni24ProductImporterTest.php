@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\CategoryStatus;
 use App\Enums\ProductStatus;
 use App\Enums\ProductVariantStatus;
 use App\Enums\StockStatus;
@@ -352,4 +353,21 @@ it('keeps using a Seni24 category that was moved under a shop department instead
         ->and(Category::query()->where('slug', 'like', $leaf->slug.'-%')->exists())->toBeFalse()
         ->and($leaf->fresh()->parent_id)->toBe($department->id)
         ->and($product->fresh('categories')->categories->firstWhere('pivot.is_primary', true)?->id)->toBe($leaf->id);
+});
+
+it('leaves an archived Seni24 category archived and without products on re-import', function (): void {
+    $importer = app(Seni24ProductImporter::class);
+    $fixture = seni24PricedFixture();
+
+    $product = $importer->import($fixture, null, false)['product'];
+    $root = Category::query()->where('slug', 'seni24')->firstOrFail();
+    $root->update(['status' => CategoryStatus::ARCHIVED]);
+
+    $importer->import($fixture, null, false);
+
+    $categories = $product->fresh('categories')->categories;
+
+    expect($root->fresh()->status)->toBe(CategoryStatus::ARCHIVED)
+        ->and($categories->pluck('id'))->not->toContain($root->id)
+        ->and($categories->where('pivot.is_primary', true))->toHaveCount(1);
 });

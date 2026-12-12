@@ -208,12 +208,19 @@ final class Seni24ProductImporter
                     array_merge([$rootName], array_slice($sourcePath, 0, $segmentIndex + 1)),
                 );
                 $resolved[$parent->id] = $parent;
+
+                if ($rootIndex === 0 && $parent->status === CategoryStatus::ACTIVE) {
+                    $primaryCategoryId = $parent->id;
+                }
             }
 
-            if ($rootIndex === 0) {
+            if ($rootIndex === 0 && $primaryCategoryId === null && $parent->status === CategoryStatus::ACTIVE) {
                 $primaryCategoryId = $parent->id;
             }
         }
+
+        // Archived categories (e.g. the Seni24 root after catalogue:map-supplier-categories) get no products.
+        $resolved = array_filter($resolved, fn (Category $category): bool => $category->status === CategoryStatus::ACTIVE);
 
         $syncPayload = [];
 
@@ -221,6 +228,11 @@ final class Seni24ProductImporter
             $syncPayload[$category->id] = [
                 'is_primary' => $category->id === $primaryCategoryId,
             ];
+        }
+
+        if ($syncPayload === []) {
+            // Every Seni24 category on the path is archived: the product keeps the shop categories it has.
+            return;
         }
 
         $product->categories()->sync($syncPayload);
@@ -348,7 +360,8 @@ final class Seni24ProductImporter
                 $category->restore();
             }
 
-            $category->update($attributes);
+            // An archived category stays archived (the shop moved its products elsewhere); only new ones start active.
+            $category->update(['parent_id' => $attributes['parent_id'], 'name' => $attributes['name']]);
 
             return $category;
         }
