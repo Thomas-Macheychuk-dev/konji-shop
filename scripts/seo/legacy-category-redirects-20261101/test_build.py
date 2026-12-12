@@ -43,6 +43,8 @@ class LegacyFallbackMapTest(unittest.TestCase):
                             for k, (_, kind, _) in self.entries.items()))
         self.assertFalse({v for v, _, _ in self.entries.values()} & keys)
 
+    brand_pages = {r['slug'] for r in module.csv.DictReader(module.BRAND_PAGES.read_text(encoding='utf-8').splitlines())}
+
     def test_targets_are_active_categories_and_only_categories_are_gone(self):
         sources, _ = module.decisions.load()
         # Body-part categories were created after the sources snapshot; they are only reachable through the archived map.
@@ -52,6 +54,9 @@ class LegacyFallbackMapTest(unittest.TestCase):
                 self.assertEqual(kind, 'category', path)
             elif value.startswith('/products/'):
                 self.assertIn(' manual product', self.entries[path][2], path)
+            elif value.startswith('/marki/'):
+                self.assertEqual(kind, 'page', path)
+                self.assertIn(value[len('/marki/'):], self.brand_pages, path)
             else:
                 self.assertTrue(value.startswith('/categories/') and value[len('/categories/'):] in active, path)
         gone = {p for p, (v, _, _) in self.entries.items() if v == module.GONE}
@@ -74,11 +79,13 @@ class LegacyFallbackMapTest(unittest.TestCase):
         self.assertFalse(archived & {t for t, _ in self.categories.values()})
         self.assertEqual(self.categories['237'][0], '/categories/korektory-postawy')
 
-    def test_brand_pages_go_to_active_categories(self):
+    def test_brand_pages_go_to_brand_pages_or_categories(self):
         pages = {p: v for p, (v, k, _) in self.entries.items() if k == 'page'}
         self.assertEqual(len(pages), len(module.MANUAL_PATHS.read_text(encoding='utf-8').splitlines()) - 1)
+        # A brand the new shop does not sell keeps its category; a brand with a page goes there.
         self.assertEqual(pages['/brand/179-clinic-dress'], '/categories/odziez-medyczna')
-        self.assertTrue(all(v.startswith('/categories/') for v in pages.values()))
+        self.assertEqual(pages['/brand/176-tynor'], '/marki/tynor')
+        self.assertTrue(all(v.startswith(('/categories/', '/marki/')) for v in pages.values()))
 
     def test_breadcrumb_beats_name_rules(self):
         # Befado shoes under "Dla dzieci" follow the category decision, not the shoe keyword rule.

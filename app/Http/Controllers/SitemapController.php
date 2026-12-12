@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\RentalItem;
+use App\Services\Storefront\Brands;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -18,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 
 final class SitemapController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(Brands $brands): Response
     {
         $categories = Category::query()
             ->where('status', CategoryStatus::ACTIVE->value)
@@ -82,6 +83,11 @@ final class SitemapController extends Controller
                 'priority' => '0.6',
             ],
             [
+                'loc' => route('brands.index'),
+                'changefreq' => 'weekly',
+                'priority' => '0.5',
+            ],
+            [
                 'loc' => route('legal.contact'),
                 'changefreq' => 'monthly',
                 'priority' => '0.3',
@@ -112,6 +118,13 @@ final class SitemapController extends Controller
                 'priority' => '0.5',
             ]);
 
+        // Brands with enough products to be indexed; thinner brand pages are noindex.
+        $brandUrls = collect($brands->indexed())->values()->map(fn (array $brand): array => [
+            'loc' => route('brands.show', $brand['slug']),
+            'changefreq' => 'weekly',
+            'priority' => '0.6',
+        ]);
+
         $legacyPlaceholderUrls = collect(config('legacy-product-placeholders', []))
             ->keys()
             ->map(fn (string $slug): array => [
@@ -126,6 +139,7 @@ final class SitemapController extends Controller
                     ->merge($categoryUrls)
                     ->merge($productUrls)
                     ->merge($rentalItemUrls)
+                    ->merge($brandUrls)
                     ->merge($legacyPlaceholderUrls)
                     ->unique('loc')
                     ->values(),

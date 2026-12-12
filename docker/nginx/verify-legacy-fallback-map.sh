@@ -2,7 +2,7 @@
 set -eu
 
 MAP=/etc/nginx/conf.d/02-legacy-seo-category-fallback-map.conf
-EXPECTED_SHA=6b6a7e372e8d5ae35f434c4ba4e680bdb0f2a7a860642925f744e4455ce17f7c
+EXPECTED_SHA=a88248a273d9fb1508d2f8af4454cac9dbfb0c27c89ff48f7646e48d79f1e34f
 EXPECTED_RULES=14946
 EXPECTED_ID_RULES=9933
 
@@ -19,7 +19,7 @@ ACTUAL_SHA="$(sha256sum "$MAP" | cut -d ' ' -f 1)"
     fail "MAP_SHA_MISMATCH"
 
 ACTUAL_RULES="$(
-    grep -cE '^    "/[^"]+" "(/products/[^"]+|/categories/[^"]+|410)";$' "$MAP"
+    grep -cE '^    "/[^"]+" "(/products/[^"]+|/categories/[^"]+|/marki/[a-z0-9-]+|410)";$' "$MAP"
 )" || fail "INVALID_RULES"
 
 [ "$ACTUAL_RULES" = "$EXPECTED_RULES" ] ||

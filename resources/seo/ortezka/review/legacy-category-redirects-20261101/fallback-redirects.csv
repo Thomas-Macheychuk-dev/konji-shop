@@ -1564,11 +1564,11 @@ legacy_path,target,kind,reason
 /br4-skarpetki-kompresyjne-os1st-id-10664,/products/os1st-br4-halux,product,legacy product 10664 manual product
 /bran-obuwie-zdrowotne-scholl-damskie-22115-id-4176,/categories/odziez-medyczna,product,legacy product 4176 breadcrumb category 81
 /bran-obuwie-zdrowotne-scholl-damskie-id-4176,/categories/odziez-medyczna,product,legacy product 4176 breadcrumb category 81
-/brand/103-darco,/categories/zaopatrzenie-ortopedyczne-stopy,page,brand: offloading and post-operative shoes
-/brand/108-vaya-medical,/categories/wkladki-ortopedyczne,page,brand: insoles and toe correctors
-/brand/113-apolonia,/categories/odziez-medyczna,page,brand: medical clothing and caps
+/brand/103-darco,/marki/darco,page,brand page: 48 products on staging (was /categories/zaopatrzenie-ortopedyczne-stopy)
+/brand/108-vaya-medical,/marki/vaya-medical,page,brand page: 90 products on staging (was /categories/wkladki-ortopedyczne)
+/brand/113-apolonia,/marki/apolonia,page,brand page: 242 products on staging (was /categories/odziez-medyczna)
 /brand/114-lewandowicz,/categories/wkladki-ortopedyczne,page,brand: insoles
-/brand/119-orthocare,/categories/ortezy-i-stabilizatory,page,brand: orthoses and hallux devices
+/brand/119-orthocare,/marki/orthocare,page,brand page: 3 products on staging (was /categories/ortezy-i-stabilizatory)
 /brand/120-variteks,/categories/przeciwzylakowe,page,brand: compression hosiery
 /brand/121-scudotex,/categories/przeciwzylakowe,page,brand: compression hosiery
 /brand/122-albert-andre,/categories/przeciwzylakowe,page,brand: compression hosiery
@@ -1576,23 +1576,23 @@ legacy_path,target,kind,reason
 /brand/126-lidia-atelier-de-creation,/categories/turbany-i-chusty,page,brand: headscarves after chemotherapy
 /brand/127-fit-clog,/categories/obuwie-medyczne,page,brand: medical clogs
 /brand/13-sporlastic,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
-/brand/133-rokoko-hair-company,/categories/peruki,page,brand: wigs
+/brand/133-rokoko-hair-company,/marki/rokoko-hair-company,page,brand page: 2986 products on staging (was /categories/peruki)
 /brand/137-kosela-medic,/categories/obuwie-medyczne,page,brand: medical shoes
 /brand/138-dr-med,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
 /brand/141-dr-orto,/categories/obuwie-medyczne,page,brand: medical shoes
-/brand/143-neox,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
+/brand/143-neox,/marki/neox,page,brand page: 76 products on staging (was /categories/ortezy-i-stabilizatory)
 /brand/146-nissei,/categories/elektromedycyna,page,brand: blood pressure monitors
-/brand/147-athenax,/categories/ortezy-i-stabilizatory,page,"brand: orthoses, supports and insoles"
+/brand/147-athenax,/marki/athenax,page,brand page: 6 products on staging (was /categories/ortezy-i-stabilizatory)
 /brand/149-curble-chair,/categories/rehabilitacja-dziecieca-foteliki-wozki-rehabilitacyjne,page,brand: children's corrective seats
 /brand/153-vital-threads,/categories/odziez-medyczna,page,brand: medical clothing
 /brand/154-promedics,/categories/zaopatrzenie-ortopedyczne-stopy,page,brand: post-operative shoes
-/brand/168-comfort,/categories/wozki-inwalidzkie,page,brand: special wheelchairs and accessories
-/brand/17-timago,/categories/mobilnosc-i-transport,page,brand: walkers and wheelchairs
+/brand/168-comfort,/marki/comfort,page,brand page: 5 products on staging (was /categories/wozki-inwalidzkie)
+/brand/17-timago,/marki/timago,page,brand page: 418 products on staging (was /categories/mobilnosc-i-transport)
 /brand/172-omax,/categories/ortezy-i-stabilizatory,page,brand: orthoses and slings
-/brand/176-tynor,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
+/brand/176-tynor,/marki/tynor,page,brand page: 210 products on staging (was /categories/ortezy-i-stabilizatory)
 /brand/179-clinic-dress,/categories/odziez-medyczna,page,brand: medical clothing
 /brand/180-push-sport,/categories/ortezy-i-stabilizatory,page,brand: sports orthoses
-/brand/181-footservice,/categories/wkladki-ortopedyczne,page,brand: insoles
+/brand/181-footservice,/marki/footservice,page,brand page: 12 products on staging (was /categories/wkladki-ortopedyczne)
 /brand/186-czsalus,/categories/przeciwzylakowe,page,brand: compression hosiery
 /brand/20-burmeier,/categories/lozka-rehabilitacyjne,page,brand: rehabilitation beds
 /brand/24-comfortia,/categories/kregoslup-i-tulow,page,brand: back supports
@@ -1602,20 +1602,20 @@ legacy_path,target,kind,reason
 /brand/33-heartsoul,/categories/odziez-medyczna,page,brand: medical clothing
 /brand/35-code-happy,/categories/odziez-medyczna,page,brand: medical clothing
 /brand/4-pani-teresa-medica-sa,/categories/pani-teresa-medica-kompresja-medyczna,page,brand: compression and supports
-/brand/42-medi,/categories/wyroby-kompresyjne,page,brand: compression products
+/brand/42-medi,/marki/medi,page,brand page: 167 products on staging (was /categories/wyroby-kompresyjne)
 /brand/43-sigvaris,/categories/sigvaris-medical,page,brand: compression products
-/brand/47-antar,/categories/mobilnosc-i-transport,page,brand: walkers and wheelchairs
-/brand/49-push-med,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
-/brand/57-ossur,/categories/ortezy-i-stabilizatory,page,brand: orthoses and supports
-/brand/6-vermeiren,/categories/mobilnosc-i-transport,page,brand: wheelchairs and mobility aids
-/brand/61-akcesmed,/categories/rehabilitacja-dziecieca-foteliki-wozki-rehabilitacyjne,page,brand: children's rehabilitation seats and wheelchairs
-/brand/63-wock,/categories/obuwie-medyczne,page,brand: medical clogs
+/brand/47-antar,/marki/antar,page,brand page: 226 products on staging (was /categories/mobilnosc-i-transport)
+/brand/49-push-med,/marki/push-med,page,brand page: 3 products on staging (was /categories/ortezy-i-stabilizatory)
+/brand/57-ossur,/marki/ossur,page,brand page: 10 products on staging (was /categories/ortezy-i-stabilizatory)
+/brand/6-vermeiren,/marki/vermeiren,page,brand page: 236 products on staging (was /categories/mobilnosc-i-transport)
+/brand/61-akcesmed,/marki/akcesmed,page,brand page: 3 products on staging (was /categories/rehabilitacja-dziecieca-foteliki-wozki-rehabilitacyjne)
+/brand/63-wock,/marki/wock,page,brand page: 45 products on staging (was /categories/obuwie-medyczne)
 /brand/65-butterfly-bio-magnetic,/categories/ortezy-i-stabilizatory,page,brand: magnetic bands and pads
 /brand/71-alexandra,/categories/odziez-medyczna,page,brand: medical clothing
-/brand/72-wojdak,/categories/odziez-medyczna,page,brand: medical clothing and shoes
+/brand/72-wojdak,/marki/wojdak,page,brand page: 85 products on staging (was /categories/odziez-medyczna)
 /brand/76-meyra,/categories/wozki-inwalidzkie,page,brand: wheelchairs
 /brand/91-convari,/categories/przeciwzylakowe,page,brand: compression hosiery
-/brand/93-fior-gentz,/categories/zaopatrzenie-ortopedyczne-stopy,page,brand: offloading and therapeutic shoes
+/brand/93-fior-gentz,/marki/fior-gentz,page,brand page: 4 products on staging (was /categories/zaopatrzenie-ortopedyczne-stopy)
 /brand/98-prime-medical,/categories/zaopatrzenie-ortopedyczne-stopy-prime-medical-opaski-gipsowe,page,brand: casting bandages
 /brandy-med-obuwie-zdrowotne-scholl-22011-id-4160,/categories/odziez-medyczna,product,legacy product 4160 breadcrumb category 81
 /brandy-med-obuwie-zdrowotne-scholl-48604-id-8345,/categories/odziez-medyczna,product,legacy product 8345 breadcrumb category 81
