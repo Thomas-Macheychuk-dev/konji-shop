@@ -19,6 +19,7 @@ use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Services\Images\RemoteImageImporter;
+use App\Support\Catalogue\SupplierCategoryMap;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -218,6 +219,17 @@ final class SanipurProductImporter
         foreach (self::categoryPath(array_values(array_filter($group['breadcrumbs'] ?? [], 'is_string'))) as $name) {
             $slugPath .= '-'.Str::slug($name);
             $parent = $this->category($this->limitDatabaseString($slugPath), $name, $parent->id);
+        }
+
+        // Once catalogue:map-supplier-categories has archived the supplier tree, keep the product where the reviewed mapping put it.
+        $placed = SupplierCategoryMap::placement((string) $product->slug, $parent);
+
+        if ($placed !== null) {
+            $product->categories()->detach($parent->id);
+            $hasPrimary = $product->categories()->wherePivot('is_primary', true)->where('categories.id', '!=', $placed->id)->exists();
+            $product->categories()->syncWithoutDetaching([$placed->id => ['is_primary' => ! $hasPrimary]]);
+
+            return;
         }
 
         $product->categories()->sync([$parent->id => ['is_primary' => true]]);

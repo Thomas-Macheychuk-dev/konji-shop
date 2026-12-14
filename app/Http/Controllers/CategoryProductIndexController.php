@@ -11,6 +11,7 @@ use App\Services\Storefront\ProductListing;
 use App\Services\Storefront\StorefrontCache;
 use App\Support\Catalogue\DuplicateCategory;
 use App\Support\Catalogue\OrthosisBodyPart;
+use App\Support\Catalogue\SupplierCategoryMap;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -75,6 +76,11 @@ final class CategoryProductIndexController extends Controller
             if (Category::query()->where('slug', $targetSlug)->where('status', CategoryStatus::ACTIVE->value)->exists()) {
                 return redirect()->route('categories.show', $targetSlug, 301);
             }
+        }
+
+        if (! $category->status->isActive() && ($mapped = SupplierCategoryMap::redirectTarget((string) $category->slug)) !== null) {
+            // A Sanipur, Corradomed or Seni24 category archived by catalogue:map-supplier-categories goes where its products went.
+            return redirect()->route('categories.show', $mapped, 301);
         }
 
         if (! $category->status->isActive() && ($original = DuplicateCategory::originalOf($category)) !== null) {
