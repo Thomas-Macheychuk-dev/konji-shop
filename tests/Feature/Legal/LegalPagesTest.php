@@ -64,10 +64,10 @@ it('redirects legacy PrestaShop legal URLs permanently', function (string $legac
     ['/content/6-o-nas', 'legal.contact'],
 ]);
 
-it('redirects the legacy custom insoles page to the insoles category', function (): void {
+it('redirects the legacy custom insoles page to the made-to-measure insoles page', function (): void {
     $this->get('/content/17-wkladki-ortopedyczne-indywidualne')
         ->assertStatus(301)
-        ->assertRedirect('/categories/wkladki-ortopedyczne');
+        ->assertRedirect('/wkladki-ortopedyczne-na-wymiar');
 });
 
 it('shows legal footer links on the storefront', function (): void {

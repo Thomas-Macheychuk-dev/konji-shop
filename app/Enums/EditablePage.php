@@ -17,6 +17,7 @@ enum EditablePage: string
     case COMPLAINTS_AND_WARRANTY = 'complaints-and-warranty';
     case CONTACT = 'contact';
     case NFZ = 'refundacje-nfz';
+    case INSOLES = 'wkladki-ortopedyczne-na-wymiar';
 
     public function routeName(): string
     {
@@ -27,6 +28,7 @@ enum EditablePage: string
             self::COMPLAINTS_AND_WARRANTY => 'legal.complaints',
             self::CONTACT => 'legal.contact',
             self::NFZ => 'legal.nfz',
+            self::INSOLES => 'services.insoles',
         };
     }
 
@@ -39,6 +41,7 @@ enum EditablePage: string
             self::COMPLAINTS_AND_WARRANTY => 'pages.legal.complaints-and-warranty',
             self::CONTACT => 'pages.legal.contact',
             self::NFZ => 'pages.legal.nfz',
+            self::INSOLES => 'pages.insoles',
         };
     }
 
@@ -51,6 +54,7 @@ enum EditablePage: string
             self::COMPLAINTS_AND_WARRANTY => 'Reklamacje – niezgodność towaru z umową',
             self::CONTACT => 'Kontakt',
             self::NFZ => 'Refundacje NFZ',
+            self::INSOLES => 'Wkładki ortopedyczne na wymiar',
         };
     }
 
@@ -59,6 +63,7 @@ enum EditablePage: string
         return match ($this) {
             self::RENTAL => 'Wypożyczalnia sprzętu medycznego Poznań',
             self::NFZ => 'Refundacje NFZ',
+            self::INSOLES => 'Wkładki ortopedyczne na wymiar Poznań – SIDAS',
             default => null,
         };
     }
@@ -68,6 +73,7 @@ enum EditablePage: string
         return match ($this) {
             self::RENTAL => 'Wypożycz łóżko rehabilitacyjne, koncentrator tlenu, wózek inwalidzki, podnośnik lub schodołaz w Poznaniu. Dostawa, wniesienie i przygotowanie do użycia.',
             self::NFZ => 'Realizacja zleceń NFZ na wyroby medyczne w Poznaniu. Sprawdź, jak zrealizować zlecenie i odebrać wyrób medyczny.',
+            self::INSOLES => 'Wkładki ortopedyczne na indywidualne zamówienie w Poznaniu: badanie stóp, wkładki SIDAS formowane na gorąco i konsultacja fizjoterapeutyczna w cenie. 400 zł za parę.',
             default => null,
         };
     }

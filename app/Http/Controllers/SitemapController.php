@@ -77,6 +77,11 @@ final class SitemapController extends Controller
                 'priority' => '0.3',
             ],
             [
+                'loc' => route('services.insoles'),
+                'changefreq' => 'monthly',
+                'priority' => '0.5',
+            ],
+            [
                 'loc' => route('rental.index'),
                 'lastmod' => $rentalLastModified,
                 'changefreq' => 'monthly',
