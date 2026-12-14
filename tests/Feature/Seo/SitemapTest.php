@@ -97,6 +97,7 @@ it('includes the NFZ page and uses recorded modification dates only', function (
     }
 
     expect($urls)->toHaveKey(route('legal.nfz'));
+    expect($urls)->toHaveKey(route('services.insoles'));
     expect($urls[route('home')]->lastmod->count())->toBe(0);
     expect($urls[route('legal.contact')]->lastmod->count())->toBe(0);
     expect((string) $urls[route('products.show', $product->slug)]->lastmod)->toBe($updatedAt);

@@ -91,6 +91,7 @@
                 <nav class="mt-5 flex flex-col gap-3 text-sm">
                     <a href="{{ route('rental.index') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Wypożyczalnia sprzętu medycznego</a>
                     <a href="{{ route('legal.nfz') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Refundacje NFZ</a>
+                    <a href="{{ route('services.insoles') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Wkładki ortopedyczne na wymiar</a>
                     <a href="{{ route('legal.delivery-payments') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Dostawa i płatności</a>
                     <a href="{{ route('guest.orders.track.show') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Śledzenie zamówienia gościa</a>
                     <a href="{{ route('legal.returns') }}" class="text-blue-100/70 transition hover:translate-x-0.5 hover:text-white">Zwroty i odstąpienie od umowy</a>

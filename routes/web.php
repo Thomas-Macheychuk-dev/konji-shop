@@ -66,14 +66,14 @@ use App\Http\Controllers\Admin\Withdrawals\AdminWithdrawalIndexController;
 use App\Http\Controllers\Admin\Withdrawals\AdminWithdrawalItemInspectionUpdateController;
 use App\Http\Controllers\Admin\Withdrawals\AdminWithdrawalItemPhotoShowController;
 use App\Http\Controllers\Admin\Withdrawals\AdminWithdrawalShowController;
+use App\Http\Controllers\BrandIndexController;
+use App\Http\Controllers\BrandShowController;
 use App\Http\Controllers\CartItemDestroyController;
 use App\Http\Controllers\CartItemStoreController;
 use App\Http\Controllers\CartItemUpdateController;
 use App\Http\Controllers\CartShowController;
 use App\Http\Controllers\CartSummaryController;
 use App\Http\Controllers\CategoryIndexController;
-use App\Http\Controllers\BrandIndexController;
-use App\Http\Controllers\BrandShowController;
 use App\Http\Controllers\CategoryProductIndexController;
 use App\Http\Controllers\Checkout\CheckoutShippingQuoteController;
 use App\Http\Controllers\Checkout\InPostParcelLockerSearchController;
@@ -415,7 +415,7 @@ Route::redirect('/content/8-refundacja-nfz', '/refundacje-nfz', 301);
 Route::redirect('/content/15-kontakt', '/contact', 301);
 // The contact page carries the seller identity that the legacy "O nas" page described.
 Route::redirect('/content/6-o-nas', '/contact', 301);
-Route::redirect('/content/17-wkladki-ortopedyczne-indywidualne', '/categories/wkladki-ortopedyczne', 301);
+Route::redirect('/content/17-wkladki-ortopedyczne-indywidualne', '/wkladki-ortopedyczne-na-wymiar', 301);
 Route::redirect('/content/11-wypozyczalnia-sprzetu-medycznego', '/wypozyczalnia-sprzetu-medycznego', 301);
 
 Route::get('/wypozyczalnia-sprzetu-medycznego', RentalController::class)
@@ -451,6 +451,10 @@ Route::get('/delivery-and-payments', EditablePageShowController::class)
 Route::get('/refundacje-nfz', EditablePageShowController::class)
     ->defaults('editablePage', EditablePage::NFZ->value)
     ->name('legal.nfz');
+
+Route::get('/wkladki-ortopedyczne-na-wymiar', EditablePageShowController::class)
+    ->defaults('editablePage', EditablePage::INSOLES->value)
+    ->name('services.insoles');
 
 Route::get('/contact', EditablePageShowController::class)
     ->defaults('editablePage', EditablePage::CONTACT->value)
