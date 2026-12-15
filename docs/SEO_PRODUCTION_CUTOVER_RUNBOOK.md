@@ -60,7 +60,7 @@ It must end with `CUTOVER_PREFLIGHT=PASS`. It checks:
 
 ### 1.5 Certificate renewal
 
-The ortezka.pl certificate expires on **12 Dec 2026**.
+The ortezka.pl certificate was renewed and now expires on **10 Feb 2027**.
 
 ```bash
 sudo grep -E 'authenticator|webroot_path' /etc/letsencrypt/renewal/ortezka.pl.conf
@@ -118,7 +118,7 @@ Use property `sc-domain:ortezka.pl`.
 2. **URL Inspection → Test live URL** on the pages with the most clicks, then request indexing:
    - `https://ortezka.pl/`
    - `/categories/turbany-i-chusty`
-   - `/categories/kregoslup-i-tulow`
+   - `/categories/korektory-postawy`
    - `/products/rekaw-ochronny-pod-orteze-am-rb`
    - `/contact`
    - Also inspect two old URLs, e.g. `/korektory-postawy-cat-237`. The live test should show the redirect.
