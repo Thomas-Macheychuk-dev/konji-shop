@@ -49,9 +49,9 @@ check https://ortezka.pl/index.php 301 https://ortezka.pl/
 
 echo; echo "== Legacy URLs with the most Search Console traffic (one hop each)"
 check https://ortezka.pl/chusty-i-turbany-po-chemioterapii-cat-240 301 https://ortezka.pl/categories/turbany-i-chusty
-check https://ortezka.pl/korektory-postawy-cat-237 301 https://ortezka.pl/categories/kregoslup-i-tulow
-check https://www.ortezka.pl/korektory-postawy-cat-237 301 https://ortezka.pl/categories/kregoslup-i-tulow
-check "https://ortezka.pl/korektory-postawy-cat-237?page=2" 301 https://ortezka.pl/categories/kregoslup-i-tulow
+check https://ortezka.pl/korektory-postawy-cat-237 301 https://ortezka.pl/categories/korektory-postawy
+check https://www.ortezka.pl/korektory-postawy-cat-237 301 https://ortezka.pl/categories/korektory-postawy
+check "https://ortezka.pl/korektory-postawy-cat-237?page=2" 301 https://ortezka.pl/categories/korektory-postawy
 check https://ortezka.pl/bawelniany-rekaw-ochronny-pod-orteze-am-rb-id-13037 301 https://ortezka.pl/products/rekaw-ochronny-pod-orteze-am-rb
 check https://ortezka.pl/wkladki-ortopedyczne-na-zapalenie-rozciegna-podeszwowego-vaya-plantaro-id-13163 301 https://ortezka.pl/products/wkladki-ortopedyczne-na-zapalenie-rozciegna-podeszwowego-vaya-plantaro-1-para
 check https://ortezka.pl/walker-na-stope-po-czesciowej-amputacji-id-3549 301 https://ortezka.pl/products/walker-na-stope-po-czesciowej-amputacji-pro-term
