@@ -11099,14 +11099,92 @@
  },
  {
   "slug": "pasy-przepuklinowe",
-  "name": "PASY PRZEPUKLINOWE",
-  "path": "Ortezy i stabilizatory > PASY ORTOPEDYCZNE > PASY PRZEPUKLINOWE",
-  "products": 3,
+  "name": "Pasy przepuklinowe",
+  "path": "Ortezy i stabilizatory > Kręgosłup i tułów > Pasy przepuklinowe",
+  "products": 24,
   "children": [],
   "sample_products": [
-   "Pas Przepuklinowy Pachwinowy Pooperacyjny Medyczny — Pas Przepuklinowy Pachwinowy Pooperacyjny Medyczny w kategorii PASY PRZEPUKLINOWE / PASY O",
-   "Pas Przepuklinowy Pooperacyjny Obustronny Peloty — Pas Przepuklinowy Pooperacyjny Obustronny Peloty w kategorii PASY PRZEPUKLINOWE / PASY ORT",
-   "Suspensorium Mosznowe Pas Przepuklinowy — Suspensorium Mosznowe Pas Przepuklinowy w kategorii PASY PRZEPUKLINOWE / PASY ORTOPEDYCZNE"
+   "SP-228 Pas przepuklinowy, pachwinowy, obustronny",
+   "Pani Teresa Medica PT0112 Majtki Przepuklinowe Damskie",
+   "Thuasne Ortel 2720 pas przepuklinowy dwustronny",
+   "Thuasne Ortel 2730 pas przepuklinowy jednostronny",
+   "Pas przepuklinowy brzuszny Tricobelt",
+   "Pas przepuklinowy pachwinowy obustronny z odłączanymi pelotami 2249",
+   "Pas przepuklinowy pachwinowy jednostronny 2149",
+   "Pas przepuklinowy pachwinowy obustronny 2049",
+   "Pas przepuklinowy pachwinowy obustronny. IMMOBILO HERNIA-2"
+  ]
+ },
+ {
+  "slug": "korektory-postawy",
+  "name": "Korektory postawy",
+  "path": "Ortezy i stabilizatory > Kręgosłup i tułów > Korektory postawy",
+  "products": 20,
+  "children": [],
+  "sample_products": [
+   "Medi protect.CSB Orteza kręgosłupa korygująca postawę",
+   "Tynor A33 CH Pediatryczny Korektor Wad Postawy",
+   "Prostotrzymacz DORSO CAREZZA POSTURE",
+   "medi Posture plus young Koszulka do korekcji postawy",
+   "Prostotrzymacz ortopedyczny Neox P-20",
+   "Prostotrzymacz AT53073",
+   "Korektor postawy 2175",
+   "Korektor postawy 2075",
+   "Korektor postawy. IMMOBILO POSTURE-AID"
+  ]
+ },
+ {
+  "slug": "ortezy-na-opadajaca-stope",
+  "name": "Ortezy na opadającą stopę",
+  "path": "Ortezy i stabilizatory > Kostka i stopa > Ortezy na opadającą stopę",
+  "products": 11,
+  "children": [],
+  "sample_products": [
+   "Orteza na opadającą stopę dla dzieci - WalkOn Reaction junior",
+   "Szyna na opadającą stopę D43",
+   "Orteza na opadającą stopę D17",
+   "ORTIMO DORSO Orteza nocna na opadającą stopę",
+   "AFO LIGHT Orteza na opadającą stopę",
+   "FOOT-UP® Orteza na opadającą stopę",
+   "Ottobock WALK ON REACTION 28U24 Orteza na goleń stopę",
+   "Pero-Med AFO III/II Orteza na opadającą stopę",
+   "Aparat Na Opadającą Stopę Z Wkładką Stabilizator Orteza"
+  ]
+ },
+ {
+  "slug": "ortezy-palcow",
+  "name": "Ortezy palców",
+  "path": "Ortezy i stabilizatory > Nadgarstek i dłoń > Ortezy palców",
+  "products": 44,
+  "children": [],
+  "sample_products": [
+   "Szyna na palec F02",
+   "FIX-KG-14 PEDIATRYCZNA ORTEZA PALCÓW",
+   "Aparat stabilizujący stawy dwupalcowy - H-DAS",
+   "Szyna na palec F03",
+   "Szyna na palec F04",
+   "Orteza dłoni i palca Neox N-10",
+   "Ligaflex® finger Orteza palca",
+   "DigiBand orteza palców Thuasne",
+   "Szyna na palec 4282"
+  ]
+ },
+ {
+  "slug": "ortezy-kciuka",
+  "name": "Ortezy kciuka",
+  "path": "Ortezy i stabilizatory > Nadgarstek i dłoń > Ortezy kciuka",
+  "products": 40,
+  "children": [],
+  "sample_products": [
+   "PUSH ORTHO ORTEZA KCIUKA CMC",
+   "Rhizomed orteza na staw siodełkowy kciuka",
+   "Push sports orteza kciuka",
+   "Stabilizator kciuka F06",
+   "OSSUR Formfit® Thumb Spica Orteza kciuka",
+   "Rękawiczka OA UltraLight na kciuk Thuasne",
+   "Stabilizator kciuka Neox N-09",
+   "Stabilizator nadgarstka i kciuka z szynami AIR FLEX Neox N-07",
+   "Stabilizator nadgarstka i kciuka z szynami Neox N-04"
   ]
  },
  {
@@ -11455,23 +11533,20 @@
  },
  {
   "slug": "walkery",
-  "name": "Walkery",
-  "path": "Ortezy i stabilizatory > Produkty ortopedyczne > Walkery",
-  "products": 20,
+  "name": "Walkery (buty typu walker)",
+  "path": "Ortezy i stabilizatory > Kostka i stopa > Walkery (buty typu walker)",
+  "products": 46,
   "children": [],
   "sample_products": [
-   "But marszowy ze stabilizacją pneumatyczną - Sky-Walker — But marszowy ze stabilizacją pneumatyczną - Sky-Walker - Timago",
-   "But marszowy ze stabilizacją pneumatyczną - Sky-Walker Low — But marszowy ze stabilizacją pneumatyczną - Sky-Walker Low - Timago",
-   "Dwukomorowa krótka orteza sztywna na goleń i stopę - Pro-Walker Low — Dwukomorowa krótka orteza sztywna na goleń i stopę - Pro-Walker Low - Timago",
-   "Orteza stopowo-goleniowa \"AIR WALKER DUO\" LONG — Orteza AIR WALKER DUO LONG stanowi doskonałą alternatywę do tradycyjnego unieruchomienia g",
-   "Orteza stopowo-goleniowa \"AIR WALKER DUO\" SHORT — Orteza AIR WALKER DUO SHORT stanowi doskonałą alternatywę do tradycyjnego unieruchomienia ",
-   "Orteza stopowo-goleniowa \"AIR WALKER DUOSHELL\" LONG — Orteza stopowo-goleniowa „AIR WALKER DUOSHELL” to nowa wersja dobrze znanego zaopatrzenia ",
-   "Orteza stopowo-goleniowa \"AIR WALKER DUOSHELL\" SHORT — Orteza stopowo-goleniowa „AIR WALKER DUOSHELL” to nowa wersja dobrze znanego zaopatrzenia ",
-   "Orteza stopowo-goleniowa długa \"AIR WALKER BASIC LONG\" — Orteza AIR WALKER BASIC LONG stanowi doskonałą alternatywę do tradycyjnego unieruchomienia",
-   "Orteza stopowo-goleniowa długa \"AIR WALKER LONG\" — Orteza AIRWALKER LONG sanowi doskonałą alternatywę do tradycyjnego unieruchomienia gipsowe",
-   "Orteza stopowo-goleniowa krótka \"AIR WALKER BASIC SHORT\" — Orteza AIR WALKER BASIC SHORT stanowi doskonałą alternatywę do tradycyjnego unieruchomieni",
-   "Orteza stopowo-goleniowa krótka \"AIR WALKER SHORT\" — Orteza AIRWALKER SHORT sanowi doskonałą alternatywę do tradycyjnego unieruchomienia gipsow",
-   "Orteza stopowo-goleniowa, dwukomorowa – niska. Walker Dual Comfort — To jest wyrób medyczny.Używaj go zgodnie z instrukcją używania lub etykietą"
+   "Orteza stopowo-goleniowa Air Walker dwukomorowa, długa Neox S-06",
+   "Orteza stopowo-goleniowa Air Walker dwukomorowa, krótka Neox S-05",
+   "Select Walker Air Orteza typu but długa Thuasne",
+   "Select Walker Air Orteza typu but krótka Thuasne",
+   "U08203 LigaStep ROM Walker długi - But z regulacją kąta zgięcia",
+   "U08303 LigaStep ROM Walker krótki - But z regulacją kąta zgięcia",
+   "U08003 LigaStep FIX Walker długi ze wzmocnionym panelem bocznym",
+   "U08103 LigaStep FIX Walker krótki ze wzmocnionym panelem bocznym",
+   "U09201 LigaStep Pedi Walker Thuasne"
   ]
  },
  {
@@ -12078,15 +12153,20 @@
  },
  {
   "slug": "pasy-ciazowe",
-  "name": "Pasy ciążowe",
-  "path": "Ortezy i stabilizatory > Tułów > Pasy ciążowe",
-  "products": 4,
+  "name": "Pasy ciążowe i poporodowe",
+  "path": "Ortezy i stabilizatory > Kręgosłup i tułów > Pasy ciążowe i poporodowe",
+  "products": 15,
   "children": [],
   "sample_products": [
-   "Orteza tułowia AM-PC — Orteza AM-PC została zaprojektowana w taki sposób i z takiego surowca, aby była wyrobem ba",
-   "Orteza tułowia AM-PC-01 — Orteza została zaprojektowana w sposób bardzo anatomiczny, dzięki czemu wyrób łatwo dopaso",
-   "Pas ciążowy AM-PCS-01 — Ciąża to wspaniały czas zmian, które zachodzą w kobiecym organizmie. Jednakże, nie wszystk",
-   "Uniwersalny pas ciążowy OT-20 — Ciąża to wspaniały etap w życiu Kobiety. Oczekiwanie na przyjście na świat Maluszka to okr"
+   "Pas lędźwiowy neoprenowy poporodowy Neox P-05",
+   "Thuasne LombaMum Korekcyjny pas ciążowy",
+   "Pas ciążowy 2062",
+   "Poporodowy pas brzuszny",
+   "protect.Maternity belt",
+   "Lumbamed® maternity",
+   "Pas Brzuszny Poporodowy Pooperacyjny Wyszczuplający",
+   "Pas Ciążowy Macierzyński Podtrzymujący Brzuszny",
+   "Pas Brzuszny Pooperacyjny Poporodowy Przepuklina"
   ]
  },
  {
@@ -12462,18 +12542,19 @@
  {
   "slug": "temblaki",
   "name": "Temblaki",
-  "path": "Ortezy i stabilizatory > Wyroby ortopedyczne > Pani Teresa® Medica > Temblaki",
-  "products": 8,
+  "path": "Ortezy i stabilizatory > Bark i ramię > Temblaki",
+  "products": 38,
   "children": [],
   "sample_products": [
-   "Kamizelka ortopedyczna obojczykowo-barkowa – typu Dessault — Kamizelka ortopedyczna obojczykowo-barkowa – typu Dessault Pani Teresa Medica Kamizelka or",
-   "Temblak dla dzieci | seria limitowana, rozmiar S — Zapewnij swojemu dziecku najlepsze wsparcie po urazie z naszym limitowanym temblakiem dla ",
-   "Temblak dla dzieci | seria limitowana, rozmiar XXS — Zapewnij swojemu dziecku najlepsze wsparcie po urazie z naszym limitowanym temblakiem dla ",
-   "Temblak dla dzieci ze wzorem| seria limitowana, rozmiar XS — Maksymalne wsparcie i wygoda po urazie – poznaj profesjonalny temblak dla dzieci w rozmiar",
-   "Temblak kończyny górnej — Temblak kończyny górnej Pani Teresa Medica – komfort i wsparcie w codziennej rehabilitacji",
-   "Temblak kończyny górnej siatkowy — Temblak kończyny górnej siatkowy Pani Teresa Medica - lekkość i wygoda Temblak kończyny gó",
-   "Temblak kończyny górnej Siła Kolorów — Temblak na rękę Pani Teresa Medica PT 0336 – komfortowe unieruchomienie kończyny górnej Te",
-   "Temblak kończyny górnej ze stabilizacją — Temblak kończyny górnej ze stabilizacją Pani Teresa Medica – komfort i wsparcie dla Twojej"
+   "Temblak dla dzieci ze wzorem Kózka",
+   "Neurotemblak Neox T-03",
+   "Temblak kończyny górnej Neox T-02",
+   "Temblak kończyny górnej Neox T-01",
+   "Temblak Townsend Shoulder Sling",
+   "Access temblak siatkowy Thuasne",
+   "Immo Classic Orteza typu temblak Thuasne",
+   "Temblak AT04006",
+   "Temblak AT04005"
   ]
  },
  {

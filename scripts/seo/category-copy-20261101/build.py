@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate generated category copy and write it into resources/content/category-copy.pl.php after the reviewed entries."""
-import json, re, sys
+import argparse, json, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -82,15 +82,27 @@ def reviewed_slugs(php):
     return set(re.findall(r"^    '([^']+)' => \[$", php.split(MARKER)[0], re.M))
 
 
+def unsourced_slugs(php, entries):
+    """Texts added straight to the PHP file: rendering would delete them from the shop."""
+    generated = re.findall(r"^    '([^']+)' => \[$", php.partition(MARKER)[2], re.M)
+    return sorted(set(generated) - {e['slug'] for e in entries})
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='validate only; also fails when the PHP file differs from entries.json')
+    args = parser.parse_args()
     entries = json.loads(ENTRIES.read_text(encoding='utf-8'))
     sources = json.loads(SOURCES.read_text(encoding='utf-8'))
     php = COPY_FILE.read_text(encoding='utf-8')
     found = problems(entries, sources, reviewed_slugs(php))
+    found += [f'{slug}: in {COPY_FILE.name} but not in entries.json; add it there first' for slug in unsourced_slugs(php, entries)]
+    if args.check and not found and render(php, entries) != php:
+        found.append(f'{COPY_FILE.name} differs from entries.json')
     if found:
         print('\n'.join(found[:50]))
         sys.exit(f'CATEGORY_COPY=FAIL {len(found)} problems')
-    if '--check' not in sys.argv:
+    if not args.check:
         COPY_FILE.write_text(render(php, entries), encoding='utf-8')
     print(json.dumps({'reviewed': len(reviewed_slugs(php)), 'generated': len(entries)}))
 

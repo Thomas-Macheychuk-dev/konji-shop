@@ -130,3 +130,17 @@ it('points stair climber shoppers to the rental page', function (): void {
         ->assertOk()
         ->assertDontSee('href="/wypozyczalnia-sprzetu-medycznego"', false);
 });
+
+it('keeps generated category copy identical to its json source', function (): void {
+    // Runs in CI. Edit entries.json and run build.py; text changed only in the PHP file is lost on the next build.
+    $php = file_get_contents(resource_path('content/category-copy.pl.php'));
+    [, $generated] = explode('// Generated from scripts/seo/category-copy-20261101/entries.json', $php);
+    preg_match_all("/^    '([^']+)' => \\[$/m", $generated, $matches);
+
+    $copy = require resource_path('content/category-copy.pl.php');
+    $live = array_map(fn (string $slug): array => ['slug' => $slug, ...$copy[$slug]], $matches[1]);
+    $entries = json_decode(file_get_contents(base_path('scripts/seo/category-copy-20261101/entries.json')), true, flags: JSON_THROW_ON_ERROR);
+
+    expect(array_column($live, 'slug'))->toBe(array_column($entries, 'slug'))
+        ->and(array_values(array_filter($live, fn (array $entry, int $i): bool => $entry !== $entries[$i], ARRAY_FILTER_USE_BOTH)))->toBe([]);
+});
