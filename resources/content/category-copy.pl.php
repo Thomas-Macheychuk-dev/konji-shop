@@ -4,8 +4,9 @@
 return [
     'peruki' => [
         'name' => 'Peruki i akcesoria',
-        'meta' => 'Peruki, toppery, turbany i akcesoria do pielęgnacji włosów. Porównaj rodzaj włókna, konstrukcję oraz dostępne długości i kolory.',
-        'description' => 'Wybór peruki warto zacząć od rodzaju włosów, konstrukcji czepka i sposobu mocowania. W poszczególnych kartach sprawdzisz dostępne kolory, długości i informacje o danym modelu.
+        'title' => 'Peruki, także po chemioterapii – sklep z perukami w Poznaniu',
+        'meta' => 'Peruki, także po chemioterapii, toppery i akcesoria do pielęgnacji włosów. Sklep medyczny w Poznaniu na Jeżycach i wysyłka w całej Polsce.',
+        'description' => 'Peruki, także peruki po chemioterapii, toppery i akcesoria kupisz w naszym sklepie medycznym w Poznaniu na Jeżycach lub online z wysyłką w całej Polsce. Wybór peruki warto zacząć od rodzaju włosów, konstrukcji czepka i sposobu mocowania. W poszczególnych kartach sprawdzisz dostępne kolory, długości i informacje o danym modelu.
 
 Toppery, tupety i dopinki mają inne sposoby zakładania niż pełne peruki. Kosmetyki oraz akcesoria dobieraj do rodzaju włókna i instrukcji producenta. Przejdź do odpowiedniej podkategorii, aby porównać produkty o podobnym przeznaczeniu.',
     ],
@@ -106,6 +107,7 @@ W karcie sprawdź zakres regulacji wysokości, szerokość, masę i dopuszczalne
         'description' => 'Schodołazy i rampy mają różne konstrukcje i wymagania użytkowe. Wybierz podkategorię odpowiedniego typu, a następnie porównaj parametry konkretnego urządzenia lub rampy.
 
 Sprawdź dopuszczalne obciążenie, wymiary, masę i warunki pracy określone w instrukcji. Zgodność z wózkiem, rodzajem schodów lub miejscem montażu wymaga sprawdzenia specyfikacji. Przy urządzeniach z napędem uwzględnij także zasilanie i zasady obsługi.',
+        'link' => ['Schodołaz na krótko? Wypożycz go w Poznaniu', '/wypozyczalnia-sprzetu-medycznego'],
     ],
     'kule-ortopedyczne' => [
         'name' => 'KULE ORTOPEDYCZNE',
@@ -207,8 +209,9 @@ Dobierając model, zwróć uwagę na rozmiar obszaru, który ma obejmować, oraz
     ],
     'turbany-i-chusty' => [
         'name' => 'Turbany i chusty po chemioterapii',
-        'meta' => 'Turbany i chusty po chemioterapii: miękkie, wygodne nakrycia głowy przy utracie włosów. Porównaj fasony, kolory, skład materiału i zakładanie.',
-        'description' => 'Turbany i chusty po chemioterapii to miękkie nakrycia głowy dla osób, które straciły włosy w czasie leczenia. Różnią się krojem, sposobem wiązania lub zakładania oraz składem materiału. W karcie modelu sprawdzisz dostępne kolory i informacje o rozmiarze.
+        'title' => 'Turbany i chusty po chemioterapii – chustki onkologiczne na głowę',
+        'meta' => 'Turbany, chusty i chustki na głowę po chemioterapii: miękkie chusty onkologiczne przy utracie włosów. Porównaj fasony, kolory, skład i zakładanie.',
+        'description' => 'Turbany i chusty po chemioterapii, nazywane też chustkami lub chustami onkologicznymi, to miękkie nakrycia głowy dla osób, które straciły włosy w czasie leczenia. Różnią się krojem, sposobem wiązania lub zakładania oraz składem materiału. W karcie modelu sprawdzisz dostępne kolory i informacje o rozmiarze.
 
 Porównaj wykończenie, elastyczność opisaną przez producenta i zasady prania. Sprawdź również, czy oferta obejmuje sam turban lub chustę, czy zestaw z dodatkowymi elementami. Wymiary i sposób regulacji mogą różnić się między seriami.',
     ],
@@ -2203,10 +2206,11 @@ Porównując kapcie, sprawdź rozmiar i długość wkładki, krój, materiał wi
     ],
     'ortezy-i-stabilizatory-ortezy-konczyny-dolnej-buty-ortopedyczne' => [
         'name' => 'Buty ortopedyczne i pooperacyjne',
-        'meta' => 'Buty ortopedyczne i pooperacyjne: krótkie i wysokie walkery, buty pompowane, osłony na gips oraz but dla diabetyków. Porównaj wysokość.',
+        'title' => 'Buty ortopedyczne i pooperacyjne z twardą podeszwą',
+        'meta' => 'Buty ortopedyczne i pooperacyjne z twardą, sztywną podeszwą: krótkie i wysokie walkery, buty pompowane, osłony na gips i but dla diabetyków.',
         'description' => 'Wśród butów ortopedycznych i pooperacyjnych są krótkie i wysokie buty typu walker, wersje pompowane, ortezy stopowo-goleniowe w formie buta, buty pooperacyjne odciążające przodostopie, sandały i osłony na gips oraz but ortopedyczny dla diabetyków.
 
-Przy wyborze porównaj wysokość cholewki (krótka lub wysoka), rodzaj zapięcia, obecność komór pompowanych, podeszwę antypoślizgową oraz rozmiar i stronę stopy. Wskazania i sposób zakładania opisuje karta produktu i instrukcja producenta.',
+Buty pooperacyjne i walkery mają zwykle twardą, sztywną podeszwę, która ogranicza zginanie stopy podczas chodzenia; budowę podeszwy konkretnego modelu opisuje jego karta. Przy wyborze porównaj wysokość cholewki (krótka lub wysoka), rodzaj zapięcia, obecność komór pompowanych, podeszwę antypoślizgową oraz rozmiar i stronę stopy. Wskazania i sposób zakładania opisuje karta produktu i instrukcja producenta.',
     ],
     'buty-ortopedyczne' => [
         'name' => 'Buty ortopedyczne — ortezy stopy',
@@ -5255,8 +5259,9 @@ Przy wyborze zwróć uwagę, czy pas jest jedno- czy obustronny, ile ma pelot i 
     ],
     'korektory-postawy' => [
         'name' => 'Korektory postawy',
-        'meta' => 'Korektory postawy i prostotrzymacze dla dorosłych i dzieci: pajączki, koszulki korygujące, ortezy na plecy. Porównaj rozmiar i regulację.',
-        'description' => 'Korektor postawy przypomina o wyprostowanych plecach i ściąga barki do tyłu, gdy ciało zaczyna się garbić. W tej kategorii znajdziesz klasyczne prostotrzymacze i pajączki, koszulki korygujące postawę oraz ortezy kręgosłupa piersiowego, także w rozmiarach dziecięcych.
+        'title' => 'Korektory postawy – pajączek na plecy dla dorosłych i dzieci',
+        'meta' => 'Korektory postawy i pajączki na plecy dla dorosłych i dzieci: prostotrzymacze, szelki ortopedyczne, koszulki korygujące. Porównaj rozmiar i regulację.',
+        'description' => 'Korektor postawy, nazywany też pajączkiem na plecy lub szelkami ortopedycznymi, przypomina o wyprostowanych plecach i ściąga barki do tyłu, gdy ciało zaczyna się garbić. W tej kategorii znajdziesz klasyczne prostotrzymacze i pajączki, koszulki korygujące postawę oraz ortezy kręgosłupa piersiowego, także w rozmiarach dziecięcych.
 
 Porównując modele, sprawdź rozmiar dobierany według obwodu klatki piersiowej, sposób regulacji pasów, materiał i to, czy korektor ma usztywnienia na plecach. Wskazówki dotyczące zakładania i czasu noszenia znajdziesz w karcie produktu i instrukcji producenta.',
     ],

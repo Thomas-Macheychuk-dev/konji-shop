@@ -31,6 +31,8 @@ def problems(entries, sources, reviewed_slugs):
             continue
         if e['slug'] in reviewed_slugs:
             found.append(f'{e["slug"]}: already has reviewed copy')
+        if 'title' in e and not 20 <= len(e['title']) <= 60:
+            found.append(f'{e["slug"]}: title length {len(e["title"])}')
         if not 120 <= len(e['meta']) <= 155:
             found.append(f'{e["slug"]}: meta length {len(e["meta"])}')
         d = e['description']
@@ -68,6 +70,8 @@ def render(reviewed_php, entries):
     for e in entries:
         lines += [f"    {php_string(e['slug'])} => [",
                   f"        'name' => {php_string(e['name'])},",
+                  # Optional page title, for categories whose search queries differ from their name.
+                  *([f"        'title' => {php_string(e['title'])},"] if e.get('title') else []),
                   f"        'meta' => {php_string(e['meta'])},",
                   f"        'description' => {php_string(e['description'])},",
                   '    ],']

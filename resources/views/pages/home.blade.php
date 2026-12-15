@@ -353,10 +353,10 @@
             <div class="mx-auto max-w-[1480px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
                 <div class="max-w-3xl">
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#1674c4]">Poznań i cała Polska</p>
-                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Sklep medyczny w Poznaniu</h2>
+                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Sklep medyczny i ortopedyczny w Poznaniu</h2>
                     <p class="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-                        Ortezka.pl to internetowy sklep medyczny {{ $seller['company_name'] }}. Wysyłamy w całej Polsce sprzęt rehabilitacyjny, ortezy i stabilizatory, wyroby kompresyjne, odzież medyczną oraz artykuły na nietrzymanie moczu, w tym pieluchomajtki.
-                        Stacjonarnie zapraszamy do naszego sklepu medycznego przy ul. {{ $seller['street'] }} w Poznaniu.
+                        Ortezka.pl to internetowy sklep medyczny i ortopedyczny {{ $seller['company_name'] }}. Wysyłamy w całej Polsce sprzęt rehabilitacyjny, ortezy i stabilizatory, wyroby kompresyjne, odzież medyczną oraz artykuły na nietrzymanie moczu, w tym pieluchomajtki.
+                        Stacjonarnie zapraszamy do naszego sklepu medycznego i ortopedycznego przy ul. {{ $seller['street'] }} na poznańskich Jeżycach.
                     </p>
                     <p class="mt-3 text-sm font-semibold text-slate-700">
                         {{ $seller['street'] }}, {{ $seller['postcode'] }} {{ $seller['city'] }} · tel. <a href="tel:{{ preg_replace('/[^0-9+]/', '', $seller['phone']) }}" class="text-[#1674c4] hover:underline">{{ $seller['phone'] }}</a>

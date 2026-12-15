@@ -37,6 +37,12 @@
                             {{ $descriptionParagraphs[0] ?? '' }}
                         </p>
                     @endif
+
+                    @if (filled($categoryLink ?? null))
+                        <p class="mt-3 text-sm font-semibold sm:text-base">
+                            <a href="{{ $categoryLink[1] }}" class="text-[#1674c4] hover:underline">{{ $categoryLink[0] }} &rarr;</a>
+                        </p>
+                    @endif
                 </div>
 
                 <div class="inline-flex w-fit items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3">

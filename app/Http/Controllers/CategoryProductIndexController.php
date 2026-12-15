@@ -153,12 +153,12 @@ final class CategoryProductIndexController extends Controller
         $products->withPath($categoryUrl)->appends($this->listing->queryParameters($filters, array_key_first(ProductListing::SORTS)));
 
         $breadcrumbCategories = $this->breadcrumbCategories($category);
-        $seoTitle = $this->limitText($category->seo_title ?: $this->distinctName($category, $breadcrumbCategories), 70);
         $editorialCopy = require resource_path('content/category-copy.pl.php');
         $copy = $editorialCopy[$category->slug] ?? [];
         if (($copy['name'] ?? null) !== $category->name) {
             $copy = [];
         }
+        $seoTitle = $this->limitText($category->seo_title ?: ($copy['title'] ?? $this->distinctName($category, $breadcrumbCategories)), 70);
         $categoryDescription = filled($category->description)
             ? $category->description
             : ($copy['description'] ?? null);
@@ -174,6 +174,7 @@ final class CategoryProductIndexController extends Controller
         return view('pages.categories.show', [
             'category' => $category,
             'categoryDescription' => $categoryDescription,
+            'categoryLink' => $copy['link'] ?? null,
             'breadcrumbCategories' => $breadcrumbCategories,
             'products' => $products,
             'filters' => $filters,

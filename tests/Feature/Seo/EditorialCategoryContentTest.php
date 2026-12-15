@@ -90,3 +90,43 @@ it('preserves distinguishing product dimensions and authored titles beyond seven
             ->toBe('Tytuł przygotowany przez sklep – '.$name);
     }
 });
+
+it('titles categories after the phrases people search for', function (string $slug, string $name, string $title, string $phrase): void {
+    // Search Console queries for the old pages, 30 Sep - 12 Dec 2026.
+    Category::query()->create(['name' => $name, 'slug' => $slug, 'status' => CategoryStatus::ACTIVE]);
+
+    $response = $this->get(route('categories.show', $slug))->assertOk();
+
+    expect($response->viewData('seoTitle'))->toBe($title)
+        ->and(mb_strtolower($response->viewData('seoDescription')))->toContain($phrase);
+    $response->assertSee('<h1', false)->assertSee($name);
+})->with([
+    'posture correctors' => ['korektory-postawy', 'Korektory postawy', 'Korektory postawy – pajączek na plecy dla dorosłych i dzieci', 'pajączki na plecy'],
+    'chemo headwear' => ['turbany-i-chusty', 'Turbany i chusty po chemioterapii', 'Turbany i chusty po chemioterapii – chustki onkologiczne na głowę', 'chustki na głowę'],
+    'orthopaedic shoes' => ['ortezy-i-stabilizatory-ortezy-konczyny-dolnej-buty-ortopedyczne', 'Buty ortopedyczne i pooperacyjne', 'Buty ortopedyczne i pooperacyjne z twardą podeszwą', 'twardą, sztywną podeszwą'],
+    'wigs' => ['peruki', 'Peruki i akcesoria', 'Peruki, także po chemioterapii – sklep z perukami w Poznaniu', 'po chemioterapii'],
+]);
+
+it('keeps a shop authored seo title ahead of the editorial title', function (): void {
+    Category::query()->create([
+        'name' => 'Korektory postawy',
+        'slug' => 'korektory-postawy',
+        'status' => CategoryStatus::ACTIVE,
+        'seo_title' => 'Tytuł sklepu',
+    ]);
+
+    expect($this->get(route('categories.show', 'korektory-postawy'))->viewData('seoTitle'))->toBe('Tytuł sklepu');
+});
+
+it('points stair climber shoppers to the rental page', function (): void {
+    Category::query()->create(['name' => 'Schodołazy i rampy', 'slug' => 'schodolazy-i-rampy', 'status' => CategoryStatus::ACTIVE]);
+    Category::query()->create(['name' => 'Temblaki', 'slug' => 'temblaki', 'status' => CategoryStatus::ACTIVE]);
+
+    $this->get(route('categories.show', 'schodolazy-i-rampy'))
+        ->assertOk()
+        ->assertSee('href="/wypozyczalnia-sprzetu-medycznego"', false)
+        ->assertSee('Schodołaz na krótko? Wypożycz go w Poznaniu');
+    $this->get(route('categories.show', 'temblaki'))
+        ->assertOk()
+        ->assertDontSee('href="/wypozyczalnia-sprzetu-medycznego"', false);
+});
