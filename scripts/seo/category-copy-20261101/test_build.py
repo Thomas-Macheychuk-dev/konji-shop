@@ -27,6 +27,11 @@ class CategoryCopyTest(unittest.TestCase):
         self.assertEqual(len(module.reviewed_slugs(self.php)), 59)
         self.assertIn("    'peruki' => [", self.php.split(module.MARKER)[0])
 
+    def test_texts_missing_from_the_source_are_reported(self):
+        self.assertEqual(module.unsourced_slugs(self.php, self.entries), [])
+        without = [e for e in self.entries if e['slug'] != 'korektory-postawy']
+        self.assertEqual(module.unsourced_slugs(self.php, without), ['korektory-postawy'])
+
     def test_rules_catch_claims_and_site_structure(self):
         source = dict(self.sources[0])
         entry = dict(self.entries[0])
