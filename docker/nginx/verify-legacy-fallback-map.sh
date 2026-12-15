@@ -2,7 +2,7 @@
 set -eu
 
 MAP=/etc/nginx/conf.d/02-legacy-seo-category-fallback-map.conf
-EXPECTED_SHA=a88248a273d9fb1508d2f8af4454cac9dbfb0c27c89ff48f7646e48d79f1e34f
+EXPECTED_SHA=2934245842841b2bda76c070822040d8b65f19301ac4e243510d5aca1fb9c218
 EXPECTED_RULES=14946
 EXPECTED_ID_RULES=9933
 
@@ -19,14 +19,14 @@ ACTUAL_SHA="$(sha256sum "$MAP" | cut -d ' ' -f 1)"
     fail "MAP_SHA_MISMATCH"
 
 ACTUAL_RULES="$(
-    grep -cE '^    "/[^"]+" "(/products/[^"]+|/categories/[^"]+|/marki/[a-z0-9-]+|410)";$' "$MAP"
+    grep -cE '^    "/[^"]+" "(/products/[^"]+|/categories/[^"]+|/marki/[a-z0-9-]+|/wypozyczalnia-sprzetu-medycznego|410)";$' "$MAP"
 )" || fail "INVALID_RULES"
 
 [ "$ACTUAL_RULES" = "$EXPECTED_RULES" ] ||
     fail "RULE_COUNT_MISMATCH"
 
 ACTUAL_ID_RULES="$(
-    grep -cE '^    "[0-9]+" "(/products/[^"]+|/categories/[^"]+|410)";$' "$MAP"
+    grep -cE '^    "[0-9]+" "(/products/[^"]+|/categories/[^"]+|/wypozyczalnia-sprzetu-medycznego|410)";$' "$MAP"
 )" || fail "INVALID_ID_RULES"
 
 [ "$ACTUAL_ID_RULES" = "$EXPECTED_ID_RULES" ] ||

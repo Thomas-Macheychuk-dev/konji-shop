@@ -122,7 +122,7 @@ it('adds the subcategories, sets primaries, renames and rolls back exactly', fun
     $this->get('/categories/korektory-postawy')->assertOk()
         ->assertSee('Korektory postawy', false)
         ->assertSee('Korektor postawy pajączek')
-        ->assertSee('Korektor postawy przypomina o wyprostowanych plecach', false);
+        ->assertSee('Korektor postawy, nazywany też pajączkiem na plecy', false);
     $this->get('/categories/kregoslup-i-tulow')->assertOk()->assertSee('Korektor postawy pajączek');
     $this->get('/categories/korektory-wad-postawy')->assertRedirect('/categories/korektory-postawy');
 

@@ -57,6 +57,8 @@ class LegacyFallbackMapTest(unittest.TestCase):
             elif value.startswith('/marki/'):
                 self.assertEqual(kind, 'page', path)
                 self.assertIn(value[len('/marki/'):], self.brand_pages, path)
+            elif value in module.CATEGORY_PAGE_TARGETS.values():
+                self.assertEqual(kind, 'category', path)
             else:
                 self.assertTrue(value.startswith('/categories/') and value[len('/categories/'):] in active, path)
         gone = {p for p, (v, _, _) in self.entries.items() if v == module.GONE}
@@ -148,3 +150,11 @@ class LegacyFallbackMapTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CategoryPageTargetTest(unittest.TestCase):
+    def test_stair_climber_category_goes_to_the_rental_page(self):
+        entries, _, _ = module.build()
+        self.assertEqual(entries['/schodolazy-cat-180'][0], '/wypozyczalnia-sprzetu-medycznego')
+        _, categories = module.build_id_maps(entries)
+        self.assertEqual(categories['180'][0], '/wypozyczalnia-sprzetu-medycznego')

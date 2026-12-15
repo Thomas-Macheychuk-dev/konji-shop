@@ -26,7 +26,7 @@ Product pages themselves are better on the new shop: richer structured data, met
 | 2 | For old categories with traffic whose target is broader, create a matching category or rename the target so it keeps the phrase. **In progress:** `catalogue:seo-subcategories` adds 8 orthosis subcategories and renames the chemotherapy category, with the old URLs repointed (`seo-subcategories-20261211.md`). Brand pages: `/marki` and `/marki/{brand}` added; 20 old `/brand/` URLs now go to their brand page (`brand-pages.csv`), and brands the shop no longer sells keep their category. Made-to-measure insoles: the service is still offered (400 zł a pair), so `/wkladki-ortopedyczne-na-wymiar` is an editable service page and the old `/content/17-wkladki-ortopedyczne-indywidualne` URL now goes there (38). | The new page has to be relevant to the query the old page ranked for, or the ranking resets. | 1,285 clicks land on categories (rechecked); 438 of them are addressed by this change (236 subcategories, 192 chemotherapy, 10 nebulisers) |
 | 3 | Bring the homepage title and intro back towards the old topics: medical equipment and supplies, rental (wypożyczalnia), Poznań, and the Meta-Med name if the shop still uses it. **Done in the homepage PR:** new title, description and H1, plus a "Sklep medyczny w Poznaniu" section linking to the rental, NFZ, mobility and incontinence pages. The Meta-Med name is left out: the shop no longer uses it. | The old homepage ranks for those terms; the new one is about orthoses and medical clothing. | Homepage: 862 clicks (two `/` rows: 506 + 356) |
 | 4 | Clean up the category tree: merge or noindex numbered and supplier-prefixed duplicates (`balkoniki`, `balkoniki-2`, `balkoniki-i-podporki`, `balkoniki-i-chodziki-rehabilitacyjne`; 340 `seni24-…`, 53 `sanipur-…`, 34 `corradomed-…`). Keep supplier taxonomies internal. | Near-duplicate categories compete with each other and dilute internal links. | Indirect; affects every category ranking. **In progress:** the Seni24 importer no longer copies moved categories, and `catalogue:fold-duplicate-categories` folds the 139 numbered Seni24 copies, same-name `-N` siblings and supplier "Nowości" categories into the category they repeat. Done in #325 (162 categories folded on 12 Dec). `catalogue:map-supplier-categories` then moves the Sanipur, Corradomed and Seni24 departments into the shop tree as reviewed in `resources/catalogue/supplier-mapping` (new "Dom i dziecko" department for home and baby textiles, "Meble medyczne" for medical furniture) and archives them with redirects. |
-| 5 | Get a Search Console **Queries** export for the homepage and top categories before the switch. | Needed to confirm 2 and 3 against real queries, not page names. | Decision support |
+| 5 | **Done 14 Dec, see "Search queries".** Get a Search Console **Queries** export for the homepage and top categories before the switch. | Needed to confirm 2 and 3 against real queries, not page names. | Decision support |
 
 Items 1–3 can be done before or after the switch; doing them before avoids losing the rankings first and having to win them back. Item 4 can follow the switch.
 
@@ -130,6 +130,21 @@ The table above is from the exports. Every old URL was then requested again on s
 
 How much these pages overlap in products is not checked here. That they will compete for the same searches is an inference from the names; confirm it in Search Console ("Duplicate, Google chose different canonical") after the switch.
 
+### Search queries (14 Dec)
+
+Read in Search Console for the homepage (www and apex) and 12 old pages, 30 Sep - 12 Dec 2026. Google hides rare queries, so the listed clicks are fewer than each page's total.
+
+| Old page | What people search (impressions) | Change |
+|---|---|---|
+| `/` (www and apex) | "sklep medyczny poznań" (3,290), "sklep ortopedyczny poznań" (1,426), "... jeżyce" (399) | Homepage text now says "medyczny i ortopedyczny" and "Jeżyce" |
+| `/korektory-postawy-cat-237` | "pajączek na plecy" (13,431) | Title, meta and intro |
+| `/chusty-i-turbany-po-chemioterapii-cat-240` | "chustki na głowę po chemioterapii" (590), "chusty onkologiczne" | Title, meta and intro. "Czapki po chemioterapii" (277) left out: no caps in the category |
+| `/obuwie-ortopedyczne-cat-174` | "buty z twardą podeszwą" (509) | Title, meta and intro |
+| `/peruki-po-chemioterapii-cat-249` | "peruki poznań" (674) | Title, meta and intro |
+| `/schodolazy-cat-180` | All three listed queries with clicks are about renting | Redirects to the rental page; the category links there too |
+
+Legginsy, temblaki, wózki inwalidzkie, walkery, wypożyczalnia and wkładki na wymiar already use the searched words. Clinic Dress is searched by brand name and is no longer sold.
+
 ## What to expect and watch
 
 There will be no Change of Address, because the domain is unchanged; the redirects carry the signals. Week by week in Search Console:
@@ -149,10 +164,10 @@ The cutover steps themselves are in `docs/SEO_PRODUCTION_CUTOVER_RUNBOOK.md` and
 
 - **Fetched:** both `robots.txt` files, both sitemaps, and 10 HTML pages (home, two categories and one product on each site; home and product on the new origin as `ortezka.pl`).
 - **Status-only checks:** 300 old URLs on staging, their 67 targets, and the 63 that returned 404, on the live shop.
-- **Search Console figures** are taken from the exports already in this folder (top 500 old pages by clicks over 3 months). No query-level data was available.
+- **Search Console figures** are taken from the exports already in this folder (top 500 old pages by clicks over 3 months). Query-level data was added on 14 Dec (see "Search queries").
 - **Not checked:**
   - real-user speed (PageSpeed Insights field data after the switch);
   - JavaScript rendering;
   - Google's chosen canonicals;
   - backlinks to old URLs outside the top 500 (Search Console → Links → Top linked pages).
-- **Assumption:** that the homepage's 862 clicks come from generic and local queries ("sklep medyczny Poznań", "Meta-Med") rather than only the brand "ortezka". A Queries export filtered to the homepage settles it.
+- **Homepage clicks, settled 14 Dec:** the www address is found mostly through local shop queries, the apex address mostly through the brand "ortezka".

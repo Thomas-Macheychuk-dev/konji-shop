@@ -25,6 +25,9 @@ ARCHIVED_TARGETS = ROOT / 'archived-category-targets.csv'
 # Brands::MIN_INDEXED_PRODUCTS products, so the redirect never lands on a noindex page.
 BRAND_PAGES = ROOT / 'brand-pages.csv'
 MANUAL_TARGET = re.compile(r'^/(products|categories|marki)/[a-z0-9-]+$')
+# Legacy categories whose searches are for a service page rather than a catalogue category (Search Console
+# queries, 30 Sep - 12 Dec 2026: the listed queries with clicks on /schodolazy-cat-180 were all about renting).
+CATEGORY_PAGE_TARGETS = {'180': '/wypozyczalnia-sprzetu-medycznego'}
 GONE = '410'
 LEGACY_PRODUCT = re.compile(r'^/[^/]+-id-(\d+)$')
 LEGACY_CATEGORY = re.compile(r'^/[^/]+-cat-(\d+)$')
@@ -130,7 +133,7 @@ def build():
             entries[path] = (final_target(value), kind, reason)
 
     for lid, r in sorted(resolved.items()):
-        target = f'/categories/{r["target_slug"]}' if r['target_slug'] else GONE
+        target = CATEGORY_PAGE_TARGETS.get(str(lid)) or (f'/categories/{r["target_slug"]}' if r['target_slug'] else GONE)
         add(r['path'], target, 'category', f'legacy category {lid}' + (f' via {r["via"]}' if r['via'] else ''))
 
     brand_pages = {r['slug'] for r in csv.DictReader(BRAND_PAGES.read_text(encoding='utf-8').splitlines())}
@@ -180,8 +183,9 @@ def build_id_maps(entries):
     the products it already removed (LIVE_REDIRECTS, crawled from ortezka.pl)."""
     sources, rows = decisions.load()
     resolved = decisions.resolve(sources, rows)
-    categories = {str(lid): (final_target(f'/categories/{r["target_slug"]}') if r['target_slug'] else GONE, f'legacy category {lid}')
-                  for lid, r in resolved.items()}
+    categories = {str(lid): (CATEGORY_PAGE_TARGETS.get(str(lid))
+                             or (final_target(f'/categories/{r["target_slug"]}') if r['target_slug'] else GONE),
+                             f'legacy category {lid}') for lid, r in resolved.items()}
 
     products = {}
     for path, target in re.findall(r'^\s*"([^"]+)"\s+"([^"]+)";$', EXACT_MAPS[0].read_text(encoding='utf-8'), re.M):
