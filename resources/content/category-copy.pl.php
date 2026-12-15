@@ -4,9 +4,9 @@
 return [
     'peruki' => [
         'name' => 'Peruki i akcesoria',
-        'title' => 'Peruki, także po chemioterapii – sklep z perukami w Poznaniu',
-        'meta' => 'Peruki, także po chemioterapii, toppery i akcesoria do pielęgnacji włosów. Sklep medyczny w Poznaniu na Jeżycach i wysyłka w całej Polsce.',
-        'description' => 'Peruki, także peruki po chemioterapii, toppery i akcesoria kupisz w naszym sklepie medycznym w Poznaniu na Jeżycach lub online z wysyłką w całej Polsce. Wybór peruki warto zacząć od rodzaju włosów, konstrukcji czepka i sposobu mocowania. W poszczególnych kartach sprawdzisz dostępne kolory, długości i informacje o danym modelu.
+        'title' => 'Peruki, także po chemioterapii – sklep internetowy',
+        'meta' => 'Peruki, także po chemioterapii, toppery i akcesoria do pielęgnacji włosów. Sprzedaż online z wysyłką w całej Polsce, także do Poznania.',
+        'description' => 'Peruki, także peruki po chemioterapii, toppery i akcesoria sprzedajemy wyłącznie online, z wysyłką w całej Polsce, także do Poznania. Wybór peruki warto zacząć od rodzaju włosów, konstrukcji czepka i sposobu mocowania. W poszczególnych kartach sprawdzisz dostępne kolory, długości i informacje o danym modelu.
 
 Toppery, tupety i dopinki mają inne sposoby zakładania niż pełne peruki. Kosmetyki oraz akcesoria dobieraj do rodzaju włókna i instrukcji producenta. Przejdź do odpowiedniej podkategorii, aby porównać produkty o podobnym przeznaczeniu.',
     ],

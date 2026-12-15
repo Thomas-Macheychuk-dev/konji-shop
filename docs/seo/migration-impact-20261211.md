@@ -140,7 +140,7 @@ Read in Search Console for the homepage (www and apex) and 12 old pages, 30 Sep 
 | `/korektory-postawy-cat-237` | "pajączek na plecy" (13,431) | Title, meta and intro |
 | `/chusty-i-turbany-po-chemioterapii-cat-240` | "chustki na głowę po chemioterapii" (590), "chusty onkologiczne" | Title, meta and intro. "Czapki po chemioterapii" (277) left out: no caps in the category |
 | `/obuwie-ortopedyczne-cat-174` | "buty z twardą podeszwą" (509) | Title, meta and intro |
-| `/peruki-po-chemioterapii-cat-249` | "peruki poznań" (674) | Title, meta and intro |
+| `/peruki-po-chemioterapii-cat-249` | "peruki poznań" (674) | Title, meta and intro. Wigs are sold online only, so the text says that instead of naming a Poznań wig shop |
 | `/schodolazy-cat-180` | All three listed queries with clicks are about renting | Redirects to the rental page; the category links there too |
 
 Legginsy, temblaki, wózki inwalidzkie, walkery, wypożyczalnia and wkładki na wymiar already use the searched words. Clinic Dress is searched by brand name and is no longer sold.

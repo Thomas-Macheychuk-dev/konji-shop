@@ -104,7 +104,7 @@ it('titles categories after the phrases people search for', function (string $sl
     'posture correctors' => ['korektory-postawy', 'Korektory postawy', 'Korektory postawy – pajączek na plecy dla dorosłych i dzieci', 'pajączki na plecy'],
     'chemo headwear' => ['turbany-i-chusty', 'Turbany i chusty po chemioterapii', 'Turbany i chusty po chemioterapii – chustki onkologiczne na głowę', 'chustki na głowę'],
     'orthopaedic shoes' => ['ortezy-i-stabilizatory-ortezy-konczyny-dolnej-buty-ortopedyczne', 'Buty ortopedyczne i pooperacyjne', 'Buty ortopedyczne i pooperacyjne z twardą podeszwą', 'twardą, sztywną podeszwą'],
-    'wigs' => ['peruki', 'Peruki i akcesoria', 'Peruki, także po chemioterapii – sklep z perukami w Poznaniu', 'po chemioterapii'],
+    'wigs' => ['peruki', 'Peruki i akcesoria', 'Peruki, także po chemioterapii – sklep internetowy', 'sprzedaż online'],
 ]);
 
 it('keeps a shop authored seo title ahead of the editorial title', function (): void {
